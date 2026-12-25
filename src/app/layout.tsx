@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Poppins, Inria_Serif, Quicksand } from "next/font/google";
 import "./globals.css";
+import { AuthProvider } from "@/components/pratha/AuthContext";
+import { AppHeader } from "@/components/pratha/AppHeader";
+import { AppFooter } from "@/components/pratha/AppFooter";
+import { BottomNav } from "@/components/pratha/BottomNav";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -21,9 +25,9 @@ const quicksand = Quicksand({
 });
 
 export const metadata: Metadata = {
-  title: "Utsav: Trusted Online Puja App & Prasad Delivery Across India",
+  title: "Pratha — Sacred Online Puja, Bhet, Panchang & Dharmik Gyan",
   description:
-    "Book Hindu pujas online with Utsav - verified pandits at India's holiest temples, prasad home-delivery, and puja darshan videos. Join 10 Lakh+ devotees.",
+    "Book authentic Vedic pujas online, offer Bhet & Chadhawa, explore daily Panchang & Rashifal, and read Dharmik Gyan on Pratha (Sattva).",
 };
 
 export default function RootLayout({
@@ -36,8 +40,13 @@ export default function RootLayout({
       lang="en"
       className={`${poppins.variable} ${inriaSerif.variable} ${quicksand.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-[var(--font-poppins)] bg-[#fffaf5] text-[#1f1a17]">
-        {children}
+      <body className="min-h-full flex flex-col font-[var(--font-poppins)] bg-[#fff8ed] text-[#4a171b]">
+        <AuthProvider>
+          <AppHeader />
+          <main className="flex-1 pb-20 md:pb-0">{children}</main>
+          <AppFooter />
+          <BottomNav />
+        </AuthProvider>
       </body>
     </html>
   );
