@@ -679,3 +679,99 @@ export async function addFamilyMember(member: {
   if (error) throw error;
   return data as FamilyMember;
 }
+
+export interface StoreOrderRecord {
+  id: string;
+  orderRef: string;
+  customerName: string;
+  phone: string;
+  address: string;
+  items: { name: string; qty: number; priceRupees: number }[];
+  totalRupees: number;
+  status: string;
+  createdAt: string;
+}
+
+export async function getMyStoreOrders(): Promise<StoreOrderRecord[]> {
+  const { data, error } = await supabase
+    .from("pratha_store_orders")
+    .select("id,order_ref,customer_name,phone,address,items,total_paise,status,created_at")
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  return (data ?? []).map((r) => {
+    const row = r as {
+      id: string;
+      order_ref: string;
+      customer_name: string;
+      phone: string;
+      address: string;
+      items: { name: string; qty: number; priceRupees: number }[];
+      total_paise: number;
+      status: string;
+      created_at: string;
+    };
+    return {
+      id: row.id,
+      orderRef: row.order_ref,
+      customerName: row.customer_name,
+      phone: row.phone,
+      address: row.address,
+      items: Array.isArray(row.items) ? row.items : [],
+      totalRupees: Number(row.total_paise || 0) / 100,
+      status: row.status,
+      createdAt: row.created_at,
+    };
+  });
+}
+
+export async function createStoreOrder(input: {
+  orderRef: string;
+  customerName: string;
+  phone: string;
+  address: string;
+  items: { name: string; qty: number; priceRupees: number }[];
+  totalRupees: number;
+}): Promise<StoreOrderRecord> {
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) throw new Error("Please sign in to place a Siddha Store order.");
+
+  const { data, error } = await supabase
+    .from("pratha_store_orders")
+    .insert({
+      order_ref: input.orderRef,
+      user_id: user.id,
+      customer_name: input.customerName,
+      phone: input.phone,
+      address: input.address,
+      items: input.items,
+      total_paise: Math.max(100, Math.round(input.totalRupees * 100)),
+      status: "pending_payment",
+    })
+    .select("id,order_ref,customer_name,phone,address,items,total_paise,status,created_at")
+    .single();
+  if (error) throw error;
+  const row = data as {
+    id: string;
+    order_ref: string;
+    customer_name: string;
+    phone: string;
+    address: string;
+    items: { name: string; qty: number; priceRupees: number }[];
+    total_paise: number;
+    status: string;
+    created_at: string;
+  };
+  return {
+    id: row.id,
+    orderRef: row.order_ref,
+    customerName: row.customer_name,
+    phone: row.phone,
+    address: row.address,
+    items: Array.isArray(row.items) ? row.items : [],
+    totalRupees: Number(row.total_paise || 0) / 100,
+    status: row.status,
+    createdAt: row.created_at,
+  };
+}
