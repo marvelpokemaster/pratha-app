@@ -2,13 +2,15 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, Gift, HeartHandshake, X } from "lucide-react";
+import { CheckCircle2, Gift, X } from "lucide-react";
 import {
   createBhetContribution,
   getSevaCampaigns,
   type SevaCampaign,
 } from "@/lib/api";
 import { useAuth } from "@/components/pratha/AuthContext";
+import { pickFallbackImage } from "@/lib/images";
+import { SafeImage } from "@/components/pratha/SafeImage";
 
 const AMOUNTS = [101, 251, 501, 1100, 2100];
 
@@ -89,7 +91,7 @@ export default function BhetPage() {
         </div>
       ) : (
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {campaigns.map((c) => {
+          {campaigns.map((c, idx) => {
             const pct =
               c.goalRupees && c.goalRupees > 0
                 ? Math.min(100, Math.round(((c.raisedRupees || 0) / c.goalRupees) * 100))
@@ -100,17 +102,12 @@ export default function BhetPage() {
                 className="flex flex-col overflow-hidden rounded-2xl border border-[#e7c7a1] bg-[#fffaf1] shadow-sm hover:border-[#b77a28] transition-all"
               >
                 <div className="aspect-[16/10] bg-gradient-to-br from-[#4a1017] to-[#26070d]">
-                  {c.imageUrl ? (
-                    <img
-                      src={c.imageUrl}
-                      alt={c.title}
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <div className="flex h-full items-center justify-center text-[#e8b84f]/70">
-                      <HeartHandshake className="h-12 w-12" />
-                    </div>
-                  )}
+                  <SafeImage
+                    src={c.imageUrl}
+                    fallbackSrc={pickFallbackImage(c.title, idx, "seva")}
+                    alt={c.title}
+                    className="h-full w-full object-cover"
+                  />
                 </div>
                 <div className="flex flex-1 flex-col p-5">
                   <h2 className="font-[var(--font-inria)] text-lg font-bold text-[#4a171b]">

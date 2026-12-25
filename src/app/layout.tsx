@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Poppins, Inria_Serif, Quicksand } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/components/pratha/AuthContext";
+import { LanguageProvider } from "@/components/pratha/LanguageContext";
 import { AppHeader } from "@/components/pratha/AppHeader";
 import { AppFooter } from "@/components/pratha/AppFooter";
 import { BottomNav } from "@/components/pratha/BottomNav";
@@ -40,13 +41,15 @@ export default function RootLayout({
       lang="en"
       className={`${poppins.variable} ${inriaSerif.variable} ${quicksand.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-[var(--font-poppins)] bg-[#fff8ed] text-[#4a171b]">
-        <AuthProvider>
-          <AppHeader />
-          <main className="flex-1 pb-20 md:pb-0">{children}</main>
-          <AppFooter />
-          <BottomNav />
-        </AuthProvider>
+      <body className="min-h-full flex flex-col font-[var(--font-quicksand)] bg-[#fffaf2] text-[#1a2b3c] selection:bg-[#fce4ec] selection:text-[#c20863]">
+        <LanguageProvider>
+          <AuthProvider>
+            <AppHeader />
+            <main className="flex-1 pb-20 md:pb-0">{children}</main>
+            <AppFooter />
+            <BottomNav />
+          </AuthProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

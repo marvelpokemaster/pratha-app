@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Flame, MapPin, Search } from "lucide-react";
+import { ArrowRight, MapPin, Search } from "lucide-react";
 import { getPujas, type Puja } from "@/lib/api";
 import { PujaBookingModal } from "@/components/pratha/PujaBookingModal";
+import { pickFallbackImage } from "@/lib/images";
+import { SafeImage } from "@/components/pratha/SafeImage";
 
 const CATEGORIES = [
   { key: "all", label: "All Offerings" },
@@ -112,23 +114,18 @@ export default function PujaPage() {
         </div>
       ) : (
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((puja) => (
+          {filtered.map((puja, idx) => (
             <div
               key={puja.id}
               className="group flex flex-col overflow-hidden rounded-2xl border border-[#e7c7a1] bg-[#fffaf1] shadow-sm transition-all hover:border-[#b77a28] hover:shadow-md"
             >
               <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-[#4a1017] to-[#26070d]">
-                {puja.imageUrl ? (
-                  <img
-                    src={puja.imageUrl}
-                    alt={puja.title}
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                ) : (
-                  <div className="flex h-full items-center justify-center text-[#e8b84f]/70">
-                    <Flame className="h-12 w-12" />
-                  </div>
-                )}
+                <SafeImage
+                  src={puja.imageUrl}
+                  fallbackSrc={pickFallbackImage(`${puja.title} ${puja.templeName}`, idx, "puja")}
+                  alt={puja.title}
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
                 {puja.isFeatured && (
                   <span className="absolute left-3 top-3 rounded-full bg-[#641923] border border-[#e8b84f]/50 px-2.5 py-1 text-[11px] font-semibold text-[#fff4df]">
                     Popular

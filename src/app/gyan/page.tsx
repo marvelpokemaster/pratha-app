@@ -5,13 +5,14 @@ import {
   BookOpen,
   Check,
   Copy,
-  Landmark,
   MapPin,
   Radio,
   Search,
   Sparkles,
   X,
 } from "lucide-react";
+import { pickFallbackImage } from "@/lib/images";
+import { SafeImage } from "@/components/pratha/SafeImage";
 import {
   getArticles,
   getLiveStreams,
@@ -179,7 +180,7 @@ export default function GyanPage() {
           {filteredArticles.length === 0 ? (
             <p className="text-sm text-[#795b54]">No articles match your search.</p>
           ) : (
-            filteredArticles.map((art) => (
+            filteredArticles.map((art, idx) => (
               <button
                 key={art.id}
                 type="button"
@@ -187,17 +188,12 @@ export default function GyanPage() {
                 className="text-left flex flex-col overflow-hidden rounded-2xl border border-[#e7c7a1] bg-[#fffaf1] shadow-sm hover:border-[#b77a28] transition-all"
               >
                 <div className="aspect-[16/10] w-full bg-gradient-to-br from-[#641923] to-[#26070d]">
-                  {art.coverImageUrl ? (
-                    <img
-                      src={art.coverImageUrl}
-                      alt={art.title}
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <div className="flex h-full items-center justify-center text-[#e8b84f]/70">
-                      <BookOpen className="h-10 w-10" />
-                    </div>
-                  )}
+                  <SafeImage
+                    src={art.coverImageUrl}
+                    fallbackSrc={pickFallbackImage(`${art.title} ${art.category || ""}`, idx, "article")}
+                    alt={art.title}
+                    className="h-full w-full object-cover"
+                  />
                 </div>
                 <div className="p-5 flex-1 flex flex-col">
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-[#b77a28]">
@@ -275,23 +271,18 @@ export default function GyanPage() {
           {filteredTemples.length === 0 ? (
             <p className="text-sm text-[#795b54]">No temples match your search.</p>
           ) : (
-            filteredTemples.map((t) => (
+            filteredTemples.map((t, idx) => (
               <div
                 key={t.id}
                 className="overflow-hidden rounded-2xl border border-[#e7c7a1] bg-[#fffaf1] shadow-sm"
               >
                 <div className="aspect-[16/10] bg-gradient-to-br from-[#4a1017] to-[#26070d]">
-                  {t.imageUrl ? (
-                    <img
-                      src={t.imageUrl}
-                      alt={t.name}
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <div className="flex h-full items-center justify-center text-[#e8b84f]/70">
-                      <Landmark className="h-10 w-10" />
-                    </div>
-                  )}
+                  <SafeImage
+                    src={t.imageUrl}
+                    fallbackSrc={pickFallbackImage(`${t.name} ${t.deity || ""}`, idx, "temple")}
+                    alt={t.name}
+                    className="h-full w-full object-cover"
+                  />
                 </div>
                 <div className="p-5">
                   <h2 className="font-[var(--font-inria)] text-lg font-bold text-[#4a171b]">
