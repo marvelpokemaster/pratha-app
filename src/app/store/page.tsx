@@ -4,11 +4,42 @@ import { useState } from "react";
 import { CheckCircle2, Minus, Plus, ShoppingBag, Sparkles, X } from "lucide-react";
 import { STORE_PRODUCTS, type StoreProduct } from "@/lib/panchang";
 
+interface SavedOrder {
+  id: string;
+  date: string;
+  customerName: string;
+  phone: string;
+  address: string;
+  items: { name: string; qty: number; priceRupees: number }[];
+  total: number;
+}
+
+const STORAGE_KEY = "pratha_store_orders_v1";
+
+function readOrders(): SavedOrder[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    return raw ? (JSON.parse(raw) as SavedOrder[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function makeOrderId(): string {
+  return `PRT-ST-${Date.now().toString(36).toUpperCase()}`;
+}
+
 export default function StorePage() {
   const [category, setCategory] = useState("All");
   const [cart, setCart] = useState<Record<string, number>>({});
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [ordered, setOrdered] = useState(false);
+  const [drawerTab, setDrawerTab] = useState<"cart" | "orders">("cart");
+  const [orders, setOrders] = useState<SavedOrder[]>(() => readOrders());
+  const [customerName, setCustomerName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [address, setAddress] = useState("");
+  const [lastOrderId, setLastOrderId] = useState("");
 
   const cats = ["All", "Rudraksha", "Yantra", "Prasad", "Samagri"];
   const filtered =
@@ -27,7 +58,7 @@ export default function StorePage() {
 
   function add(p: StoreProduct) {
     setCart((c) => ({ ...c, [p.id]: (c[p.id] || 0) + 1 }));
-    setOrdered(false);
+    setLastOrderId("");
   }
   function dec(id: string) {
     setCart((c) => {
@@ -36,6 +67,36 @@ export default function StorePage() {
       else next[id] -= 1;
       return next;
     });
+  }
+
+  function placeOrder(e: React.FormEvent) {
+    e.preventDefault();
+    if (cartItems.length === 0) return;
+    const order: SavedOrder = {
+      id: makeOrderId(),
+      date: new Date().toLocaleDateString("en-IN", { dateStyle: "medium" }),
+      customerName: customerName.trim(),
+      phone: phone.trim(),
+      address: address.trim(),
+      items: cartItems.map(({ product, qty }) => ({
+        name: product.name,
+        qty,
+        priceRupees: product.priceRupees,
+      })),
+      total: cartTotal,
+    };
+    const next = [order, ...orders];
+    setOrders(next);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // storage full
+    }
+    setLastOrderId(order.id);
+    setCart({});
+    setCustomerName("");
+    setPhone("");
+    setAddress("");
   }
 
   return (
@@ -54,7 +115,10 @@ export default function StorePage() {
         </div>
         <button
           type="button"
-          onClick={() => setDrawerOpen(true)}
+          onClick={() => {
+            setDrawerTab("cart");
+            setDrawerOpen(true);
+          }}
           className="inline-flex items-center gap-2 self-start sm:self-center rounded-full bg-gradient-to-r from-[#e8b84f] to-[#b77a28] px-6 py-3 text-sm font-semibold text-[#26070d] shadow-md"
         >
           <ShoppingBag className="h-4 w-4" />
@@ -138,23 +202,83 @@ export default function StorePage() {
         <div className="fixed inset-0 z-[70] flex justify-end bg-[#26070d]/60">
           <div className="flex h-full w-full max-w-md flex-col bg-[#fffaf1] shadow-2xl border-l border-[#e7c7a1]">
             <div className="flex items-center justify-between border-b border-[#e7c7a1] p-5">
-              <h3 className="font-[var(--font-inria)] text-xl font-bold text-[#4a171b]">
-                Your Sacred Cart
-              </h3>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setDrawerTab("cart")}
+                  className={`rounded-full px-4 py-1.5 text-xs font-semibold ${
+                    drawerTab === "cart"
+                      ? "bg-[#641923] text-[#fff4df]"
+                      : "bg-[#f8e8cf] text-[#4a171b]"
+                  }`}
+                >
+                  Cart ({cartCount})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDrawerTab("orders")}
+                  className={`rounded-full px-4 py-1.5 text-xs font-semibold ${
+                    drawerTab === "orders"
+                      ? "bg-[#641923] text-[#fff4df]"
+                      : "bg-[#f8e8cf] text-[#4a171b]"
+                  }`}
+                >
+                  Orders ({orders.length})
+                </button>
+              </div>
               <button type="button" onClick={() => setDrawerOpen(false)}>
                 <X className="h-5 w-5 text-[#795b54]" />
               </button>
             </div>
+
             <div className="flex-1 overflow-y-auto p-5 space-y-4">
-              {ordered ? (
-                <div className="py-12 text-center space-y-3">
+              {drawerTab === "orders" ? (
+                orders.length === 0 ? (
+                  <p className="py-12 text-center text-sm text-[#795b54]">
+                    No order requests placed yet.
+                  </p>
+                ) : (
+                  orders.map((o) => (
+                    <div
+                      key={o.id}
+                      className="rounded-xl border border-[#e7c7a1] bg-white p-4 space-y-1.5"
+                    >
+                      <div className="flex justify-between text-xs font-bold text-[#641923]">
+                        <span>{o.id}</span>
+                        <span>{o.date}</span>
+                      </div>
+                      <p className="text-xs text-[#4a171b]">
+                        {o.customerName} · {o.phone}
+                      </p>
+                      <p className="text-[11px] text-[#795b54]">{o.address}</p>
+                      <div className="pt-2 border-t border-[#e7c7a1]/50 text-xs text-[#4a171b] space-y-0.5">
+                        {o.items.map((it) => (
+                          <div key={it.name} className="flex justify-between">
+                            <span>
+                              {it.name} × {it.qty}
+                            </span>
+                            <span>₹{(it.priceRupees * it.qty).toLocaleString("en-IN")}</span>
+                          </div>
+                        ))}
+                      </div>
+                      <p className="pt-1 text-right text-sm font-bold text-[#641923]">
+                        Total: ₹{o.total.toLocaleString("en-IN")}
+                      </p>
+                    </div>
+                  ))
+                )
+              ) : lastOrderId ? (
+                <div className="py-10 text-center space-y-3">
                   <CheckCircle2 className="mx-auto h-12 w-12 text-[#2D5A43]" />
                   <h4 className="font-[var(--font-inria)] text-2xl font-bold text-[#4a171b]">
                     Order Request Saved
                   </h4>
-                  <p className="text-sm text-[#795b54]">
-                    We&apos;ve saved your Siddha Store request locally. Payment
-                    checkout integration activates once Razorpay live keys are set.
+                  <p className="text-sm font-semibold text-[#641923]">
+                    Ref: {lastOrderId}
+                  </p>
+                  <p className="text-xs text-[#795b54]">
+                    Saved locally on your device. Razorpay checkout can be enabled
+                    later without changing the flow.
                   </p>
                 </div>
               ) : cartItems.length === 0 ? (
@@ -162,47 +286,75 @@ export default function StorePage() {
                   Your cart is empty.
                 </p>
               ) : (
-                cartItems.map(({ product, qty }) => (
-                  <div
-                    key={product.id}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-[#e7c7a1] bg-white p-3"
-                  >
-                    <div>
-                      <p className="text-sm font-semibold text-[#4a171b]">
-                        {product.name}
-                      </p>
-                      <p className="text-xs text-[#795b54]">
-                        ₹{product.priceRupees} × {qty}
-                      </p>
+                <>
+                  {cartItems.map(({ product, qty }) => (
+                    <div
+                      key={product.id}
+                      className="flex items-center justify-between gap-3 rounded-xl border border-[#e7c7a1] bg-white p-3"
+                    >
+                      <div>
+                        <p className="text-sm font-semibold text-[#4a171b]">
+                          {product.name}
+                        </p>
+                        <p className="text-xs text-[#795b54]">
+                          ₹{product.priceRupees} × {qty}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <button type="button" onClick={() => dec(product.id)}>
+                          <Minus className="h-4 w-4 text-[#641923]" />
+                        </button>
+                        <span className="text-sm font-semibold">{qty}</span>
+                        <button type="button" onClick={() => add(product)}>
+                          <Plus className="h-4 w-4 text-[#641923]" />
+                        </button>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <button type="button" onClick={() => dec(product.id)}>
-                        <Minus className="h-4 w-4 text-[#641923]" />
-                      </button>
-                      <span className="text-sm font-semibold">{qty}</span>
-                      <button type="button" onClick={() => add(product)}>
-                        <Plus className="h-4 w-4 text-[#641923]" />
-                      </button>
-                    </div>
-                  </div>
-                ))
+                  ))}
+                  <form id="store-order-form" onSubmit={placeOrder} className="pt-3 space-y-3 border-t border-[#e7c7a1]">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#641923]">
+                      Delivery Details
+                    </p>
+                    <input
+                      type="text"
+                      required
+                      value={customerName}
+                      onChange={(e) => setCustomerName(e.target.value)}
+                      placeholder="Full Name"
+                      className="w-full rounded-xl border border-[#e7c7a1] bg-white px-3 py-2 text-sm"
+                    />
+                    <input
+                      type="tel"
+                      required
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="Phone Number"
+                      className="w-full rounded-xl border border-[#e7c7a1] bg-white px-3 py-2 text-sm"
+                    />
+                    <textarea
+                      rows={2}
+                      required
+                      value={address}
+                      onChange={(e) => setAddress(e.target.value)}
+                      placeholder="Full Delivery Address & PIN code"
+                      className="w-full rounded-xl border border-[#e7c7a1] bg-white px-3 py-2 text-sm"
+                    />
+                  </form>
+                </>
               )}
             </div>
-            {cartItems.length > 0 && !ordered && (
+            {drawerTab === "cart" && cartItems.length > 0 && !lastOrderId && (
               <div className="border-t border-[#e7c7a1] p-5 space-y-3">
                 <div className="flex justify-between text-base font-bold text-[#4a171b]">
                   <span>Total</span>
                   <span>₹{cartTotal.toLocaleString("en-IN")}</span>
                 </div>
                 <button
-                  type="button"
-                  onClick={() => {
-                    setOrdered(true);
-                    setCart({});
-                  }}
+                  type="submit"
+                  form="store-order-form"
                   className="w-full rounded-full bg-gradient-to-r from-[#641923] to-[#4a1017] py-3 text-sm font-semibold text-[#fff4df]"
                 >
-                  Place Order Request
+                  Confirm Order Request
                 </button>
               </div>
             )}

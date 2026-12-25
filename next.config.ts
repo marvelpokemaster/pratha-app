@@ -5,8 +5,7 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
     remotePatterns: [
-      { protocol: "https", hostname: "utsav-media.gumlet.io" },
-      { protocol: "https", hostname: "d3k1i85mml78tf.cloudfront.net" },
+      { protocol: "https", hostname: "yxwwgynxgihrktwndhep.supabase.co" },
     ],
   },
 };

@@ -1,7 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { BookOpen, Landmark, MapPin, Radio, Sparkles, X } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import {
+  BookOpen,
+  Check,
+  Copy,
+  Landmark,
+  MapPin,
+  Radio,
+  Search,
+  Sparkles,
+  X,
+} from "lucide-react";
 import {
   getArticles,
   getLiveStreams,
@@ -12,6 +22,25 @@ import {
   type Mantra,
   type Temple,
 } from "@/lib/api";
+
+function toYouTubeEmbedUrl(rawUrl: string): string | null {
+  try {
+    const u = new URL(rawUrl);
+    const host = u.hostname.replace(/^www\./, "");
+    let id: string | null = null;
+    if (host === "youtu.be") {
+      id = u.pathname.slice(1).split("/")[0] || null;
+    } else if (host === "youtube.com" || host === "m.youtube.com") {
+      if (u.pathname.startsWith("/watch")) id = u.searchParams.get("v");
+      else if (u.pathname.startsWith("/live/")) id = u.pathname.split("/live/")[1]?.split("/")[0] || null;
+      else if (u.pathname.startsWith("/embed/")) id = u.pathname.split("/embed/")[1]?.split("/")[0] || null;
+      else if (u.pathname.startsWith("/shorts/")) id = u.pathname.split("/shorts/")[1]?.split("/")[0] || null;
+    }
+    return id ? `https://www.youtube.com/embed/${id}?rel=0` : null;
+  } catch {
+    return null;
+  }
+}
 
 export default function GyanPage() {
   const [tab, setTab] = useState<"articles" | "mantras" | "temples" | "darshan">(
@@ -29,6 +58,8 @@ export default function GyanPage() {
   const [streams, setStreams] = useState<LiveStream[]>([]);
   const [loading, setLoading] = useState(true);
   const [openArticle, setOpenArticle] = useState<Article | null>(null);
+  const [query, setQuery] = useState("");
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   useEffect(() => {
     Promise.allSettled([
@@ -45,6 +76,41 @@ export default function GyanPage() {
     });
   }, []);
 
+  const filteredArticles = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return articles;
+    return articles.filter(
+      (a) =>
+        a.title.toLowerCase().includes(q) ||
+        a.excerpt.toLowerCase().includes(q) ||
+        (a.category || "").toLowerCase().includes(q)
+    );
+  }, [articles, query]);
+
+  const filteredTemples = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return temples;
+    return temples.filter(
+      (t) =>
+        t.name.toLowerCase().includes(q) ||
+        (t.deity || "").toLowerCase().includes(q) ||
+        (t.address || "").toLowerCase().includes(q)
+    );
+  }, [temples, query]);
+
+  async function copyMantra(m: Mantra) {
+    const text = [m.name, m.devanagari, m.transliteration, m.meaning]
+      .filter(Boolean)
+      .join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedId(m.id);
+      setTimeout(() => setCopiedId((curr) => (curr === m.id ? null : curr)), 2000);
+    } catch {
+      // clipboard unavailable
+    }
+  }
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="rounded-3xl bg-gradient-to-r from-[#26070d] via-[#4a1017] to-[#641923] p-8 text-white shadow-lg">
@@ -52,12 +118,27 @@ export default function GyanPage() {
           <BookOpen className="h-3.5 w-3.5" /> Sacred Library
         </span>
         <h1 className="mt-1 font-[var(--font-inria)] text-3xl font-bold sm:text-4xl">
-          Dharmik Gyan, Mantras &amp; Temples
+          Dharmik Gyan, Mantras &amp; Darshan
         </h1>
         <p className="mt-2 text-sm text-[#f8e8cf]">
-          Powered live by Supabase `articles`, `mantras`, `temples`, and
-          `live_streams`.
+          Powered live by Pratha&apos;s Supabase backend — articles, mantras,
+          temples, and embedded YouTube live darshan broadcasts.
         </p>
+
+        {(tab === "articles" || tab === "temples") && (
+          <div className="relative mt-5 max-w-md">
+            <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#e8b84f]" />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={
+                tab === "articles" ? "Search articles..." : "Search temples or deity..."
+              }
+              className="w-full rounded-full border border-[#e8b84f]/40 bg-white/10 py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-[#f8e8cf]/60 focus:border-[#e8b84f] focus:outline-none"
+            />
+          </div>
+        )}
       </div>
 
       <div className="mt-6 flex flex-wrap gap-2">
@@ -95,10 +176,10 @@ export default function GyanPage() {
         </div>
       ) : tab === "articles" ? (
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {articles.length === 0 ? (
-            <p className="text-sm text-[#795b54]">No articles published yet.</p>
+          {filteredArticles.length === 0 ? (
+            <p className="text-sm text-[#795b54]">No articles match your search.</p>
           ) : (
-            articles.map((art) => (
+            filteredArticles.map((art) => (
               <button
                 key={art.id}
                 type="button"
@@ -146,15 +227,33 @@ export default function GyanPage() {
                 key={m.id}
                 className="rounded-2xl border border-[#e7c7a1] bg-[#fffaf1] p-6 shadow-sm"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <h2 className="font-[var(--font-inria)] text-xl font-bold text-[#4a171b]">
-                    {m.name}
-                  </h2>
-                  {m.deity && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#f8e8cf] px-3 py-0.5 text-[11px] font-semibold text-[#641923]">
-                      <Sparkles className="h-3 w-3" /> {m.deity}
-                    </span>
-                  )}
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <h2 className="font-[var(--font-inria)] text-xl font-bold text-[#4a171b]">
+                      {m.name}
+                    </h2>
+                    {m.deity && (
+                      <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#f8e8cf] px-3 py-0.5 text-[11px] font-semibold text-[#641923]">
+                        <Sparkles className="h-3 w-3" /> {m.deity}
+                      </span>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => copyMantra(m)}
+                    aria-label="Copy mantra"
+                    className="inline-flex items-center gap-1 rounded-full border border-[#e7c7a1] bg-white px-3 py-1.5 text-xs font-medium text-[#4a171b] hover:border-[#641923]"
+                  >
+                    {copiedId === m.id ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-[#2D5A43]" /> Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" /> Copy
+                      </>
+                    )}
+                  </button>
                 </div>
                 {m.devanagari && (
                   <p className="mt-3 rounded-xl bg-[#fff8ed] border border-[#e7c7a1] p-3 text-base font-medium text-[#641923]">
@@ -173,10 +272,10 @@ export default function GyanPage() {
         </div>
       ) : tab === "temples" ? (
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {temples.length === 0 ? (
-            <p className="text-sm text-[#795b54]">No temples published yet.</p>
+          {filteredTemples.length === 0 ? (
+            <p className="text-sm text-[#795b54]">No temples match your search.</p>
           ) : (
-            temples.map((t) => (
+            filteredTemples.map((t) => (
               <div
                 key={t.id}
                 className="overflow-hidden rounded-2xl border border-[#e7c7a1] bg-[#fffaf1] shadow-sm"
@@ -220,38 +319,61 @@ export default function GyanPage() {
           )}
         </div>
       ) : (
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
           {streams.length === 0 ? (
             <p className="text-sm text-[#795b54]">No live darshan streams available.</p>
           ) : (
-            streams.map((s) => (
-              <div
-                key={s.id}
-                className="rounded-2xl border border-[#e7c7a1] bg-[#fffaf1] p-5 shadow-sm"
-              >
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#641923]">
-                  <Radio className="h-4 w-4 text-red-600" />
-                  <span>{s.provider.toUpperCase()}</span>
-                </div>
-                <h2 className="mt-2 font-[var(--font-inria)] text-lg font-bold text-[#4a171b]">
-                  {s.title}
-                </h2>
-                {s.templeName && (
-                  <p className="mt-1 text-xs text-[#b77a28]">{s.templeName}</p>
-                )}
-                {s.scheduleNote && (
-                  <p className="mt-2 text-xs text-[#795b54]">{s.scheduleNote}</p>
-                )}
-                <a
-                  href={s.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 inline-block rounded-full bg-[#641923] px-4 py-2 text-xs font-semibold text-[#fff4df]"
+            streams.map((s) => {
+              const embedUrl = toYouTubeEmbedUrl(s.url);
+              return (
+                <div
+                  key={s.id}
+                  className="overflow-hidden rounded-2xl border border-[#e7c7a1] bg-[#fffaf1] shadow-sm flex flex-col"
                 >
-                  Open Broadcast
-                </a>
-              </div>
-            ))
+                  {embedUrl ? (
+                    <div className="aspect-video w-full bg-[#26070d]">
+                      <iframe
+                        src={embedUrl}
+                        title={s.title}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                        className="h-full w-full border-0"
+                      />
+                    </div>
+                  ) : (
+                    <div className="aspect-video w-full bg-gradient-to-br from-[#26070d] to-[#641923] flex flex-col items-center justify-center text-[#f8e8cf] p-6 text-center">
+                      <Radio className="h-10 w-10 text-[#e8b84f] mb-2" />
+                      <p className="text-xs opacity-85">
+                        Official Temple Broadcast Portal
+                      </p>
+                    </div>
+                  )}
+                  <div className="p-5 flex-1 flex flex-col">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#641923]">
+                      <Radio className="h-4 w-4 text-red-600" />
+                      <span>{s.provider.toUpperCase()}</span>
+                    </div>
+                    <h2 className="mt-2 font-[var(--font-inria)] text-lg font-bold text-[#4a171b]">
+                      {s.title}
+                    </h2>
+                    {s.templeName && (
+                      <p className="mt-1 text-xs text-[#b77a28]">{s.templeName}</p>
+                    )}
+                    {s.scheduleNote && (
+                      <p className="mt-2 text-xs text-[#795b54]">{s.scheduleNote}</p>
+                    )}
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 self-start inline-block rounded-full bg-[#641923] px-4 py-2 text-xs font-semibold text-[#fff4df] hover:bg-[#b77a28] hover:text-[#26070d] transition-colors"
+                    >
+                      {embedUrl ? "Watch on YouTube" : "Open Official Portal"}
+                    </a>
+                  </div>
+                </div>
+              );
+            })
           )}
         </div>
       )}
