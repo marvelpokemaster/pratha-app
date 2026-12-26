@@ -56,113 +56,113 @@ export default function BhetPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="rounded-3xl bg-gradient-to-r from-[#26070d] via-[#4a1017] to-[#641923] p-8 text-white shadow-lg">
-        <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[#e8b84f]">
-          <Gift className="h-3.5 w-3.5" /> Sacred Chadhawa &amp; Bhet
-        </span>
-        <h1 className="mt-2 font-[var(--font-inria)] text-3xl font-bold sm:text-4xl">
-          Offer Bhet &amp; Temple Seva
-        </h1>
-        <p className="mt-2 max-w-2xl text-sm text-[#f8e8cf]">
-          100% hosted inside Pratha and backed by Supabase `seva_campaigns` — zero
-          external redirects.
-        </p>
+    <div className="min-h-screen bg-[#fffaf2] pb-12">
+      <div className="bg-gradient-to-b from-[#fce4ec] via-[#fdf4e7] to-[#fffaf2] pt-6 pb-5">
+        <div className="page-x">
+          <span className="inline-flex items-center gap-1.5 font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#c2410c]">
+            <Gift className="h-3.5 w-3.5" /> Sacred Chadhawa &amp; Bhet
+          </span>
+          <h1 className="mt-1 font-[var(--font-poppins)] text-[22px] sm:text-[28px] font-semibold text-[#1a2b3c]">
+            Offer <span className="text-[#c2410c]">Bhet &amp; Temple Seva</span>
+          </h1>
+          <p className="mt-1 font-[var(--font-quicksand)] text-[14px] sm:text-[15px] font-medium text-[#515969]">
+            Participate in Gau Seva, Annadanam, and sacred temple offerings directly on Pratha.
+          </p>
+        </div>
       </div>
 
-      {error && (
-        <div className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-          {error}
-        </div>
-      )}
+      <div className="page-x pt-3">
+        {error && (
+          <div className="mb-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+            {error}
+          </div>
+        )}
 
-      {loading ? (
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {[1, 2, 3].map((i) => (
-            <div
-              key={i}
-              className="h-72 rounded-2xl border border-[#e7c7a1] bg-[#f5e7d2]/50 animate-pulse"
-            />
-          ))}
-        </div>
-      ) : campaigns.length === 0 ? (
-        <div className="mt-8 rounded-2xl border border-[#e7c7a1] bg-[#fffaf1] p-12 text-center text-sm text-[#795b54]">
-          No active Bhet campaigns available right now.
-        </div>
-      ) : (
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {campaigns.map((c, idx) => {
-            const pct =
-              c.goalRupees && c.goalRupees > 0
-                ? Math.min(100, Math.round(((c.raisedRupees || 0) / c.goalRupees) * 100))
-                : 0;
-            return (
-              <div
-                key={c.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-[#e7c7a1] bg-[#fffaf1] shadow-sm hover:border-[#b77a28] transition-all"
-              >
-                <div className="aspect-[16/10] bg-gradient-to-br from-[#4a1017] to-[#26070d]">
-                  <SafeImage
-                    src={c.imageUrl}
-                    fallbackSrc={pickFallbackImage(c.title, idx, "seva")}
-                    alt={c.title}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <h2 className="font-[var(--font-inria)] text-lg font-bold text-[#4a171b]">
-                    {c.title}
-                  </h2>
-                  {c.description && (
-                    <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-[#795b54]">
-                      {c.description}
-                    </p>
-                  )}
-                  {c.goalRupees ? (
-                    <div className="mt-4">
-                      <div className="flex justify-between text-xs text-[#795b54] mb-1">
-                        <span>
-                          ₹{(c.raisedRupees || 0).toLocaleString("en-IN")} raised
-                        </span>
-                        <span>{pct}%</span>
+        {loading ? (
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="h-80 rounded-2xl bg-[#f2eee8] animate-pulse" />
+            ))}
+          </div>
+        ) : campaigns.length === 0 ? (
+          <div className="rounded-2xl border border-[#f2eee8] bg-white p-12 text-center text-sm text-[#515969]">
+            No active Bhet campaigns available right now.
+          </div>
+        ) : (
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {campaigns.map((c, idx) => {
+              const pct =
+                c.goalRupees && c.goalRupees > 0
+                  ? Math.min(100, Math.round(((c.raisedRupees || 0) / c.goalRupees) * 100))
+                  : 0;
+              return (
+                <article
+                  key={c.id}
+                  className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-card-raised hover:shadow-card-raised-hover transition-shadow"
+                >
+                  <div className="aspect-[16/10] bg-[#f2eee8]">
+                    <SafeImage
+                      src={c.imageUrl}
+                      fallbackSrc={pickFallbackImage(c.title, idx, "seva")}
+                      alt={c.title}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-4">
+                    <h2 className="font-[var(--font-poppins)] text-[16px] font-semibold text-[#1a2b3c]">
+                      {c.title}
+                    </h2>
+                    {c.description && (
+                      <p className="mt-1.5 line-clamp-3 font-[var(--font-quicksand)] text-[13px] leading-relaxed text-[#515969]">
+                        {c.description}
+                      </p>
+                    )}
+                    {c.goalRupees ? (
+                      <div className="mt-4">
+                        <div className="mb-1 flex justify-between font-[var(--font-poppins)] text-[11px] font-semibold text-[#515969]">
+                          <span>
+                            ₹{(c.raisedRupees || 0).toLocaleString("en-IN")} raised
+                          </span>
+                          <span className="text-[#c2410c]">{pct}%</span>
+                        </div>
+                        <div className="h-2 w-full overflow-hidden rounded-full bg-[#f2eee8]">
+                          <div
+                            className="h-full rounded-full bg-gradient-to-r from-[#ff9800] to-[#ff5757]"
+                            style={{ width: `${pct}%` }}
+                          />
+                        </div>
                       </div>
-                      <div className="h-2 w-full overflow-hidden rounded-full bg-[#f5e7d2]">
-                        <div
-                          className="h-full rounded-full bg-gradient-to-r from-[#b77a28] to-[#e8b84f]"
-                          style={{ width: `${pct}%` }}
-                        />
-                      </div>
-                    </div>
-                  ) : null}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelected(c);
-                      setSuccessId("");
-                      setSubmitError("");
-                    }}
-                    className="mt-5 w-full rounded-full bg-[#641923] py-2.5 text-xs font-semibold text-[#fff4df] hover:bg-[#b77a28] hover:text-[#26070d] transition-colors"
-                  >
-                    Offer Bhet Now
-                  </button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
+                    ) : null}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelected(c);
+                        setSuccessId("");
+                        setSubmitError("");
+                      }}
+                      className="mt-5 w-full rounded-full bg-gradient-to-r from-[#ff9800] to-[#ff5757] py-2.5 font-[var(--font-poppins)] text-[13px] font-semibold text-white hover:brightness-105 transition-all"
+                    >
+                      Offer Bhet Now
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </div>
 
       {selected && (
-        <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-[#26070d]/70 p-0 sm:p-4">
-          <div className="w-full max-w-md rounded-t-3xl sm:rounded-3xl border border-[#e7c7a1] bg-[#fffaf1] p-5 shadow-2xl">
-            <div className="flex items-center justify-between pb-3 border-b border-[#e7c7a1]">
-              <h3 className="font-[var(--font-inria)] text-xl font-bold text-[#4a171b]">
+        <div className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center bg-black/55 p-0 sm:p-4">
+          <div className="w-full max-w-md rounded-t-3xl sm:rounded-3xl bg-white p-5 shadow-2xl">
+            <div className="flex items-center justify-between pb-3 border-b border-[#e2e2e2]">
+              <h3 className="font-[var(--font-poppins)] text-lg font-semibold text-[#1a2b3c]">
                 Offer Bhet
               </h3>
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                className="rounded-full p-1 text-[#795b54] hover:bg-[#f8e8cf]"
+                className="rounded-lg p-1.5 text-[#515969] hover:bg-[#f2f2f2]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -170,50 +170,52 @@ export default function BhetPage() {
 
             {successId ? (
               <div className="py-6 text-center space-y-3">
-                <CheckCircle2 className="mx-auto h-12 w-12 text-[#2D5A43]" />
-                <h4 className="font-[var(--font-inria)] text-2xl font-bold text-[#4a171b]">
+                <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
+                <h4 className="font-[var(--font-poppins)] text-xl font-bold text-[#1a2b3c]">
                   Bhet Recorded
                 </h4>
-                <p className="text-sm text-[#795b54]">
+                <p className="text-sm text-[#515969]">
                   Thank you for offering <strong>₹{amount}</strong> toward{" "}
                   <strong>{selected.title}</strong>.
                 </p>
-                <p className="text-xs text-[#947871]">
+                <p className="text-xs text-[#515969]">
                   Reference: {successId.slice(0, 8)}
                 </p>
                 <button
                   type="button"
                   onClick={() => setSelected(null)}
-                  className="mt-2 rounded-full bg-[#641923] px-6 py-2.5 text-sm font-semibold text-[#fff4df]"
+                  className="mt-2 rounded-full bg-gradient-to-r from-[#ff9800] to-[#ff5757] px-7 py-2.5 font-[var(--font-poppins)] text-sm font-semibold text-white"
                 >
                   Done
                 </button>
               </div>
             ) : !user ? (
               <div className="py-6 text-center space-y-3">
-                <p className="text-sm text-[#4a171b]">
-                  Please sign in to record your Bhet offering in Supabase.
+                <p className="text-sm text-[#1a2b3c]">
+                  Please sign in to record your Bhet offering.
                 </p>
                 <Link
                   href="/profile"
-                  className="inline-block rounded-full bg-[#641923] px-6 py-2.5 text-sm font-semibold text-[#fff4df]"
+                  className="inline-block rounded-full bg-gradient-to-r from-[#ff9800] to-[#ff5757] px-7 py-2.5 font-[var(--font-poppins)] text-sm font-semibold text-white"
                 >
                   Sign In
                 </Link>
               </div>
             ) : (
               <form onSubmit={handleOffer} className="mt-4 space-y-4">
-                <p className="text-sm font-semibold text-[#4a171b]">{selected.title}</p>
+                <p className="font-[var(--font-poppins)] text-sm font-semibold text-[#1a2b3c]">
+                  {selected.title}
+                </p>
                 <div className="grid grid-cols-3 gap-2">
                   {AMOUNTS.map((val) => (
                     <button
                       key={val}
                       type="button"
                       onClick={() => setAmount(val)}
-                      className={`rounded-xl border py-2 text-sm font-semibold ${
+                      className={`rounded-xl border py-2 font-[var(--font-poppins)] text-sm font-semibold ${
                         amount === val
-                          ? "border-[#641923] bg-[#641923] text-[#fff4df]"
-                          : "border-[#e7c7a1] bg-white text-[#4a171b]"
+                          ? "border-transparent bg-gradient-to-r from-[#ff9800] to-[#ea5c26] text-white"
+                          : "border-[#e2e2e2] bg-white text-[#1a2b3c]"
                       }`}
                     >
                       ₹{val}
@@ -224,7 +226,7 @@ export default function BhetPage() {
                     min={11}
                     value={amount}
                     onChange={(e) => setAmount(Math.max(11, Number(e.target.value) || 0))}
-                    className="rounded-xl border border-[#e7c7a1] bg-white px-3 py-2 text-sm text-[#4a171b]"
+                    className="rounded-xl border border-[#e2e2e2] bg-white px-3 py-2 text-sm text-[#1a2b3c] focus:border-[#ff9800] focus:outline-none"
                     placeholder="Custom"
                   />
                 </div>
@@ -233,7 +235,7 @@ export default function BhetPage() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Optional prayer or family dedication..."
-                  className="w-full rounded-xl border border-[#e7c7a1] bg-white px-3 py-2 text-sm text-[#4a171b]"
+                  className="w-full rounded-xl border border-[#e2e2e2] bg-white px-3 py-2 text-sm text-[#1a2b3c] focus:border-[#ff9800] focus:outline-none"
                 />
                 {submitError && (
                   <p className="rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-700">
@@ -243,7 +245,7 @@ export default function BhetPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full rounded-full bg-gradient-to-r from-[#641923] to-[#4a1017] py-3 text-sm font-semibold text-[#fff4df]"
+                  className="w-full rounded-full bg-gradient-to-r from-[#ff9800] to-[#ff5757] py-3 font-[var(--font-poppins)] text-sm font-semibold text-white"
                 >
                   {submitting ? "Recording..." : `Offer ₹${amount}`}
                 </button>

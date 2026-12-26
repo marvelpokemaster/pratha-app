@@ -11,8 +11,6 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { pickFallbackImage } from "@/lib/images";
-import { SafeImage } from "@/components/pratha/SafeImage";
 import {
   getArticles,
   getLiveStreams,
@@ -23,6 +21,8 @@ import {
   type Mantra,
   type Temple,
 } from "@/lib/api";
+import { pickFallbackImage } from "@/lib/images";
+import { SafeImage } from "@/components/pratha/SafeImage";
 
 function toYouTubeEmbedUrl(rawUrl: string): string | null {
   try {
@@ -113,283 +113,285 @@ export default function GyanPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="rounded-3xl bg-gradient-to-r from-[#26070d] via-[#4a1017] to-[#641923] p-8 text-white shadow-lg">
-        <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[#e8b84f]">
-          <BookOpen className="h-3.5 w-3.5" /> Sacred Library
-        </span>
-        <h1 className="mt-1 font-[var(--font-inria)] text-3xl font-bold sm:text-4xl">
-          Dharmik Gyan, Mantras &amp; Darshan
-        </h1>
-        <p className="mt-2 text-sm text-[#f8e8cf]">
-          Powered live by Pratha&apos;s Supabase backend — articles, mantras,
-          temples, and embedded YouTube live darshan broadcasts.
-        </p>
+    <div className="min-h-screen bg-[#fffaf2] pb-12">
+      <div className="bg-gradient-to-b from-[#fce4ec] via-[#fdf4e7] to-[#fffaf2] pt-6 pb-4">
+        <div className="page-x">
+          <span className="inline-flex items-center gap-1.5 font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#c2410c]">
+            <BookOpen className="h-3.5 w-3.5" /> Sacred Library
+          </span>
+          <h1 className="mt-1 font-[var(--font-poppins)] text-[22px] sm:text-[28px] font-semibold text-[#1a2b3c]">
+            Dharmik <span className="text-[#c2410c]">Gyan, Mantras &amp; Darshan</span>
+          </h1>
 
-        {(tab === "articles" || tab === "temples") && (
-          <div className="relative mt-5 max-w-md">
-            <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#e8b84f]" />
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={
-                tab === "articles" ? "Search articles..." : "Search temples or deity..."
-              }
-              className="w-full rounded-full border border-[#e8b84f]/40 bg-white/10 py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-[#f8e8cf]/60 focus:border-[#e8b84f] focus:outline-none"
-            />
+          {(tab === "articles" || tab === "temples") && (
+            <div className="relative mt-4 max-w-xl">
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={
+                  tab === "articles" ? "Search articles..." : "Search temples or deity..."
+                }
+                className="w-full h-11 rounded-full border border-[#e2e2e2] bg-white pl-4 pr-11 font-[var(--font-quicksand)] text-[14px] font-medium text-[#1a2b3c] placeholder:text-[#515969]/75 shadow-[0_1px_4px_rgba(26,43,60,0.04)] focus:border-[#ff9800] focus:outline-none"
+              />
+              <Search className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#515969]" />
+            </div>
+          )}
+
+          <div className="mt-4 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            {(
+              [
+                ["articles", `Articles (${articles.length})`],
+                ["mantras", `Mantras (${mantras.length})`],
+                ["temples", `Temples (${temples.length})`],
+                ["darshan", `Live Darshan (${streams.length})`],
+              ] as const
+            ).map(([k, label]) => (
+              <button
+                key={k}
+                type="button"
+                onClick={() => setTab(k)}
+                className={`shrink-0 rounded-full px-4 py-1.5 font-[var(--font-poppins)] text-[12px] font-semibold transition-all ${
+                  tab === k
+                    ? "bg-gradient-to-r from-[#ff9800] to-[#ea5c26] text-white shadow-xs"
+                    : "border border-[#e2e2e2] bg-white text-[#1a2b3c] hover:border-[#ff9800]"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="page-x pt-4">
+        {loading ? (
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="h-60 rounded-2xl bg-[#f2eee8] animate-pulse" />
+            ))}
+          </div>
+        ) : tab === "articles" ? (
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredArticles.length === 0 ? (
+              <p className="text-sm text-[#515969]">No articles match your search.</p>
+            ) : (
+              filteredArticles.map((art, idx) => (
+                <button
+                  key={art.id}
+                  type="button"
+                  onClick={() => setOpenArticle(art)}
+                  className="text-left flex flex-col overflow-hidden rounded-[16px] bg-white shadow-card-raised hover:shadow-card-raised-hover hover:scale-[1.01] transition-all"
+                >
+                  <div className="aspect-[48/25] w-full bg-[#f2f2f2]">
+                    <SafeImage
+                      src={art.coverImageUrl}
+                      fallbackSrc={pickFallbackImage(`${art.title} ${art.category || ""}`, idx, "article")}
+                      alt={art.title}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="p-4 flex-1 flex flex-col">
+                    <h2 className="line-clamp-2 font-[var(--font-poppins)] text-[15px] leading-[21px] font-semibold text-[#1a2b3c]">
+                      {art.title}
+                    </h2>
+                    <p className="mt-1.5 line-clamp-2 font-[var(--font-quicksand)] text-xs text-[#515969]">
+                      {art.excerpt}
+                    </p>
+                    <div className="mt-auto pt-3 flex items-center gap-2 text-[11px] text-[#515969]">
+                      <span className="capitalize">{art.level || "Guide"}</span>
+                      <span>•</span>
+                      <span className="rounded-full border border-[#e2e2e2] bg-[#fdf4e7] px-2.5 py-0.5 font-[var(--font-poppins)] font-medium">
+                        {art.category}
+                      </span>
+                    </div>
+                  </div>
+                </button>
+              ))
+            )}
+          </div>
+        ) : tab === "mantras" ? (
+          <div className="grid gap-4 md:grid-cols-2">
+            {mantras.length === 0 ? (
+              <p className="text-sm text-[#515969]">No mantras published yet.</p>
+            ) : (
+              mantras.map((m) => (
+                <div
+                  key={m.id}
+                  className="rounded-2xl border border-[#f2eee8] bg-white p-5 shadow-card-raised"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <h2 className="font-[var(--font-poppins)] text-lg font-semibold text-[#1a2b3c]">
+                        {m.name}
+                      </h2>
+                      {m.deity && (
+                        <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#fdf4e7] px-2.5 py-0.5 font-[var(--font-poppins)] text-[11px] font-semibold text-[#c2410c]">
+                          <Sparkles className="h-3 w-3" /> {m.deity}
+                        </span>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => copyMantra(m)}
+                      aria-label="Copy mantra"
+                      className="inline-flex items-center gap-1 rounded-full border border-[#e2e2e2] bg-white px-3 py-1.5 font-[var(--font-poppins)] text-xs font-medium text-[#1a2b3c] hover:border-[#ff9800]"
+                    >
+                      {copiedId === m.id ? (
+                        <>
+                          <Check className="h-3.5 w-3.5 text-emerald-600" /> Copied
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" /> Copy
+                        </>
+                      )}
+                    </button>
+                  </div>
+                  {m.devanagari && (
+                    <p className="mt-3 rounded-xl bg-[#fffaf2] border border-[#f2eee8] p-3 text-base font-medium text-[#5a0c20]">
+                      {m.devanagari}
+                    </p>
+                  )}
+                  {m.transliteration && (
+                    <p className="mt-2.5 text-xs italic text-[#515969]">
+                      {m.transliteration}
+                    </p>
+                  )}
+                  <p className="mt-2 font-[var(--font-quicksand)] text-sm text-[#1a2b3c]">
+                    {m.meaning}
+                  </p>
+                </div>
+              ))
+            )}
+          </div>
+        ) : tab === "temples" ? (
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredTemples.length === 0 ? (
+              <p className="text-sm text-[#515969]">No temples match your search.</p>
+            ) : (
+              filteredTemples.map((t, idx) => (
+                <div
+                  key={t.id}
+                  className="overflow-hidden rounded-2xl bg-white shadow-card-raised hover:shadow-card-raised-hover transition-shadow"
+                >
+                  <div className="aspect-[16/10] bg-[#f2eee8]">
+                    <SafeImage
+                      src={t.imageUrl}
+                      fallbackSrc={pickFallbackImage(`${t.name} ${t.deity || ""}`, idx, "temple")}
+                      alt={t.name}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="p-4">
+                    <h2 className="font-[var(--font-poppins)] text-[16px] font-semibold text-[#1a2b3c]">
+                      {t.name}
+                    </h2>
+                    {t.deity && (
+                      <p className="mt-1 font-[var(--font-poppins)] text-xs font-semibold text-[#c2410c]">
+                        {t.deity}
+                      </p>
+                    )}
+                    {t.address && (
+                      <p className="mt-2 inline-flex items-start gap-1 text-xs text-[#515969]">
+                        <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#ea5c26]" />
+                        {t.address}
+                      </p>
+                    )}
+                    {t.description && (
+                      <p className="mt-2 line-clamp-3 font-[var(--font-quicksand)] text-xs text-[#515969]">
+                        {t.description}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        ) : (
+          <div className="grid gap-5 md:grid-cols-2">
+            {streams.length === 0 ? (
+              <p className="text-sm text-[#515969]">No live darshan streams available.</p>
+            ) : (
+              streams.map((s) => {
+                const embedUrl = toYouTubeEmbedUrl(s.url);
+                return (
+                  <div
+                    key={s.id}
+                    className="overflow-hidden rounded-2xl bg-white shadow-card-raised flex flex-col"
+                  >
+                    {embedUrl ? (
+                      <div className="aspect-video w-full bg-[#1a2b3c]">
+                        <iframe
+                          src={embedUrl}
+                          title={s.title}
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                          className="h-full w-full border-0"
+                        />
+                      </div>
+                    ) : (
+                      <div className="aspect-video w-full bg-gradient-to-br from-[#c20863] to-[#e56700] flex flex-col items-center justify-center text-white p-6 text-center">
+                        <Radio className="h-10 w-10 mb-2" />
+                        <p className="text-xs opacity-90">Official Temple Broadcast Portal</p>
+                      </div>
+                    )}
+                    <div className="p-4 flex-1 flex flex-col">
+                      <div className="flex items-center gap-2 font-[var(--font-poppins)] text-xs font-semibold text-[#c2410c]">
+                        <Radio className="h-4 w-4 text-red-600" />
+                        <span>{s.provider.toUpperCase()}</span>
+                      </div>
+                      <h2 className="mt-1.5 font-[var(--font-poppins)] text-[16px] font-semibold text-[#1a2b3c]">
+                        {s.title}
+                      </h2>
+                      {s.templeName && (
+                        <p className="mt-1 text-xs font-medium text-[#c2410c]">
+                          {s.templeName}
+                        </p>
+                      )}
+                      {s.scheduleNote && (
+                        <p className="mt-2 font-[var(--font-quicksand)] text-xs text-[#515969]">
+                          {s.scheduleNote}
+                        </p>
+                      )}
+                      <a
+                        href={s.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-4 self-start inline-block rounded-full bg-gradient-to-r from-[#ff9800] to-[#ff5757] px-5 py-2 font-[var(--font-poppins)] text-xs font-semibold text-white"
+                      >
+                        {embedUrl ? "Watch on YouTube" : "Open Official Portal"}
+                      </a>
+                    </div>
+                  </div>
+                );
+              })
+            )}
           </div>
         )}
       </div>
 
-      <div className="mt-6 flex flex-wrap gap-2">
-        {(
-          [
-            ["articles", `Articles (${articles.length})`],
-            ["mantras", `Mantras (${mantras.length})`],
-            ["temples", `Temples (${temples.length})`],
-            ["darshan", `Live Darshan (${streams.length})`],
-          ] as const
-        ).map(([k, label]) => (
-          <button
-            key={k}
-            type="button"
-            onClick={() => setTab(k)}
-            className={`rounded-full px-5 py-2 text-xs font-semibold transition-colors ${
-              tab === k
-                ? "bg-[#641923] text-[#fff4df]"
-                : "border border-[#e7c7a1] bg-[#fffaf1] text-[#4a171b] hover:bg-[#f8e8cf]"
-            }`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-
-      {loading ? (
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {[1, 2, 3].map((i) => (
-            <div
-              key={i}
-              className="h-56 rounded-2xl bg-[#f5e7d2]/50 animate-pulse"
-            />
-          ))}
-        </div>
-      ) : tab === "articles" ? (
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredArticles.length === 0 ? (
-            <p className="text-sm text-[#795b54]">No articles match your search.</p>
-          ) : (
-            filteredArticles.map((art, idx) => (
-              <button
-                key={art.id}
-                type="button"
-                onClick={() => setOpenArticle(art)}
-                className="text-left flex flex-col overflow-hidden rounded-2xl border border-[#e7c7a1] bg-[#fffaf1] shadow-sm hover:border-[#b77a28] transition-all"
-              >
-                <div className="aspect-[16/10] w-full bg-gradient-to-br from-[#641923] to-[#26070d]">
-                  <SafeImage
-                    src={art.coverImageUrl}
-                    fallbackSrc={pickFallbackImage(`${art.title} ${art.category || ""}`, idx, "article")}
-                    alt={art.title}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <div className="p-5 flex-1 flex flex-col">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#b77a28]">
-                    {art.category}
-                  </span>
-                  <h2 className="mt-1 font-[var(--font-inria)] text-lg font-bold text-[#4a171b]">
-                    {art.title}
-                  </h2>
-                  <p className="mt-2 line-clamp-3 text-xs text-[#795b54]">
-                    {art.excerpt}
-                  </p>
-                  <span className="mt-auto pt-4 text-xs font-semibold text-[#641923]">
-                    Read Article →
-                  </span>
-                </div>
-              </button>
-            ))
-          )}
-        </div>
-      ) : tab === "mantras" ? (
-        <div className="mt-8 grid gap-5 md:grid-cols-2">
-          {mantras.length === 0 ? (
-            <p className="text-sm text-[#795b54]">No mantras published yet.</p>
-          ) : (
-            mantras.map((m) => (
-              <div
-                key={m.id}
-                className="rounded-2xl border border-[#e7c7a1] bg-[#fffaf1] p-6 shadow-sm"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <h2 className="font-[var(--font-inria)] text-xl font-bold text-[#4a171b]">
-                      {m.name}
-                    </h2>
-                    {m.deity && (
-                      <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#f8e8cf] px-3 py-0.5 text-[11px] font-semibold text-[#641923]">
-                        <Sparkles className="h-3 w-3" /> {m.deity}
-                      </span>
-                    )}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => copyMantra(m)}
-                    aria-label="Copy mantra"
-                    className="inline-flex items-center gap-1 rounded-full border border-[#e7c7a1] bg-white px-3 py-1.5 text-xs font-medium text-[#4a171b] hover:border-[#641923]"
-                  >
-                    {copiedId === m.id ? (
-                      <>
-                        <Check className="h-3.5 w-3.5 text-[#2D5A43]" /> Copied
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5" /> Copy
-                      </>
-                    )}
-                  </button>
-                </div>
-                {m.devanagari && (
-                  <p className="mt-3 rounded-xl bg-[#fff8ed] border border-[#e7c7a1] p-3 text-base font-medium text-[#641923]">
-                    {m.devanagari}
-                  </p>
-                )}
-                {m.transliteration && (
-                  <p className="mt-3 text-xs italic text-[#795b54]">
-                    {m.transliteration}
-                  </p>
-                )}
-                <p className="mt-2 text-sm text-[#4a171b]">{m.meaning}</p>
-              </div>
-            ))
-          )}
-        </div>
-      ) : tab === "temples" ? (
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredTemples.length === 0 ? (
-            <p className="text-sm text-[#795b54]">No temples match your search.</p>
-          ) : (
-            filteredTemples.map((t, idx) => (
-              <div
-                key={t.id}
-                className="overflow-hidden rounded-2xl border border-[#e7c7a1] bg-[#fffaf1] shadow-sm"
-              >
-                <div className="aspect-[16/10] bg-gradient-to-br from-[#4a1017] to-[#26070d]">
-                  <SafeImage
-                    src={t.imageUrl}
-                    fallbackSrc={pickFallbackImage(`${t.name} ${t.deity || ""}`, idx, "temple")}
-                    alt={t.name}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <div className="p-5">
-                  <h2 className="font-[var(--font-inria)] text-lg font-bold text-[#4a171b]">
-                    {t.name}
-                  </h2>
-                  {t.deity && (
-                    <p className="mt-1 text-xs font-semibold text-[#b77a28]">
-                      {t.deity}
-                    </p>
-                  )}
-                  {t.address && (
-                    <p className="mt-2 inline-flex items-start gap-1 text-xs text-[#795b54]">
-                      <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#b77a28]" />
-                      {t.address}
-                    </p>
-                  )}
-                  {t.description && (
-                    <p className="mt-2 line-clamp-3 text-xs text-[#795b54]">
-                      {t.description}
-                    </p>
-                  )}
-                </div>
-              </div>
-            ))
-          )}
-        </div>
-      ) : (
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          {streams.length === 0 ? (
-            <p className="text-sm text-[#795b54]">No live darshan streams available.</p>
-          ) : (
-            streams.map((s) => {
-              const embedUrl = toYouTubeEmbedUrl(s.url);
-              return (
-                <div
-                  key={s.id}
-                  className="overflow-hidden rounded-2xl border border-[#e7c7a1] bg-[#fffaf1] shadow-sm flex flex-col"
-                >
-                  {embedUrl ? (
-                    <div className="aspect-video w-full bg-[#26070d]">
-                      <iframe
-                        src={embedUrl}
-                        title={s.title}
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                        className="h-full w-full border-0"
-                      />
-                    </div>
-                  ) : (
-                    <div className="aspect-video w-full bg-gradient-to-br from-[#26070d] to-[#641923] flex flex-col items-center justify-center text-[#f8e8cf] p-6 text-center">
-                      <Radio className="h-10 w-10 text-[#e8b84f] mb-2" />
-                      <p className="text-xs opacity-85">
-                        Official Temple Broadcast Portal
-                      </p>
-                    </div>
-                  )}
-                  <div className="p-5 flex-1 flex flex-col">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-[#641923]">
-                      <Radio className="h-4 w-4 text-red-600" />
-                      <span>{s.provider.toUpperCase()}</span>
-                    </div>
-                    <h2 className="mt-2 font-[var(--font-inria)] text-lg font-bold text-[#4a171b]">
-                      {s.title}
-                    </h2>
-                    {s.templeName && (
-                      <p className="mt-1 text-xs text-[#b77a28]">{s.templeName}</p>
-                    )}
-                    {s.scheduleNote && (
-                      <p className="mt-2 text-xs text-[#795b54]">{s.scheduleNote}</p>
-                    )}
-                    <a
-                      href={s.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-4 self-start inline-block rounded-full bg-[#641923] px-4 py-2 text-xs font-semibold text-[#fff4df] hover:bg-[#b77a28] hover:text-[#26070d] transition-colors"
-                    >
-                      {embedUrl ? "Watch on YouTube" : "Open Official Portal"}
-                    </a>
-                  </div>
-                </div>
-              );
-            })
-          )}
-        </div>
-      )}
-
       {openArticle && (
-        <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-[#26070d]/70 p-0 sm:p-4">
-          <div className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-[#e7c7a1] bg-[#fffaf1] p-6 shadow-2xl">
-            <div className="flex items-start justify-between gap-4 border-b border-[#e7c7a1] pb-4">
+        <div className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center bg-black/55 p-0 sm:p-4">
+          <div className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white p-6 shadow-2xl">
+            <div className="flex items-start justify-between gap-4 border-b border-[#e2e2e2] pb-4">
               <div>
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#b77a28]">
+                <span className="font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#c2410c]">
                   {openArticle.category}
                 </span>
-                <h3 className="mt-1 font-[var(--font-inria)] text-2xl font-bold text-[#4a171b]">
+                <h3 className="mt-1 font-[var(--font-poppins)] text-xl font-semibold text-[#1a2b3c]">
                   {openArticle.title}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setOpenArticle(null)}
-                className="rounded-full p-1 text-[#795b54] hover:bg-[#f8e8cf]"
+                className="rounded-lg p-1.5 text-[#515969] hover:bg-[#f2f2f2]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <p className="mt-5 whitespace-pre-line text-sm leading-relaxed text-[#4a171b]">
+            <p className="mt-5 whitespace-pre-line font-[var(--font-quicksand)] text-sm leading-relaxed text-[#1a2b3c]">
               {openArticle.body || openArticle.excerpt}
             </p>
           </div>

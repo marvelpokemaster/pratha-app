@@ -74,7 +74,7 @@ export default function ProfilePage() {
     setSaveMsg("");
     try {
       await updateMyProfile(user.id, profile);
-      setSaveMsg("Profile saved to Supabase.");
+      setSaveMsg("Profile saved.");
     } catch (err) {
       setSaveMsg(err instanceof Error ? err.message : "Failed to save profile.");
     }
@@ -99,35 +99,35 @@ export default function ProfilePage() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-4xl px-4 py-16 text-center text-sm text-[#795b54]">
-        Restoring your sacred session...
+      <div className="page-x py-16 text-center text-sm text-[#515969]">
+        Restoring your session...
       </div>
     );
   }
 
   if (!user) {
     return (
-      <div className="mx-auto max-w-md px-4 py-12">
-        <div className="rounded-3xl border border-[#e7c7a1] bg-[#fffaf1] p-7 shadow-lg">
+      <div className="min-h-[75vh] bg-gradient-to-b from-[#fce4ec] via-[#fdf4e7] to-[#fffaf2] px-4 py-12 flex items-start justify-center">
+        <div className="w-full max-w-md rounded-3xl border border-[#f2eee8] bg-white p-7 shadow-card-raised">
           <div className="text-center">
             <img
               src="/logo.png"
               alt="Pratha"
               className="mx-auto h-14 w-14 rounded-2xl bg-[#26070d] p-2 object-contain"
             />
-            <h1 className="mt-4 font-[var(--font-inria)] text-2xl font-bold text-[#4a171b]">
+            <h1 className="mt-4 font-[var(--font-poppins)] text-2xl font-semibold text-[#1a2b3c]">
               {mode === "signin"
-                ? "Sign In to Pratha"
+                ? "Welcome to Pratha"
                 : mode === "signup"
-                  ? "Create Devotee Account"
+                  ? "Create Account"
                   : "Reset Password"}
             </h1>
-            <p className="mt-1 text-xs text-[#795b54]">
-              Powered by Supabase Auth
+            <p className="mt-1 font-[var(--font-quicksand)] text-xs font-medium text-[#515969]">
+              Manage your puja bookings, orders &amp; family gotra
             </p>
           </div>
 
-          <form onSubmit={handleAuth} className="mt-6 space-y-4">
+          <form onSubmit={handleAuth} className="mt-6 space-y-3.5">
             {mode === "signup" && (
               <input
                 type="text"
@@ -135,7 +135,7 @@ export default function ProfilePage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
-                className="w-full rounded-xl border border-[#e7c7a1] bg-white px-4 py-2.5 text-sm text-[#4a171b]"
+                className="w-full rounded-xl border border-[#e2e2e2] bg-white px-4 py-2.5 text-sm text-[#1a2b3c] focus:border-[#ff9800] focus:outline-none"
               />
             )}
             <input
@@ -144,7 +144,7 @@ export default function ProfilePage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="w-full rounded-xl border border-[#e7c7a1] bg-white px-4 py-2.5 text-sm text-[#4a171b]"
+              className="w-full rounded-xl border border-[#e2e2e2] bg-white px-4 py-2.5 text-sm text-[#1a2b3c] focus:border-[#ff9800] focus:outline-none"
             />
             {mode !== "reset" && (
               <input
@@ -153,7 +153,7 @@ export default function ProfilePage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="w-full rounded-xl border border-[#e7c7a1] bg-white px-4 py-2.5 text-sm text-[#4a171b]"
+                className="w-full rounded-xl border border-[#e2e2e2] bg-white px-4 py-2.5 text-sm text-[#1a2b3c] focus:border-[#ff9800] focus:outline-none"
               />
             )}
             {authErr && (
@@ -162,38 +162,38 @@ export default function ProfilePage() {
               </p>
             )}
             {authMsg && (
-              <p className="rounded-xl bg-[#EBF3EE] border border-[#2D5A43]/20 px-3 py-2 text-xs text-[#2D5A43]">
+              <p className="rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs text-emerald-700">
                 {authMsg}
               </p>
             )}
             <button
               type="submit"
               disabled={busy}
-              className="w-full rounded-full bg-gradient-to-r from-[#641923] to-[#4a1017] py-3 text-sm font-semibold text-[#fff4df]"
+              className="w-full rounded-full bg-gradient-to-r from-[#ff9800] to-[#ff5757] py-3 font-[var(--font-poppins)] text-sm font-semibold text-white"
             >
               {busy
                 ? "Please wait..."
                 : mode === "signin"
-                  ? "Sign In"
+                  ? "Login"
                   : mode === "signup"
                     ? "Create Account"
                     : "Send Reset Link"}
             </button>
           </form>
 
-          <div className="mt-5 flex justify-center gap-4 text-xs text-[#641923]">
+          <div className="mt-5 flex justify-center gap-4 font-[var(--font-poppins)] text-xs font-medium text-[#c2410c]">
             {mode !== "signin" && (
-              <button type="button" onClick={() => setMode("signin")} className="underline">
-                Sign In
+              <button type="button" onClick={() => setMode("signin")} className="hover:underline">
+                Login
               </button>
             )}
             {mode !== "signup" && (
-              <button type="button" onClick={() => setMode("signup")} className="underline">
+              <button type="button" onClick={() => setMode("signup")} className="hover:underline">
                 Create Account
               </button>
             )}
             {mode !== "reset" && (
-              <button type="button" onClick={() => setMode("reset")} className="underline">
+              <button type="button" onClick={() => setMode("reset")} className="hover:underline">
                 Forgot Password?
               </button>
             )}
@@ -204,193 +204,197 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-gradient-to-r from-[#26070d] via-[#4a1017] to-[#641923] p-6 text-white shadow-lg">
-        <div className="flex items-center gap-4">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#e8b84f] text-[#26070d]">
-            <User className="h-6 w-6" />
-          </div>
-          <div>
-            <h1 className="font-[var(--font-inria)] text-2xl font-bold">
-              {profile?.displayName || user.email}
-            </h1>
-            <p className="text-xs text-[#f8e8cf]">{user.email}</p>
-          </div>
-        </div>
-        <button
-          type="button"
-          onClick={() => signOut()}
-          className="inline-flex items-center gap-2 rounded-full border border-[#e8b84f]/50 px-4 py-2 text-xs font-semibold text-[#fff4df] hover:bg-white/10"
-        >
-          <LogOut className="h-4 w-4" /> Sign Out
-        </button>
-      </div>
-
-      <div className="mt-6 flex flex-wrap gap-2">
-        {(
-          [
-            ["bookings", `My Bookings (${bookings.length})`],
-            ["profile", "Profile & Janma"],
-            ["family", `Family (${family.length})`],
-          ] as const
-        ).map(([k, label]) => (
-          <button
-            key={k}
-            type="button"
-            onClick={() => setTab(k)}
-            className={`rounded-full px-5 py-2 text-xs font-semibold ${
-              tab === k
-                ? "bg-[#641923] text-[#fff4df]"
-                : "border border-[#e7c7a1] bg-[#fffaf1] text-[#4a171b]"
-            }`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-
-      {tab === "bookings" && (
-        <div className="mt-6 space-y-4">
-          {bookings.length === 0 ? (
-            <div className="rounded-2xl border border-[#e7c7a1] bg-[#fffaf1] p-10 text-center text-sm text-[#795b54]">
-              You haven&apos;t booked any pujas yet.
+    <div className="min-h-screen bg-[#fffaf2] pb-12">
+      <div className="page-x pt-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-[#c20863] to-[#e56700] p-6 text-white shadow-md">
+          <div className="flex items-center gap-4">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#c2410c]">
+              <User className="h-6 w-6" />
             </div>
-          ) : (
-            bookings.map((b) => (
-              <div
-                key={b.id}
-                className="rounded-2xl border border-[#e7c7a1] bg-[#fffaf1] p-5 shadow-xs flex flex-wrap items-center justify-between gap-4"
-              >
-                <div>
-                  <h2 className="font-[var(--font-inria)] text-lg font-bold text-[#4a171b]">
-                    {b.pujaTitle}
-                  </h2>
-                  <p className="text-xs text-[#795b54]">{b.templeName}</p>
-                  <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-[#947871]">
-                    <Calendar className="h-3.5 w-3.5 text-[#b77a28]" />
-                    {b.bookingDate} · Sankalpa: {b.sankalpaName || "Devotee"}
-                  </p>
-                </div>
-                <div className="text-right">
-                  <span className="rounded-full bg-[#f8e8cf] px-3 py-1 text-[11px] font-semibold text-[#641923]">
-                    {b.status}
-                  </span>
-                  <p className="mt-2 text-sm font-bold text-[#4a171b]">
-                    ₹{b.amountRupees.toLocaleString("en-IN")}
-                  </p>
-                  {b.confirmationRef && (
-                    <p className="text-[11px] text-[#947871]">
-                      Ref: {b.confirmationRef}
-                    </p>
-                  )}
-                </div>
-              </div>
-            ))
-          )}
+            <div>
+              <h1 className="font-[var(--font-poppins)] text-xl font-semibold">
+                {profile?.displayName || user.email}
+              </h1>
+              <p className="text-xs text-white/85">{user.email}</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => signOut()}
+            className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-[var(--font-poppins)] text-xs font-semibold text-[#c2410c]"
+          >
+            <LogOut className="h-3.5 w-3.5" /> Sign Out
+          </button>
         </div>
-      )}
 
-      {tab === "profile" && profile && (
-        <form
-          onSubmit={handleSaveProfile}
-          className="mt-6 rounded-2xl border border-[#e7c7a1] bg-[#fffaf1] p-6 grid gap-4 sm:grid-cols-2"
-        >
+        <div className="mt-5 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
           {(
             [
-              ["displayName", "Display Name", "text"],
-              ["phone", "Phone", "text"],
-              ["city", "City", "text"],
-              ["gotra", "Gotra", "text"],
-              ["nakshatra", "Nakshatra", "text"],
-              ["birthDate", "Birth Date", "date"],
-              ["birthTime", "Birth Time", "time"],
-              ["birthPlace", "Birth Place", "text"],
+              ["bookings", `My Bookings (${bookings.length})`],
+              ["profile", "Profile & Janma"],
+              ["family", `Family (${family.length})`],
             ] as const
-          ).map(([key, label, type]) => (
-            <div key={key}>
-              <label className="block text-xs font-semibold text-[#4a171b] mb-1">
-                {label}
-              </label>
-              <input
-                type={type}
-                value={profile[key] || ""}
-                onChange={(e) =>
-                  setProfile((prev) =>
-                    prev ? { ...prev, [key]: e.target.value } : prev
-                  )
-                }
-                className="w-full rounded-xl border border-[#e7c7a1] bg-white px-3 py-2 text-sm text-[#4a171b]"
-              />
-            </div>
+          ).map(([k, label]) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setTab(k)}
+              className={`shrink-0 rounded-full px-4 py-1.5 font-[var(--font-poppins)] text-[12px] font-semibold transition-all ${
+                tab === k
+                  ? "bg-gradient-to-r from-[#ff9800] to-[#ea5c26] text-white"
+                  : "border border-[#e2e2e2] bg-white text-[#1a2b3c]"
+              }`}
+            >
+              {label}
+            </button>
           ))}
-          <div className="sm:col-span-2 flex items-center gap-4 pt-2">
-            <button
-              type="submit"
-              className="rounded-full bg-[#641923] px-6 py-2.5 text-sm font-semibold text-[#fff4df]"
-            >
-              Save Profile
-            </button>
-            {saveMsg && <span className="text-xs text-[#2D5A43]">{saveMsg}</span>}
+        </div>
+
+        {tab === "bookings" && (
+          <div className="mt-5 space-y-3.5">
+            {bookings.length === 0 ? (
+              <div className="rounded-2xl border border-[#f2eee8] bg-white p-10 text-center text-sm text-[#515969] shadow-card-raised">
+                You haven&apos;t booked any pujas yet.
+              </div>
+            ) : (
+              bookings.map((b) => (
+                <div
+                  key={b.id}
+                  className="rounded-2xl border border-[#f2eee8] bg-white p-5 shadow-card-raised flex flex-wrap items-center justify-between gap-4"
+                >
+                  <div>
+                    <h2 className="font-[var(--font-poppins)] text-base font-semibold text-[#1a2b3c]">
+                      {b.pujaTitle}
+                    </h2>
+                    <p className="text-xs text-[#515969]">{b.templeName}</p>
+                    <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-[#515969]">
+                      <Calendar className="h-3.5 w-3.5 text-[#ea5c26]" />
+                      {b.bookingDate} · Sankalpa: {b.sankalpaName || "Devotee"}
+                    </p>
+                  </div>
+                  <div className="text-right">
+                    <span className="rounded-full bg-[#fdf4e7] px-3 py-1 font-[var(--font-poppins)] text-[11px] font-semibold text-[#c2410c]">
+                      {b.status}
+                    </span>
+                    <p className="mt-2 font-[var(--font-poppins)] text-sm font-bold text-[#1a2b3c]">
+                      ₹{b.amountRupees.toLocaleString("en-IN")}
+                    </p>
+                    {b.confirmationRef && (
+                      <p className="text-[11px] text-[#515969]">
+                        Ref: {b.confirmationRef}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              ))
+            )}
           </div>
-        </form>
-      )}
+        )}
 
-      {tab === "family" && (
-        <div className="mt-6 space-y-6">
+        {tab === "profile" && profile && (
           <form
-            onSubmit={handleAddFamily}
-            className="rounded-2xl border border-[#e7c7a1] bg-[#fffaf1] p-5 grid gap-3 sm:grid-cols-4"
+            onSubmit={handleSaveProfile}
+            className="mt-5 rounded-2xl border border-[#f2eee8] bg-white p-6 grid gap-4 sm:grid-cols-2 shadow-card-raised"
           >
-            <input
-              type="text"
-              placeholder="Member name"
-              value={famName}
-              onChange={(e) => setFamName(e.target.value)}
-              required
-              className="rounded-xl border border-[#e7c7a1] bg-white px-3 py-2 text-sm"
-            />
-            <input
-              type="text"
-              placeholder="Relation"
-              value={famRel}
-              onChange={(e) => setFamRel(e.target.value)}
-              className="rounded-xl border border-[#e7c7a1] bg-white px-3 py-2 text-sm"
-            />
-            <input
-              type="text"
-              placeholder="Gotra (optional)"
-              value={famGotra}
-              onChange={(e) => setFamGotra(e.target.value)}
-              className="rounded-xl border border-[#e7c7a1] bg-white px-3 py-2 text-sm"
-            />
-            <button
-              type="submit"
-              className="inline-flex items-center justify-center gap-1 rounded-full bg-[#641923] px-4 py-2 text-xs font-semibold text-[#fff4df]"
-            >
-              <Plus className="h-4 w-4" /> Add Member
-            </button>
-          </form>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            {family.map((m) => (
-              <div
-                key={m.id}
-                className="rounded-2xl border border-[#e7c7a1] bg-[#fffaf1] p-4 flex items-center gap-3"
-              >
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f8e8cf] text-[#641923]">
-                  <Users className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="font-bold text-sm text-[#4a171b]">{m.name}</p>
-                  <p className="text-xs text-[#795b54]">
-                    {m.relation} {m.gotra ? `· ${m.gotra}` : ""}
-                  </p>
-                </div>
+            {(
+              [
+                ["displayName", "Display Name", "text"],
+                ["phone", "Phone", "text"],
+                ["city", "City", "text"],
+                ["gotra", "Gotra", "text"],
+                ["nakshatra", "Nakshatra", "text"],
+                ["birthDate", "Birth Date", "date"],
+                ["birthTime", "Birth Time", "time"],
+                ["birthPlace", "Birth Place", "text"],
+              ] as const
+            ).map(([key, label, type]) => (
+              <div key={key}>
+                <label className="block font-[var(--font-poppins)] text-xs font-semibold text-[#1a2b3c] mb-1">
+                  {label}
+                </label>
+                <input
+                  type={type}
+                  value={profile[key] || ""}
+                  onChange={(e) =>
+                    setProfile((prev) =>
+                      prev ? { ...prev, [key]: e.target.value } : prev
+                    )
+                  }
+                  className="w-full rounded-xl border border-[#e2e2e2] bg-white px-3 py-2 text-sm text-[#1a2b3c] focus:border-[#ff9800] focus:outline-none"
+                />
               </div>
             ))}
+            <div className="sm:col-span-2 flex items-center gap-4 pt-2">
+              <button
+                type="submit"
+                className="rounded-full bg-gradient-to-r from-[#ff9800] to-[#ff5757] px-7 py-2.5 font-[var(--font-poppins)] text-sm font-semibold text-white"
+              >
+                Save Profile
+              </button>
+              {saveMsg && <span className="text-xs text-emerald-700">{saveMsg}</span>}
+            </div>
+          </form>
+        )}
+
+        {tab === "family" && (
+          <div className="mt-5 space-y-5">
+            <form
+              onSubmit={handleAddFamily}
+              className="rounded-2xl border border-[#f2eee8] bg-white p-5 grid gap-3 sm:grid-cols-4 shadow-card-raised"
+            >
+              <input
+                type="text"
+                placeholder="Member name"
+                value={famName}
+                onChange={(e) => setFamName(e.target.value)}
+                required
+                className="rounded-xl border border-[#e2e2e2] bg-white px-3 py-2 text-sm focus:border-[#ff9800] focus:outline-none"
+              />
+              <input
+                type="text"
+                placeholder="Relation"
+                value={famRel}
+                onChange={(e) => setFamRel(e.target.value)}
+                className="rounded-xl border border-[#e2e2e2] bg-white px-3 py-2 text-sm focus:border-[#ff9800] focus:outline-none"
+              />
+              <input
+                type="text"
+                placeholder="Gotra (optional)"
+                value={famGotra}
+                onChange={(e) => setFamGotra(e.target.value)}
+                className="rounded-xl border border-[#e2e2e2] bg-white px-3 py-2 text-sm focus:border-[#ff9800] focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center gap-1 rounded-full bg-gradient-to-r from-[#ff9800] to-[#ff5757] px-4 py-2 font-[var(--font-poppins)] text-xs font-semibold text-white"
+              >
+                <Plus className="h-4 w-4" /> Add Member
+              </button>
+            </form>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              {family.map((m) => (
+                <div
+                  key={m.id}
+                  className="rounded-2xl border border-[#f2eee8] bg-white p-4 flex items-center gap-3 shadow-card-raised"
+                >
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#fdf4e7] text-[#ea5c26]">
+                    <Users className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="font-[var(--font-poppins)] font-semibold text-sm text-[#1a2b3c]">
+                      {m.name}
+                    </p>
+                    <p className="text-xs text-[#515969]">
+                      {m.relation} {m.gotra ? `· ${m.gotra}` : ""}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }
