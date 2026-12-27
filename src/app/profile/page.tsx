@@ -15,7 +15,7 @@ import {
 } from "@/lib/api";
 
 export default function ProfilePage() {
-  const { user, loading, signIn, signUp, signOut, resetPassword } = useAuth();
+  const { user, loading, signIn, signInWithGoogle, signUp, signOut, resetPassword } = useAuth();
   const [mode, setMode] = useState<"signin" | "signup" | "reset">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -180,6 +180,48 @@ export default function ProfilePage() {
                     : "Send Reset Link"}
             </button>
           </form>
+
+          <div className="my-4 flex items-center gap-3 text-xs text-[#795b54]">
+            <span className="h-px flex-1 bg-[#e7c7a1]" />
+            <span>or</span>
+            <span className="h-px flex-1 bg-[#e7c7a1]" />
+          </div>
+
+          <button
+            type="button"
+            disabled={busy}
+            onClick={async () => {
+              setAuthErr("");
+              setBusy(true);
+              try {
+                await signInWithGoogle();
+              } catch (err) {
+                setAuthErr(err instanceof Error ? err.message : "Google sign-in failed.");
+                setBusy(false);
+              }
+            }}
+            className="flex w-full items-center justify-center gap-2.5 rounded-full border border-[#e7c7a1] bg-white py-2.5 font-[var(--font-poppins)] text-sm font-semibold text-[#4a171b] shadow-2xs hover:border-[#b77a28] hover:bg-[#fff4df] transition-colors disabled:opacity-60"
+          >
+            <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="#4285F4"
+                d="M23.49 12.27c0-.82-.07-1.64-.21-2.44H12v4.62h6.45c-.28 1.5-1.12 2.77-2.39 3.62v3h3.87c2.26-2.08 3.56-5.15 3.56-8.8z"
+              />
+              <path
+                fill="#34A853"
+                d="M12 24c3.24 0 5.95-1.07 7.93-2.93l-3.87-3c-1.07.72-2.45 1.15-4.06 1.15-3.13 0-5.78-2.11-6.73-4.96H1.27v3.11A12 12 0 0 0 12 24z"
+              />
+              <path
+                fill="#FBBC05"
+                d="M5.27 14.26A7.2 7.2 0 0 1 4.9 12c0-.78.13-1.54.37-2.26V6.63H1.27A12 12 0 0 0 0 12c0 1.93.46 3.76 1.27 5.37l4-3.11z"
+              />
+              <path
+                fill="#EA4335"
+                d="M12 4.78c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.63l4 3.11C6.22 6.89 8.87 4.78 12 4.78z"
+              />
+            </svg>
+            Continue with Google
+          </button>
 
           <div className="mt-5 flex justify-center gap-4 font-[var(--font-poppins)] text-xs font-medium text-[#641923]">
             {mode !== "signin" && (
