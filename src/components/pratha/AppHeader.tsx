@@ -214,6 +214,15 @@ export function AppHeader() {
                 }`}
               />
             </Link>
+
+            <a
+              href="https://pratha.life"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-full border border-[#e8b84f]/40 bg-[#4e0d18] px-3.5 py-1 text-[13px] font-semibold text-[#f7d782] hover:bg-[#5d111e] hover:border-[#f4c85b] transition-colors whitespace-nowrap"
+            >
+              Seva &amp; Donations
+            </a>
           </nav>
 
           {/* Right Controls */}
@@ -374,6 +383,27 @@ export function AppHeader() {
                   );
                 })}
               </div>
+            </div>
+
+            {/* Seva & Donations -> pratha.life */}
+            <div className="mt-5 px-4">
+              <a
+                href="https://pratha.life"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setDrawerOpen(false)}
+                className="flex items-center justify-between rounded-2xl border border-[#e8b84f]/40 bg-gradient-to-r from-[#4a1017] to-[#26070d] px-4 py-3 text-[#f7d782] shadow-sm"
+              >
+                <div>
+                  <p className="font-[var(--font-poppins)] text-[13px] font-semibold">
+                    Seva &amp; Donations
+                  </p>
+                  <p className="text-[11px] text-[#e5cbba]">
+                    Support a sacred cause on pratha.life
+                  </p>
+                </div>
+                <Gift className="h-5 w-5 text-[#f4c85b] shrink-0" />
+              </a>
             </div>
 
             {/* Bottom Brand Banner */}
