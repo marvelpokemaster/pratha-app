@@ -71,7 +71,7 @@ export function TestimonialsSection() {
             </div>
 
             <figcaption className="flex items-center gap-3 border-t border-[#e7c7a1] pt-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#f6cf6b] to-[#e0a838] font-[var(--font-poppins)] text-[13px] font-semibold text-white">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#f6cf6b] to-[#e0a838] font-[var(--font-poppins)] text-[13px] font-semibold text-[#26070d]">
                 {t.initials}
               </div>
               <div className="min-w-0">

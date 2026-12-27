@@ -136,7 +136,7 @@ export default function StorePage() {
           >
             <ShoppingBag className="h-4 w-4 text-[#641923]" />
             <span className="hidden sm:inline">Cart</span>
-            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] px-1 text-[10px] font-bold text-white">
+            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] px-1 text-[10px] font-bold text-[#26070d]">
               {cartCount}
             </span>
           </button>
@@ -216,13 +216,13 @@ export default function StorePage() {
                         <button
                           type="button"
                           onClick={() => add(p)}
-                          className="flex w-full items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] py-2 font-[var(--font-poppins)] text-[12px] sm:text-[13px] font-semibold text-white hover:brightness-105 transition-all"
+                          className="flex w-full items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] py-2 font-[var(--font-poppins)] text-[12px] sm:text-[13px] font-semibold text-[#26070d] hover:brightness-105 transition-all"
                         >
                           <ShoppingBag className="h-3.5 w-3.5" />
                           <span>Buy Now</span>
                         </button>
                       ) : (
-                        <div className="flex w-full items-center justify-between rounded-full bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] px-2.5 py-1.5 text-white">
+                        <div className="flex w-full items-center justify-between rounded-full bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] px-2.5 py-1.5 text-[#26070d]">
                           <button
                             type="button"
                             aria-label="Decrease quantity"
@@ -301,7 +301,7 @@ export default function StorePage() {
                     <Link
                       href="/profile"
                       onClick={() => setDrawerOpen(false)}
-                      className="inline-block rounded-full bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] px-6 py-2.5 font-[var(--font-poppins)] text-xs font-semibold text-white"
+                      className="inline-block rounded-full bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] px-6 py-2.5 font-[var(--font-poppins)] text-xs font-semibold text-[#26070d]"
                     >
                       Sign In
                     </Link>
@@ -397,7 +397,7 @@ export default function StorePage() {
                       <Link
                         href="/profile"
                         onClick={() => setDrawerOpen(false)}
-                        className="inline-block rounded-full bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] px-6 py-2 font-[var(--font-poppins)] text-xs font-semibold text-white"
+                        className="inline-block rounded-full bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] px-6 py-2 font-[var(--font-poppins)] text-xs font-semibold text-[#26070d]"
                       >
                         Sign In / Register
                       </Link>

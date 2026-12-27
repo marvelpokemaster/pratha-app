@@ -53,9 +53,9 @@ export default function PujaPage() {
       <div className="bg-gradient-to-br from-[#4f0d18]/90 via-[#380912]/80 to-transparent border-b border-[#e8b84f]/15 pt-6 pb-4">
         <div className="page-x">
           <h1 className="font-[var(--font-poppins)] text-[22px] sm:text-[28px] font-bold text-[#fff8ed]">
-            Upcoming <span className="text-[#641923]">Special Pujas</span>
+            Upcoming <span className="text-[#f4c85b]">Special Pujas</span>
           </h1>
-          <p className="mt-1 font-[var(--font-quicksand)] text-[14px] sm:text-[15px] font-medium text-[#795b54]">
+          <p className="mt-1 font-[var(--font-quicksand)] text-[14px] sm:text-[15px] font-medium text-[#e5cbba]">
             Book authentic Vedic pujas at partnered temples and receive holy prasad at home.
           </p>
 
@@ -162,7 +162,7 @@ export default function PujaPage() {
                       <button
                         type="button"
                         onClick={() => setSelected(puja)}
-                        className="rounded-2xl bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] px-6 py-2 font-[var(--font-poppins)] text-[13px] font-semibold text-white hover:brightness-105 transition-all"
+                        className="rounded-2xl bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] px-6 py-2 font-[var(--font-poppins)] text-[13px] font-semibold text-[#26070d] hover:brightness-105 transition-all"
                       >
                         Book Puja
                       </button>

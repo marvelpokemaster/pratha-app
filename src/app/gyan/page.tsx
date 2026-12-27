@@ -358,7 +358,7 @@ export default function GyanPage() {
                         href={s.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-4 self-start inline-block rounded-full bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] px-5 py-2 font-[var(--font-poppins)] text-xs font-semibold text-white"
+                        className="mt-4 self-start inline-block rounded-full bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] px-5 py-2 font-[var(--font-poppins)] text-xs font-semibold text-[#26070d]"
                       >
                         {embedUrl ? "Watch on YouTube" : "Open Official Portal"}
                       </a>

@@ -113,7 +113,7 @@ export function UpcomingPujasSection({
                     <button
                       type="button"
                       onClick={() => onSelectPuja(puja)}
-                      className="rounded-2xl bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] px-6 py-2 font-[var(--font-poppins)] text-[13px] font-semibold text-white hover:brightness-105 transition-all"
+                      className="rounded-2xl bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] px-6 py-2 font-[var(--font-poppins)] text-[13px] font-semibold text-[#26070d] hover:brightness-105 transition-all"
                     >
                       Book Puja
                     </button>
