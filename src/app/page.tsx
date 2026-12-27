@@ -63,7 +63,7 @@ export default function HomePage() {
   }, []);
 
   return (
-    <div className="bg-[#fffaf2] overflow-hidden -mt-16 flex flex-col">
+    <div className="bg-[#fff8ed] overflow-hidden -mt-16 flex flex-col">
       {/* Section 0 — Hero (pink -> cream gradient + 2-col vertical marquee) */}
       <HeroSection
         pujas={pujas}
@@ -107,7 +107,7 @@ export default function HomePage() {
           type="button"
           aria-label="Scroll to top"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-20 md:bottom-6 right-5 md:right-6 z-50 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#ea5c26] hover:bg-[#ff5757] text-white shadow-lg transition-colors"
+          className="fixed bottom-20 md:bottom-6 right-5 md:right-6 z-50 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#641923] hover:bg-[#4a1017] text-white shadow-lg transition-colors"
         >
           <ArrowUp className="h-5 w-5" />
         </button>

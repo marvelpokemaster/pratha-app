@@ -40,13 +40,13 @@ export function HowItWorksSection() {
   const ActiveIcon = current.icon;
 
   return (
-    <section className="bg-gradient-to-r from-[#c20863] to-[#e56700] py-14 md:py-20 text-white">
+    <section className="bg-gradient-to-r from-[#641923] to-[#96611c] py-14 md:py-20 text-white">
       <div className="page-x">
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-16 items-center">
           {/* Left Column: Heading + Interactive Vertical Steps */}
           <div className="max-w-md">
             <h2 className="font-[var(--font-poppins)] text-[22px] md:text-[32px] leading-tight font-semibold">
-              How to <span className="text-[#ffd27a]">Book Puja</span> with Pratha?
+              How to <span className="text-[#e8b84f]">Book Puja</span> with Pratha?
             </h2>
 
             {/* Desktop Vertical Steps */}
@@ -61,11 +61,11 @@ export function HowItWorksSection() {
                     className="group flex items-stretch gap-4 text-left"
                   >
                     {/* Vertical 6px track */}
-                    <div className="relative w-1.5 shrink-0 overflow-hidden rounded-full bg-[#e2e2e2]/40">
+                    <div className="relative w-1.5 shrink-0 overflow-hidden rounded-full bg-[#e7c7a1]/40">
                       <div
                         className={`w-full rounded-full transition-all duration-300 ${
                           isActive
-                            ? "h-full bg-gradient-to-b from-[#ffd27a] to-[#ff5757]"
+                            ? "h-full bg-gradient-to-b from-[#e8b84f] to-[#4a1017]"
                             : "h-0 bg-transparent"
                         }`}
                       />
@@ -92,16 +92,16 @@ export function HowItWorksSection() {
 
           {/* Right Column: Glowing 16:9 Step Preview Card */}
           <div>
-            <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-[#1a2b3c] drop-shadow-[0px_0px_8px_rgba(255,255,255,0.8)] flex flex-col items-center justify-center p-6 md:p-10 text-center">
+            <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-[#4a171b] drop-shadow-[0px_0px_8px_rgba(255,255,255,0.8)] flex flex-col items-center justify-center p-6 md:p-10 text-center">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#5a0c20] via-[#1a2b3c] to-[#26070d]"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#26070d] via-[#4a171b] to-[#26070d]"
               />
               <div className="relative z-10 flex flex-col items-center">
-                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-r from-[#ff9800] to-[#ff5757] text-white shadow-lg">
+                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-r from-[#b77a28] to-[#4a1017] text-white shadow-lg">
                   <ActiveIcon className="h-8 w-8" />
                 </div>
-                <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 font-[var(--font-poppins)] text-[11px] font-semibold text-[#ffd27a]">
+                <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 font-[var(--font-poppins)] text-[11px] font-semibold text-[#e8b84f]">
                   <Play className="h-3 w-3 fill-current" />
                   Step {active + 1} of 4
                 </span>
@@ -129,7 +129,7 @@ export function HowItWorksSection() {
                       <div
                         className={`h-full rounded-full transition-all duration-300 ${
                           isActive
-                            ? "w-full bg-gradient-to-r from-[#ffd27a] to-[#ff5757]"
+                            ? "w-full bg-gradient-to-r from-[#e8b84f] to-[#4a1017]"
                             : "w-0"
                         }`}
                       />

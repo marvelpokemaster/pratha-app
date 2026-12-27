@@ -84,7 +84,7 @@ export function AppHeader() {
     <>
       <header
         ref={headerRef}
-        className="sticky top-0 z-50 h-16 w-full bg-white/40 backdrop-blur-xl shadow-top-bar text-[#1a2b3c]"
+        className="sticky top-0 z-50 h-16 w-full bg-white/40 backdrop-blur-xl shadow-top-bar text-[#4a171b]"
       >
         <div className="page-x flex h-full items-center justify-between gap-4">
           {/* Mobile left menu button */}
@@ -92,7 +92,7 @@ export function AppHeader() {
             type="button"
             onClick={() => setDrawerOpen(true)}
             aria-label="Open menu"
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-[#1a2b3c] hover:bg-black/5 md:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-[#4a171b] hover:bg-black/5 md:hidden"
           >
             <Menu className="h-6 w-6" />
           </button>
@@ -104,7 +104,7 @@ export function AppHeader() {
               alt="Pratha"
               className="h-8 w-8 rounded-lg object-contain bg-[#26070d] p-0.5 shadow-xs"
             />
-            <span className="font-[var(--font-poppins)] text-[22px] font-semibold tracking-tight text-[#1a2b3c]">
+            <span className="font-[var(--font-poppins)] text-[22px] font-semibold tracking-tight text-[#4a171b]">
               Pratha
             </span>
           </Link>
@@ -118,11 +118,11 @@ export function AppHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="group relative py-1 text-[#1a2b3c] hover:text-[#c2410c] transition-colors whitespace-nowrap"
+                className="group relative py-1 text-[#4a171b] hover:text-[#641923] transition-colors whitespace-nowrap"
               >
                 {item.label}
                 <span
-                  className={`mx-auto mt-0.5 block h-0.5 rounded-full bg-[#ff9800] transition-all duration-200 ${
+                  className={`mx-auto mt-0.5 block h-0.5 rounded-full bg-[#b77a28] transition-all duration-200 ${
                     isActive(item.href) ? "w-full" : "w-0 group-hover:w-full"
                   }`}
                 />
@@ -139,7 +139,7 @@ export function AppHeader() {
                 type="button"
                 aria-expanded={panchangOpen}
                 onClick={() => setPanchangOpen((v) => !v)}
-                className="group relative flex items-center gap-1 py-1 text-[#1a2b3c] hover:text-[#c2410c] transition-colors whitespace-nowrap"
+                className="group relative flex items-center gap-1 py-1 text-[#4a171b] hover:text-[#641923] transition-colors whitespace-nowrap"
               >
                 <span>Panchang</span>
                 <ChevronDown
@@ -149,13 +149,13 @@ export function AppHeader() {
                 />
               </button>
               <span
-                className={`mx-auto -mt-0.5 block h-0.5 rounded-full bg-[#ff9800] transition-all duration-200 ${
+                className={`mx-auto -mt-0.5 block h-0.5 rounded-full bg-[#b77a28] transition-all duration-200 ${
                   isActive("/panchang") ? "w-full" : "w-0"
                 }`}
               />
               {panchangOpen && (
                 <div className="absolute left-0 top-full w-56 pt-2">
-                  <div className="overflow-hidden rounded-xl border border-[#e2e2e2] bg-white p-1.5 drop-shadow-lg">
+                  <div className="overflow-hidden rounded-xl border border-[#e7c7a1] bg-white p-1.5 drop-shadow-lg">
                     {PANCHANG_DROPDOWN.map((sub) => {
                       const Icon = sub.icon;
                       return (
@@ -163,7 +163,7 @@ export function AppHeader() {
                           key={sub.href}
                           href={sub.href}
                           onClick={() => setPanchangOpen(false)}
-                          className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-[14px] font-medium text-[#1a2b3c] hover:bg-[#1a2b3c] hover:text-white transition-colors"
+                          className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-[14px] font-medium text-[#4a171b] hover:bg-[#4a171b] hover:text-white transition-colors"
                         >
                           <Icon className="h-4 w-4 shrink-0" />
                           <span>{sub.label}</span>
@@ -177,11 +177,11 @@ export function AppHeader() {
 
             <Link
               href="/rashifal"
-              className="group relative py-1 text-[#1a2b3c] hover:text-[#c2410c] transition-colors whitespace-nowrap"
+              className="group relative py-1 text-[#4a171b] hover:text-[#641923] transition-colors whitespace-nowrap"
             >
               Rashifal
               <span
-                className={`mx-auto mt-0.5 block h-0.5 rounded-full bg-[#ff9800] transition-all duration-200 ${
+                className={`mx-auto mt-0.5 block h-0.5 rounded-full bg-[#b77a28] transition-all duration-200 ${
                   isActive("/rashifal") ? "w-full" : "w-0 group-hover:w-full"
                 }`}
               />
@@ -189,11 +189,11 @@ export function AppHeader() {
 
             <Link
               href="/gyan"
-              className="group relative py-1 text-[#1a2b3c] hover:text-[#c2410c] transition-colors whitespace-nowrap"
+              className="group relative py-1 text-[#4a171b] hover:text-[#641923] transition-colors whitespace-nowrap"
             >
               Gyan
               <span
-                className={`mx-auto mt-0.5 block h-0.5 rounded-full bg-[#ff9800] transition-all duration-200 ${
+                className={`mx-auto mt-0.5 block h-0.5 rounded-full bg-[#b77a28] transition-all duration-200 ${
                   isActive("/gyan") ? "w-full" : "w-0 group-hover:w-full"
                 }`}
               />
@@ -204,7 +204,7 @@ export function AppHeader() {
           <div className="flex items-center gap-3">
             <Link
               href="/profile"
-              className="hidden md:inline-flex items-center justify-center rounded-3xl border-2 border-[#ff9800] bg-white/70 px-7 py-1 font-[var(--font-poppins)] text-[14px] font-semibold text-[#c2410c] hover:opacity-75 transition-opacity whitespace-nowrap"
+              className="hidden md:inline-flex items-center justify-center rounded-3xl border-2 border-[#b77a28] bg-white/70 px-7 py-1 font-[var(--font-poppins)] text-[14px] font-semibold text-[#641923] hover:opacity-75 transition-opacity whitespace-nowrap"
             >
               {user ? "Account" : "Login"}
             </Link>
@@ -216,14 +216,14 @@ export function AppHeader() {
                 aria-label="Select language"
                 aria-expanded={langOpen}
                 onClick={() => setLangOpen((v) => !v)}
-                className="flex h-8 min-w-14 items-center justify-center gap-1 rounded-2xl border border-[#e2e2e2] bg-white/80 px-2.5 font-[var(--font-poppins)] text-[12px] font-semibold text-[#1a2b3c] hover:border-[#1a2b3c]/40 transition-colors"
+                className="flex h-8 min-w-14 items-center justify-center gap-1 rounded-2xl border border-[#e7c7a1] bg-white/80 px-2.5 font-[var(--font-poppins)] text-[12px] font-semibold text-[#4a171b] hover:border-[#4a171b]/40 transition-colors"
               >
                 <span>{currentLang.short}</span>
-                <ChevronDown className="h-3.5 w-3.5 text-[#515969]" />
+                <ChevronDown className="h-3.5 w-3.5 text-[#795b54]" />
               </button>
               {langOpen && (
                 <div className="absolute right-0 top-full w-40 pt-2">
-                  <div className="overflow-hidden rounded-xl border border-[#e2e2e2] bg-white p-1.5 drop-shadow-lg">
+                  <div className="overflow-hidden rounded-xl border border-[#e7c7a1] bg-white p-1.5 drop-shadow-lg">
                     {LANGUAGE_OPTIONS.map((opt) => (
                       <button
                         key={opt.code}
@@ -234,8 +234,8 @@ export function AppHeader() {
                         }}
                         className={`flex w-full items-center justify-between rounded-lg px-3 py-2 font-[var(--font-poppins)] text-[13px] font-medium transition-colors ${
                           language === opt.code
-                            ? "bg-[#1a2b3c] text-white"
-                            : "text-[#1a2b3c] hover:bg-[#fdf4e7]"
+                            ? "bg-[#4a171b] text-white"
+                            : "text-[#4a171b] hover:bg-[#fff4df]"
                         }`}
                       >
                         <span>{opt.label}</span>
@@ -267,7 +267,7 @@ export function AppHeader() {
                   alt="Pratha"
                   className="h-7 w-7 rounded-lg bg-[#26070d] p-0.5 object-contain"
                 />
-                <span className="font-[var(--font-poppins)] text-lg font-semibold text-[#1a2b3c]">
+                <span className="font-[var(--font-poppins)] text-lg font-semibold text-[#4a171b]">
                   Pratha
                 </span>
               </div>
@@ -275,7 +275,7 @@ export function AppHeader() {
                 type="button"
                 aria-label="Close menu"
                 onClick={() => setDrawerOpen(false)}
-                className="rounded-lg p-1.5 text-[#1a2b3c] hover:bg-[#f2f2f2]"
+                className="rounded-lg p-1.5 text-[#4a171b] hover:bg-[#f5e7d2]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -283,9 +283,9 @@ export function AppHeader() {
 
             {/* Pink-to-Orange Welcome Card */}
             <div className="px-4">
-              <div className="rounded-2xl bg-gradient-to-r from-[#c20863] to-[#e56700] p-5 text-white shadow-md">
+              <div className="rounded-2xl bg-gradient-to-r from-[#641923] to-[#96611c] p-5 text-white shadow-md">
                 <div className="flex items-center gap-3.5">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#f2f2f2] text-[#c2410c]">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#f5e7d2] text-[#641923]">
                     <User className="h-6 w-6" />
                   </div>
                   <div className="min-w-0">
@@ -302,7 +302,7 @@ export function AppHeader() {
                 <Link
                   href="/profile"
                   onClick={() => setDrawerOpen(false)}
-                  className="mt-4 block w-full rounded-full bg-white py-2.5 text-center font-[var(--font-poppins)] text-[14px] font-semibold text-[#c2410c] shadow-xs"
+                  className="mt-4 block w-full rounded-full bg-white py-2.5 text-center font-[var(--font-poppins)] text-[14px] font-semibold text-[#641923] shadow-xs"
                 >
                   {user ? "My Account" : "Login"}
                 </Link>
@@ -318,26 +318,26 @@ export function AppHeader() {
                   const next = LANGUAGE_OPTIONS[(idx + 1) % LANGUAGE_OPTIONS.length];
                   setLanguage(next.code);
                 }}
-                className="flex items-center justify-between rounded-xl border border-[#e2e2e2] bg-white px-3 py-2.5 text-[13px] font-medium text-[#1a2b3c]"
+                className="flex items-center justify-between rounded-xl border border-[#e7c7a1] bg-white px-3 py-2.5 text-[13px] font-medium text-[#4a171b]"
               >
                 <span>Language</span>
-                <span className="rounded-full bg-[#fdf4e7] px-2 py-0.5 text-[11px] font-semibold text-[#c2410c]">
+                <span className="rounded-full bg-[#fff4df] px-2 py-0.5 text-[11px] font-semibold text-[#641923]">
                   {currentLang.short}
                 </span>
               </button>
               <Link
                 href="/gyan"
                 onClick={() => setDrawerOpen(false)}
-                className="flex items-center gap-2 rounded-xl border border-[#e2e2e2] bg-white px-3 py-2.5 text-[13px] font-medium text-[#1a2b3c]"
+                className="flex items-center gap-2 rounded-xl border border-[#e7c7a1] bg-white px-3 py-2.5 text-[13px] font-medium text-[#4a171b]"
               >
-                <HelpCircle className="h-4 w-4 text-[#515969]" />
+                <HelpCircle className="h-4 w-4 text-[#795b54]" />
                 <span>Help</span>
               </Link>
             </div>
 
             {/* Explore Tiles */}
             <div className="mt-6 px-4">
-              <p className="font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-widest text-[#515969]">
+              <p className="font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-widest text-[#795b54]">
                 Explore
               </p>
               <div className="mt-3 grid grid-cols-4 gap-2.5">
@@ -348,10 +348,10 @@ export function AppHeader() {
                       key={tile.label}
                       href={tile.href}
                       onClick={() => setDrawerOpen(false)}
-                      className="drawer-tile-pattern flex flex-col items-center justify-center gap-1.5 rounded-2xl border border-[#f2eee8] p-2.5 text-center transition-transform active:scale-95"
+                      className="drawer-tile-pattern flex flex-col items-center justify-center gap-1.5 rounded-2xl border border-[#e7c7a1] p-2.5 text-center transition-transform active:scale-95"
                     >
-                      <Icon className="h-5 w-5 text-[#ea5c26]" />
-                      <span className="font-[var(--font-poppins)] text-[10px] font-semibold leading-tight text-[#1a2b3c]">
+                      <Icon className="h-5 w-5 text-[#641923]" />
+                      <span className="font-[var(--font-poppins)] text-[10px] font-semibold leading-tight text-[#4a171b]">
                         {tile.label}
                       </span>
                     </Link>
@@ -362,17 +362,17 @@ export function AppHeader() {
 
             {/* Bottom Brand Banner */}
             <div className="mt-auto p-4">
-              <div className="flex items-center gap-3 rounded-2xl border border-[#f2eee8] bg-[#fdf4e7] p-3.5">
+              <div className="flex items-center gap-3 rounded-2xl border border-[#e7c7a1] bg-[#fff4df] p-3.5">
                 <img
                   src="/logo.png"
                   alt="Pratha"
                   className="h-10 w-10 rounded-xl bg-[#26070d] p-1 object-contain"
                 />
                 <div>
-                  <p className="font-[var(--font-poppins)] text-[13px] font-semibold text-[#1a2b3c]">
+                  <p className="font-[var(--font-poppins)] text-[13px] font-semibold text-[#4a171b]">
                     Pratha Sacred Sanctuary
                   </p>
-                  <p className="text-[11px] text-[#515969]">
+                  <p className="text-[11px] text-[#795b54]">
                     Authentic Vedic Pujas &amp; Panchang
                   </p>
                 </div>

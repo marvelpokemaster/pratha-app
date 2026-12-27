@@ -74,11 +74,11 @@ export function HeroSection({
   ];
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#fce4ec] via-[#fdf4e7] to-[#fffaf2] pt-16">
+    <section className="relative overflow-hidden bg-gradient-to-b from-[#f8e8cf] via-[#fff4df] to-[#fff8ed] pt-16">
       {/* Decorative top-right blurred orange orb */}
       <div
         aria-hidden="true"
-        className="pointer-events-none hidden md:block absolute -top-20 right-[-6rem] h-[28rem] w-[28rem] rounded-full bg-[#ffc46b]/25 blur-3xl"
+        className="pointer-events-none hidden md:block absolute -top-20 right-[-6rem] h-[28rem] w-[28rem] rounded-full bg-[#e8b84f]/25 blur-3xl"
       />
 
       <div className="relative page-x py-8 md:py-12 lg:py-0 lg:min-h-[664px] flex items-center">
@@ -86,21 +86,21 @@ export function HeroSection({
           {/* Left Column */}
           <div className="py-2 lg:py-12">
             {/* Trust Pill Badge */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#ff9800]/20 bg-white/70 px-3 py-1.5 backdrop-blur-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#ff9800]" />
-              <span className="font-[var(--font-poppins)] text-[11px] md:text-[12px] font-medium text-[#1a2b3c]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#b77a28]/20 bg-white/70 px-3 py-1.5 backdrop-blur-sm">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#b77a28]" />
+              <span className="font-[var(--font-poppins)] text-[11px] md:text-[12px] font-medium text-[#4a171b]">
                 Authentic Vedic Pujas &amp; Temple Offerings on Pratha
               </span>
             </div>
 
             {/* H1 Headline — Poppins 600 */}
-            <h1 className="mt-5 font-[var(--font-poppins)] text-[28px] leading-[36px] md:text-[40px] md:leading-[48px] lg:text-[52px] lg:leading-[62px] font-semibold tracking-[-0.025em] text-[#1a2b3c]">
+            <h1 className="mt-5 font-[var(--font-poppins)] text-[28px] leading-[36px] md:text-[40px] md:leading-[48px] lg:text-[52px] lg:leading-[62px] font-semibold tracking-[-0.025em] text-[#4a171b]">
               Experience Hindu Pujas &amp; Rituals with{" "}
-              <span className="text-[#c2410c]">Pratha</span>
+              <span className="text-[#641923]">Pratha</span>
             </h1>
 
             {/* Lead — Quicksand 500 */}
-            <p className="mt-4 max-w-xl font-[var(--font-quicksand)] text-[15px] leading-[22px] md:text-[17px] md:leading-[26px] lg:text-[18px] lg:leading-[28px] font-medium text-[#515969]">
+            <p className="mt-4 max-w-xl font-[var(--font-quicksand)] text-[15px] leading-[22px] md:text-[17px] md:leading-[26px] lg:text-[18px] lg:leading-[28px] font-medium text-[#795b54]">
               Offer Pujas, Watch Live Darshan &amp; receive Holy Prasad at your
               home from revered temples across India.
             </p>
@@ -109,14 +109,14 @@ export function HeroSection({
             <div className="mt-7 flex flex-row flex-wrap items-center gap-3">
               <Link
                 href="/puja"
-                className="flex-1 sm:flex-none inline-flex min-h-11 md:min-w-54 items-center justify-center rounded-2xl bg-gradient-to-r from-[#ff9800] to-[#ea5c26] px-6 py-3.5 font-[var(--font-poppins)] text-[14px] md:text-[15px] font-semibold text-white shadow-sm hover:brightness-105 transition-all whitespace-nowrap"
+                className="flex-1 sm:flex-none inline-flex min-h-11 md:min-w-54 items-center justify-center rounded-2xl bg-gradient-to-r from-[#b77a28] to-[#641923] px-6 py-3.5 font-[var(--font-poppins)] text-[14px] md:text-[15px] font-semibold text-white shadow-sm hover:brightness-105 transition-all whitespace-nowrap"
               >
                 <span className="sm:hidden">Book Puja</span>
                 <span className="hidden sm:inline">Participate in Puja</span>
               </Link>
               <Link
                 href="/bhet"
-                className="flex-1 sm:flex-none inline-flex min-h-11 md:min-w-54 items-center justify-center gap-2 rounded-2xl border border-[#1a2b3c] bg-white px-6 py-3.5 font-[var(--font-poppins)] text-[14px] md:text-[15px] font-semibold text-[#1a2b3c] hover:bg-[#1a2b3c] hover:text-white transition-colors whitespace-nowrap"
+                className="flex-1 sm:flex-none inline-flex min-h-11 md:min-w-54 items-center justify-center gap-2 rounded-2xl border border-[#4a171b] bg-white px-6 py-3.5 font-[var(--font-poppins)] text-[14px] md:text-[15px] font-semibold text-[#4a171b] hover:bg-[#4a171b] hover:text-white transition-colors whitespace-nowrap"
               >
                 <Smartphone className="h-4 w-4 hidden sm:inline" />
                 <span>Offer Bhet &amp; Seva</span>
@@ -128,14 +128,14 @@ export function HeroSection({
               {stats.map((stat, idx) => (
                 <div
                   key={stat.label}
-                  className={`rounded-[16px] border border-[#ff9800]/15 bg-white/70 p-3 md:p-3.5 backdrop-blur-sm ${
+                  className={`rounded-[16px] border border-[#b77a28]/15 bg-white/70 p-3 md:p-3.5 backdrop-blur-sm ${
                     idx === 3 ? "hidden md:block" : ""
                   }`}
                 >
-                  <p className="font-[var(--font-poppins)] text-[18px] md:text-[22px] font-semibold leading-tight text-[#1a2b3c]">
+                  <p className="font-[var(--font-poppins)] text-[18px] md:text-[22px] font-semibold leading-tight text-[#4a171b]">
                     {stat.value}
                   </p>
-                  <p className="mt-0.5 font-[var(--font-quicksand)] text-[11px] md:text-[12px] font-medium leading-tight text-[#515969]">
+                  <p className="mt-0.5 font-[var(--font-quicksand)] text-[11px] md:text-[12px] font-medium leading-tight text-[#795b54]">
                     {stat.label}
                   </p>
                 </div>
@@ -152,7 +152,7 @@ export function HeroSection({
                   {colALoop.map((item, idx) => (
                     <div
                       key={`colA-${idx}`}
-                      className="overflow-hidden rounded-[16px] border border-[#f2eee8] bg-[#1a1310] shadow-sm aspect-[4/5] relative shrink-0"
+                      className="overflow-hidden rounded-[16px] border border-[#e7c7a1] bg-[#1a1310] shadow-sm aspect-[4/5] relative shrink-0"
                     >
                       <SafeImage
                         src={item.fallback}
@@ -180,7 +180,7 @@ export function HeroSection({
                   {colBLoop.map((item, idx) => (
                     <div
                       key={`colB-${idx}`}
-                      className="overflow-hidden rounded-[16px] border border-[#f2eee8] bg-[#1a1310] shadow-sm aspect-[4/5] relative shrink-0"
+                      className="overflow-hidden rounded-[16px] border border-[#e7c7a1] bg-[#1a1310] shadow-sm aspect-[4/5] relative shrink-0"
                     >
                       <SafeImage
                         src={item.fallback}

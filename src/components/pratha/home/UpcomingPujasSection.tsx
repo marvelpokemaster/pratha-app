@@ -21,16 +21,16 @@ export function UpcomingPujasSection({
     <section className="py-12 page-x flex flex-col gap-6">
       {/* Header matching Utsav */}
       <div className="flex flex-col gap-2 md:items-center md:text-center">
-        <h2 className="font-[var(--font-poppins)] text-[18px] leading-[26px] md:text-[26px] md:leading-[34px] font-semibold text-[#1a2b3c]">
-          Upcoming <span className="text-[#c2410c]">Special</span> Pujas on Pratha
+        <h2 className="font-[var(--font-poppins)] text-[18px] leading-[26px] md:text-[26px] md:leading-[34px] font-semibold text-[#4a171b]">
+          Upcoming <span className="text-[#641923]">Special</span> Pujas on Pratha
         </h2>
         <div className="hidden sm:flex flex-wrap items-center justify-center gap-4">
-          <p className="font-[var(--font-quicksand)] text-[16px] leading-[24px] font-medium text-[#515969]">
+          <p className="font-[var(--font-quicksand)] text-[16px] leading-[24px] font-medium text-[#795b54]">
             Offer your Puja to get Blessings &amp; Prasad delivered home.
           </p>
           <Link
             href="/puja"
-            className="inline-flex items-center gap-1 font-[var(--font-poppins)] text-[15px] font-medium text-[#c2410c] hover:underline"
+            className="inline-flex items-center gap-1 font-[var(--font-poppins)] text-[15px] font-medium text-[#641923] hover:underline"
           >
             View All Pujas
             <ArrowRight className="h-4 w-4" />
@@ -44,12 +44,12 @@ export function UpcomingPujasSection({
           {[1, 2, 3].map((i) => (
             <div
               key={i}
-              className="h-[420px] min-w-[288px] md:min-w-[332px] rounded-[16px] bg-[#f2eee8] animate-pulse shrink-0"
+              className="h-[420px] min-w-[288px] md:min-w-[332px] rounded-[16px] bg-[#e7c7a1] animate-pulse shrink-0"
             />
           ))}
         </div>
       ) : pujas.length === 0 ? (
-        <div className="rounded-[16px] border border-[#f2eee8] bg-white p-10 text-center text-sm text-[#515969]">
+        <div className="rounded-[16px] border border-[#e7c7a1] bg-white p-10 text-center text-sm text-[#795b54]">
           No published pujas found yet. Visit the Puja page to refresh.
         </div>
       ) : (
@@ -79,22 +79,22 @@ export function UpcomingPujasSection({
               <div className="flex flex-1 flex-col p-1" style={{ backgroundColor: "#070904" }}>
                 <div className="flex flex-1 flex-col justify-between gap-2 rounded-2xl bg-white px-3.5 pt-3.5 pb-1">
                   <div>
-                    <h4 className="line-clamp-2 md:line-clamp-1 font-[var(--font-quicksand)] text-[13px] md:text-[14px] font-semibold bg-gradient-to-r from-[#c20863] to-[#e56700] bg-clip-text text-transparent">
+                    <h4 className="line-clamp-2 md:line-clamp-1 font-[var(--font-quicksand)] text-[13px] md:text-[14px] font-semibold bg-gradient-to-r from-[#641923] to-[#96611c] bg-clip-text text-transparent">
                       ● {puja.offeringKind ? puja.offeringKind.replaceAll("_", " ") : "Sacred Puja Offering"}
                     </h4>
 
-                    <h3 className="mt-1 line-clamp-2 font-[var(--font-poppins)] text-[15px] md:text-[16px] leading-[22px] font-semibold text-[#1a2b3c]">
+                    <h3 className="mt-1 line-clamp-2 font-[var(--font-poppins)] text-[15px] md:text-[16px] leading-[22px] font-semibold text-[#4a171b]">
                       {puja.title}
                     </h3>
 
-                    <div className="mt-2.5 space-y-1 font-[var(--font-quicksand)] text-[13px] md:text-[14px] font-medium text-[#515969]">
+                    <div className="mt-2.5 space-y-1 font-[var(--font-quicksand)] text-[13px] md:text-[14px] font-medium text-[#795b54]">
                       <p className="flex items-center gap-1.5 line-clamp-1">
-                        <MapPin className="h-3.5 w-3.5 shrink-0 text-[#ea5c26]" />
+                        <MapPin className="h-3.5 w-3.5 shrink-0 text-[#641923]" />
                         <span className="truncate">{puja.templeName}</span>
                       </p>
                       {puja.durationStr && (
                         <p className="flex items-center gap-1.5 line-clamp-1">
-                          <Calendar className="h-3.5 w-3.5 shrink-0 text-[#ea5c26]" />
+                          <Calendar className="h-3.5 w-3.5 shrink-0 text-[#641923]" />
                           <span className="truncate">{puja.durationStr}</span>
                         </p>
                       )}
@@ -102,9 +102,9 @@ export function UpcomingPujasSection({
                   </div>
 
                   {/* Card Footer */}
-                  <div className="mt-2 flex items-center justify-between border-t border-[#e2e2e2] py-2.5">
+                  <div className="mt-2 flex items-center justify-between border-t border-[#e7c7a1] py-2.5">
                     <div>
-                      <p className="font-[var(--font-inria)] text-[18px] font-bold leading-none text-[#1a2b3c]">
+                      <p className="font-[var(--font-inria)] text-[18px] font-bold leading-none text-[#4a171b]">
                         {puja.priceRupees === 0
                           ? "Free Seva"
                           : `₹${puja.priceRupees.toLocaleString("en-IN")}`}
@@ -113,7 +113,7 @@ export function UpcomingPujasSection({
                     <button
                       type="button"
                       onClick={() => onSelectPuja(puja)}
-                      className="rounded-2xl bg-gradient-to-r from-[#ff9800] to-[#ff5757] px-6 py-2 font-[var(--font-poppins)] text-[13px] font-semibold text-white hover:brightness-105 transition-all"
+                      className="rounded-2xl bg-gradient-to-r from-[#b77a28] to-[#4a1017] px-6 py-2 font-[var(--font-poppins)] text-[13px] font-semibold text-white hover:brightness-105 transition-all"
                     >
                       Book Puja
                     </button>
@@ -129,7 +129,7 @@ export function UpcomingPujasSection({
       <div className="sm:hidden text-center">
         <Link
           href="/puja"
-          className="inline-flex items-center gap-1 font-[var(--font-poppins)] text-[14px] font-semibold text-[#c2410c]"
+          className="inline-flex items-center gap-1 font-[var(--font-poppins)] text-[14px] font-semibold text-[#641923]"
         >
           View All Pujas
           <ArrowRight className="h-4 w-4" />

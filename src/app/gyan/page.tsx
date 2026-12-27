@@ -113,14 +113,14 @@ export default function GyanPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fffaf2] pb-12">
-      <div className="bg-gradient-to-b from-[#fce4ec] via-[#fdf4e7] to-[#fffaf2] pt-6 pb-4">
+    <div className="min-h-screen bg-[#fff8ed] pb-12">
+      <div className="bg-gradient-to-b from-[#f8e8cf] via-[#fff4df] to-[#fff8ed] pt-6 pb-4">
         <div className="page-x">
-          <span className="inline-flex items-center gap-1.5 font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#c2410c]">
+          <span className="inline-flex items-center gap-1.5 font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#641923]">
             <BookOpen className="h-3.5 w-3.5" /> Sacred Library
           </span>
-          <h1 className="mt-1 font-[var(--font-poppins)] text-[22px] sm:text-[28px] font-semibold text-[#1a2b3c]">
-            Dharmik <span className="text-[#c2410c]">Gyan, Mantras &amp; Darshan</span>
+          <h1 className="mt-1 font-[var(--font-poppins)] text-[22px] sm:text-[28px] font-semibold text-[#4a171b]">
+            Dharmik <span className="text-[#641923]">Gyan, Mantras &amp; Darshan</span>
           </h1>
 
           {(tab === "articles" || tab === "temples") && (
@@ -132,9 +132,9 @@ export default function GyanPage() {
                 placeholder={
                   tab === "articles" ? "Search articles..." : "Search temples or deity..."
                 }
-                className="w-full h-11 rounded-full border border-[#e2e2e2] bg-white pl-4 pr-11 font-[var(--font-quicksand)] text-[14px] font-medium text-[#1a2b3c] placeholder:text-[#515969]/75 shadow-[0_1px_4px_rgba(26,43,60,0.04)] focus:border-[#ff9800] focus:outline-none"
+                className="w-full h-11 rounded-full border border-[#e7c7a1] bg-white pl-4 pr-11 font-[var(--font-quicksand)] text-[14px] font-medium text-[#4a171b] placeholder:text-[#795b54]/75 shadow-[0_1px_4px_rgba(26,43,60,0.04)] focus:border-[#b77a28] focus:outline-none"
               />
-              <Search className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#515969]" />
+              <Search className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#795b54]" />
             </div>
           )}
 
@@ -153,8 +153,8 @@ export default function GyanPage() {
                 onClick={() => setTab(k)}
                 className={`shrink-0 rounded-full px-4 py-1.5 font-[var(--font-poppins)] text-[12px] font-semibold transition-all ${
                   tab === k
-                    ? "bg-gradient-to-r from-[#ff9800] to-[#ea5c26] text-white shadow-xs"
-                    : "border border-[#e2e2e2] bg-white text-[#1a2b3c] hover:border-[#ff9800]"
+                    ? "bg-gradient-to-r from-[#b77a28] to-[#641923] text-white shadow-xs"
+                    : "border border-[#e7c7a1] bg-white text-[#4a171b] hover:border-[#b77a28]"
                 }`}
               >
                 {label}
@@ -168,13 +168,13 @@ export default function GyanPage() {
         {loading ? (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="h-60 rounded-2xl bg-[#f2eee8] animate-pulse" />
+              <div key={i} className="h-60 rounded-2xl bg-[#e7c7a1] animate-pulse" />
             ))}
           </div>
         ) : tab === "articles" ? (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {filteredArticles.length === 0 ? (
-              <p className="text-sm text-[#515969]">No articles match your search.</p>
+              <p className="text-sm text-[#795b54]">No articles match your search.</p>
             ) : (
               filteredArticles.map((art, idx) => (
                 <button
@@ -183,7 +183,7 @@ export default function GyanPage() {
                   onClick={() => setOpenArticle(art)}
                   className="text-left flex flex-col overflow-hidden rounded-[16px] bg-white shadow-card-raised hover:shadow-card-raised-hover hover:scale-[1.01] transition-all"
                 >
-                  <div className="aspect-[48/25] w-full bg-[#f2f2f2]">
+                  <div className="aspect-[48/25] w-full bg-[#f5e7d2]">
                     <SafeImage
                       src={art.coverImageUrl}
                       fallbackSrc={pickFallbackImage(`${art.title} ${art.category || ""}`, idx, "article")}
@@ -192,16 +192,16 @@ export default function GyanPage() {
                     />
                   </div>
                   <div className="p-4 flex-1 flex flex-col">
-                    <h2 className="line-clamp-2 font-[var(--font-poppins)] text-[15px] leading-[21px] font-semibold text-[#1a2b3c]">
+                    <h2 className="line-clamp-2 font-[var(--font-poppins)] text-[15px] leading-[21px] font-semibold text-[#4a171b]">
                       {art.title}
                     </h2>
-                    <p className="mt-1.5 line-clamp-2 font-[var(--font-quicksand)] text-xs text-[#515969]">
+                    <p className="mt-1.5 line-clamp-2 font-[var(--font-quicksand)] text-xs text-[#795b54]">
                       {art.excerpt}
                     </p>
-                    <div className="mt-auto pt-3 flex items-center gap-2 text-[11px] text-[#515969]">
+                    <div className="mt-auto pt-3 flex items-center gap-2 text-[11px] text-[#795b54]">
                       <span className="capitalize">{art.level || "Guide"}</span>
                       <span>•</span>
-                      <span className="rounded-full border border-[#e2e2e2] bg-[#fdf4e7] px-2.5 py-0.5 font-[var(--font-poppins)] font-medium">
+                      <span className="rounded-full border border-[#e7c7a1] bg-[#fff4df] px-2.5 py-0.5 font-[var(--font-poppins)] font-medium">
                         {art.category}
                       </span>
                     </div>
@@ -213,20 +213,20 @@ export default function GyanPage() {
         ) : tab === "mantras" ? (
           <div className="grid gap-4 md:grid-cols-2">
             {mantras.length === 0 ? (
-              <p className="text-sm text-[#515969]">No mantras published yet.</p>
+              <p className="text-sm text-[#795b54]">No mantras published yet.</p>
             ) : (
               mantras.map((m) => (
                 <div
                   key={m.id}
-                  className="rounded-2xl border border-[#f2eee8] bg-white p-5 shadow-card-raised"
+                  className="rounded-2xl border border-[#e7c7a1] bg-white p-5 shadow-card-raised"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <h2 className="font-[var(--font-poppins)] text-lg font-semibold text-[#1a2b3c]">
+                      <h2 className="font-[var(--font-poppins)] text-lg font-semibold text-[#4a171b]">
                         {m.name}
                       </h2>
                       {m.deity && (
-                        <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#fdf4e7] px-2.5 py-0.5 font-[var(--font-poppins)] text-[11px] font-semibold text-[#c2410c]">
+                        <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#fff4df] px-2.5 py-0.5 font-[var(--font-poppins)] text-[11px] font-semibold text-[#641923]">
                           <Sparkles className="h-3 w-3" /> {m.deity}
                         </span>
                       )}
@@ -235,7 +235,7 @@ export default function GyanPage() {
                       type="button"
                       onClick={() => copyMantra(m)}
                       aria-label="Copy mantra"
-                      className="inline-flex items-center gap-1 rounded-full border border-[#e2e2e2] bg-white px-3 py-1.5 font-[var(--font-poppins)] text-xs font-medium text-[#1a2b3c] hover:border-[#ff9800]"
+                      className="inline-flex items-center gap-1 rounded-full border border-[#e7c7a1] bg-white px-3 py-1.5 font-[var(--font-poppins)] text-xs font-medium text-[#4a171b] hover:border-[#b77a28]"
                     >
                       {copiedId === m.id ? (
                         <>
@@ -249,16 +249,16 @@ export default function GyanPage() {
                     </button>
                   </div>
                   {m.devanagari && (
-                    <p className="mt-3 rounded-xl bg-[#fffaf2] border border-[#f2eee8] p-3 text-base font-medium text-[#5a0c20]">
+                    <p className="mt-3 rounded-xl bg-[#fff8ed] border border-[#e7c7a1] p-3 text-base font-medium text-[#26070d]">
                       {m.devanagari}
                     </p>
                   )}
                   {m.transliteration && (
-                    <p className="mt-2.5 text-xs italic text-[#515969]">
+                    <p className="mt-2.5 text-xs italic text-[#795b54]">
                       {m.transliteration}
                     </p>
                   )}
-                  <p className="mt-2 font-[var(--font-quicksand)] text-sm text-[#1a2b3c]">
+                  <p className="mt-2 font-[var(--font-quicksand)] text-sm text-[#4a171b]">
                     {m.meaning}
                   </p>
                 </div>
@@ -268,14 +268,14 @@ export default function GyanPage() {
         ) : tab === "temples" ? (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {filteredTemples.length === 0 ? (
-              <p className="text-sm text-[#515969]">No temples match your search.</p>
+              <p className="text-sm text-[#795b54]">No temples match your search.</p>
             ) : (
               filteredTemples.map((t, idx) => (
                 <div
                   key={t.id}
                   className="overflow-hidden rounded-2xl bg-white shadow-card-raised hover:shadow-card-raised-hover transition-shadow"
                 >
-                  <div className="aspect-[16/10] bg-[#f2eee8]">
+                  <div className="aspect-[16/10] bg-[#e7c7a1]">
                     <SafeImage
                       src={t.imageUrl}
                       fallbackSrc={pickFallbackImage(`${t.name} ${t.deity || ""}`, idx, "temple")}
@@ -284,22 +284,22 @@ export default function GyanPage() {
                     />
                   </div>
                   <div className="p-4">
-                    <h2 className="font-[var(--font-poppins)] text-[16px] font-semibold text-[#1a2b3c]">
+                    <h2 className="font-[var(--font-poppins)] text-[16px] font-semibold text-[#4a171b]">
                       {t.name}
                     </h2>
                     {t.deity && (
-                      <p className="mt-1 font-[var(--font-poppins)] text-xs font-semibold text-[#c2410c]">
+                      <p className="mt-1 font-[var(--font-poppins)] text-xs font-semibold text-[#641923]">
                         {t.deity}
                       </p>
                     )}
                     {t.address && (
-                      <p className="mt-2 inline-flex items-start gap-1 text-xs text-[#515969]">
-                        <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#ea5c26]" />
+                      <p className="mt-2 inline-flex items-start gap-1 text-xs text-[#795b54]">
+                        <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#641923]" />
                         {t.address}
                       </p>
                     )}
                     {t.description && (
-                      <p className="mt-2 line-clamp-3 font-[var(--font-quicksand)] text-xs text-[#515969]">
+                      <p className="mt-2 line-clamp-3 font-[var(--font-quicksand)] text-xs text-[#795b54]">
                         {t.description}
                       </p>
                     )}
@@ -311,7 +311,7 @@ export default function GyanPage() {
         ) : (
           <div className="grid gap-5 md:grid-cols-2">
             {streams.length === 0 ? (
-              <p className="text-sm text-[#515969]">No live darshan streams available.</p>
+              <p className="text-sm text-[#795b54]">No live darshan streams available.</p>
             ) : (
               streams.map((s) => {
                 const embedUrl = toYouTubeEmbedUrl(s.url);
@@ -321,7 +321,7 @@ export default function GyanPage() {
                     className="overflow-hidden rounded-2xl bg-white shadow-card-raised flex flex-col"
                   >
                     {embedUrl ? (
-                      <div className="aspect-video w-full bg-[#1a2b3c]">
+                      <div className="aspect-video w-full bg-[#4a171b]">
                         <iframe
                           src={embedUrl}
                           title={s.title}
@@ -331,26 +331,26 @@ export default function GyanPage() {
                         />
                       </div>
                     ) : (
-                      <div className="aspect-video w-full bg-gradient-to-br from-[#c20863] to-[#e56700] flex flex-col items-center justify-center text-white p-6 text-center">
+                      <div className="aspect-video w-full bg-gradient-to-br from-[#641923] to-[#96611c] flex flex-col items-center justify-center text-white p-6 text-center">
                         <Radio className="h-10 w-10 mb-2" />
                         <p className="text-xs opacity-90">Official Temple Broadcast Portal</p>
                       </div>
                     )}
                     <div className="p-4 flex-1 flex flex-col">
-                      <div className="flex items-center gap-2 font-[var(--font-poppins)] text-xs font-semibold text-[#c2410c]">
+                      <div className="flex items-center gap-2 font-[var(--font-poppins)] text-xs font-semibold text-[#641923]">
                         <Radio className="h-4 w-4 text-red-600" />
                         <span>{s.provider.toUpperCase()}</span>
                       </div>
-                      <h2 className="mt-1.5 font-[var(--font-poppins)] text-[16px] font-semibold text-[#1a2b3c]">
+                      <h2 className="mt-1.5 font-[var(--font-poppins)] text-[16px] font-semibold text-[#4a171b]">
                         {s.title}
                       </h2>
                       {s.templeName && (
-                        <p className="mt-1 text-xs font-medium text-[#c2410c]">
+                        <p className="mt-1 text-xs font-medium text-[#641923]">
                           {s.templeName}
                         </p>
                       )}
                       {s.scheduleNote && (
-                        <p className="mt-2 font-[var(--font-quicksand)] text-xs text-[#515969]">
+                        <p className="mt-2 font-[var(--font-quicksand)] text-xs text-[#795b54]">
                           {s.scheduleNote}
                         </p>
                       )}
@@ -358,7 +358,7 @@ export default function GyanPage() {
                         href={s.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-4 self-start inline-block rounded-full bg-gradient-to-r from-[#ff9800] to-[#ff5757] px-5 py-2 font-[var(--font-poppins)] text-xs font-semibold text-white"
+                        className="mt-4 self-start inline-block rounded-full bg-gradient-to-r from-[#b77a28] to-[#4a1017] px-5 py-2 font-[var(--font-poppins)] text-xs font-semibold text-white"
                       >
                         {embedUrl ? "Watch on YouTube" : "Open Official Portal"}
                       </a>
@@ -374,24 +374,24 @@ export default function GyanPage() {
       {openArticle && (
         <div className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center bg-black/55 p-0 sm:p-4">
           <div className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white p-6 shadow-2xl">
-            <div className="flex items-start justify-between gap-4 border-b border-[#e2e2e2] pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-[#e7c7a1] pb-4">
               <div>
-                <span className="font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#c2410c]">
+                <span className="font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#641923]">
                   {openArticle.category}
                 </span>
-                <h3 className="mt-1 font-[var(--font-poppins)] text-xl font-semibold text-[#1a2b3c]">
+                <h3 className="mt-1 font-[var(--font-poppins)] text-xl font-semibold text-[#4a171b]">
                   {openArticle.title}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setOpenArticle(null)}
-                className="rounded-lg p-1.5 text-[#515969] hover:bg-[#f2f2f2]"
+                className="rounded-lg p-1.5 text-[#795b54] hover:bg-[#f5e7d2]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <p className="mt-5 whitespace-pre-line font-[var(--font-quicksand)] text-sm leading-relaxed text-[#1a2b3c]">
+            <p className="mt-5 whitespace-pre-line font-[var(--font-quicksand)] text-sm leading-relaxed text-[#4a171b]">
               {openArticle.body || openArticle.excerpt}
             </p>
           </div>

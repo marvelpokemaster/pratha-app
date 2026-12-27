@@ -48,21 +48,21 @@ export default function PanchangPage() {
   }, [selectedDate, city]);
 
   return (
-    <div className="min-h-screen bg-[#fffaf2] pb-12">
-      <div className="bg-gradient-to-b from-[#fce4ec] via-[#fdf4e7] to-[#fffaf2] pt-6 pb-4">
+    <div className="min-h-screen bg-[#fff8ed] pb-12">
+      <div className="bg-gradient-to-b from-[#f8e8cf] via-[#fff4df] to-[#fff8ed] pt-6 pb-4">
         <div className="page-x">
-          <span className="inline-flex items-center gap-1.5 font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#c2410c]">
+          <span className="inline-flex items-center gap-1.5 font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#641923]">
             <Calendar className="h-3.5 w-3.5" /> Vedic Almanac
           </span>
-          <h1 className="mt-1 font-[var(--font-poppins)] text-[22px] sm:text-[28px] font-semibold text-[#1a2b3c]">
-            Panchang &amp; <span className="text-[#c2410c]">Festivals</span>
+          <h1 className="mt-1 font-[var(--font-poppins)] text-[22px] sm:text-[28px] font-semibold text-[#4a171b]">
+            Panchang &amp; <span className="text-[#641923]">Festivals</span>
           </h1>
 
           <div className="mt-4 flex flex-wrap gap-2.5">
             <select
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              className="h-10 rounded-full border border-[#e2e2e2] bg-white px-4 font-[var(--font-poppins)] text-[13px] font-medium text-[#1a2b3c] shadow-2xs focus:border-[#ff9800] focus:outline-none"
+              className="h-10 rounded-full border border-[#e7c7a1] bg-white px-4 font-[var(--font-poppins)] text-[13px] font-medium text-[#4a171b] shadow-2xs focus:border-[#b77a28] focus:outline-none"
             >
               {PANCHANG_CITIES.map((c) => (
                 <option key={c} value={c}>
@@ -74,7 +74,7 @@ export default function PanchangPage() {
               type="date"
               value={selectedDate}
               onChange={(e) => setSelectedDate(e.target.value)}
-              className="h-10 rounded-full border border-[#e2e2e2] bg-white px-4 font-[var(--font-poppins)] text-[13px] font-medium text-[#1a2b3c] shadow-2xs focus:border-[#ff9800] focus:outline-none"
+              className="h-10 rounded-full border border-[#e7c7a1] bg-white px-4 font-[var(--font-poppins)] text-[13px] font-medium text-[#4a171b] shadow-2xs focus:border-[#b77a28] focus:outline-none"
             />
           </div>
 
@@ -92,8 +92,8 @@ export default function PanchangPage() {
                 onClick={() => setTab(k)}
                 className={`shrink-0 rounded-full px-4 py-1.5 font-[var(--font-poppins)] text-[12px] font-semibold transition-all ${
                   tab === k
-                    ? "bg-gradient-to-r from-[#ff9800] to-[#ea5c26] text-white shadow-xs"
-                    : "border border-[#e2e2e2] bg-white text-[#1a2b3c] hover:border-[#ff9800]"
+                    ? "bg-gradient-to-r from-[#b77a28] to-[#641923] text-white shadow-xs"
+                    : "border border-[#e7c7a1] bg-white text-[#4a171b] hover:border-[#b77a28]"
                 }`}
               >
                 {label}
@@ -106,17 +106,17 @@ export default function PanchangPage() {
       <div className="page-x pt-4">
         {tab === "daily" && (
           <div className="grid gap-5 lg:grid-cols-3">
-            <div className="lg:col-span-2 rounded-2xl border border-[#f2eee8] bg-white p-5 sm:p-6 shadow-card-raised">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#f2eee8] pb-4">
+            <div className="lg:col-span-2 rounded-2xl border border-[#e7c7a1] bg-white p-5 sm:p-6 shadow-card-raised">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e7c7a1] pb-4">
                 <div>
-                  <p className="font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#c2410c]">
+                  <p className="font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#641923]">
                     {info.city} · {info.paksha}
                   </p>
-                  <h2 className="font-[var(--font-poppins)] text-xl sm:text-2xl font-semibold text-[#1a2b3c]">
+                  <h2 className="font-[var(--font-poppins)] text-xl sm:text-2xl font-semibold text-[#4a171b]">
                     {info.dateLabel}
                   </h2>
                 </div>
-                <span className="rounded-full bg-[#fdf4e7] px-3 py-1 font-[var(--font-poppins)] text-xs font-semibold text-[#c2410c]">
+                <span className="rounded-full bg-[#fff4df] px-3 py-1 font-[var(--font-poppins)] text-xs font-semibold text-[#641923]">
                   {info.vaar}
                 </span>
               </div>
@@ -130,12 +130,12 @@ export default function PanchangPage() {
                 ].map(([label, val]) => (
                   <div
                     key={label}
-                    className="rounded-2xl border border-[#f2eee8] bg-[#fffaf2] p-4"
+                    className="rounded-2xl border border-[#e7c7a1] bg-[#fff8ed] p-4"
                   >
-                    <p className="font-[var(--font-poppins)] text-[10px] font-semibold uppercase tracking-wider text-[#515969]">
+                    <p className="font-[var(--font-poppins)] text-[10px] font-semibold uppercase tracking-wider text-[#795b54]">
                       {label}
                     </p>
-                    <p className="mt-1 font-[var(--font-poppins)] text-lg font-semibold text-[#1a2b3c]">
+                    <p className="mt-1 font-[var(--font-poppins)] text-lg font-semibold text-[#4a171b]">
                       {val}
                     </p>
                   </div>
@@ -144,21 +144,21 @@ export default function PanchangPage() {
             </div>
 
             <div className="space-y-4">
-              <div className="rounded-2xl border border-[#f2eee8] bg-white p-5 shadow-card-raised">
+              <div className="rounded-2xl border border-[#e7c7a1] bg-white p-5 shadow-card-raised">
                 <div className="flex items-center gap-3">
-                  <Sun className="h-5 w-5 text-[#ff9800]" />
+                  <Sun className="h-5 w-5 text-[#b77a28]" />
                   <div>
-                    <p className="text-xs text-[#515969]">Sunrise</p>
-                    <p className="font-[var(--font-poppins)] font-semibold text-[#1a2b3c]">
+                    <p className="text-xs text-[#795b54]">Sunrise</p>
+                    <p className="font-[var(--font-poppins)] font-semibold text-[#4a171b]">
                       {info.sunrise}
                     </p>
                   </div>
                 </div>
                 <div className="mt-4 flex items-center gap-3">
-                  <Sunset className="h-5 w-5 text-[#ea5c26]" />
+                  <Sunset className="h-5 w-5 text-[#641923]" />
                   <div>
-                    <p className="text-xs text-[#515969]">Sunset</p>
-                    <p className="font-[var(--font-poppins)] font-semibold text-[#1a2b3c]">
+                    <p className="text-xs text-[#795b54]">Sunset</p>
+                    <p className="font-[var(--font-poppins)] font-semibold text-[#4a171b]">
                       {info.sunset}
                     </p>
                   </div>
@@ -174,11 +174,11 @@ export default function PanchangPage() {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-orange-200 bg-[#fdf4e7] p-5">
-                <p className="inline-flex items-center gap-1.5 font-[var(--font-poppins)] text-xs font-semibold text-[#c2410c]">
+              <div className="rounded-2xl border border-[#e7c7a1] bg-[#fff4df] p-5">
+                <p className="inline-flex items-center gap-1.5 font-[var(--font-poppins)] text-xs font-semibold text-[#641923]">
                   <Clock className="h-3.5 w-3.5" /> Rahu Kaal (Avoid New Work)
                 </p>
-                <p className="mt-1 font-[var(--font-poppins)] text-base font-bold text-[#1a2b3c]">
+                <p className="mt-1 font-[var(--font-poppins)] text-base font-bold text-[#4a171b]">
                   {info.rahuKaal}
                 </p>
               </div>
@@ -191,20 +191,20 @@ export default function PanchangPage() {
             {monthDays.map(({ day, info: dInfo }) => (
               <div
                 key={day}
-                className="rounded-2xl border border-[#f2eee8] bg-white p-4 shadow-card-raised"
+                className="rounded-2xl border border-[#e7c7a1] bg-white p-4 shadow-card-raised"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-[var(--font-poppins)] text-xl font-bold text-[#c2410c]">
+                  <span className="font-[var(--font-poppins)] text-xl font-bold text-[#641923]">
                     {day}
                   </span>
-                  <span className="text-[10px] font-semibold text-[#515969]">
+                  <span className="text-[10px] font-semibold text-[#795b54]">
                     {dInfo.paksha.split(" ")[0]}
                   </span>
                 </div>
-                <p className="mt-2 font-[var(--font-poppins)] text-xs font-semibold text-[#1a2b3c]">
+                <p className="mt-2 font-[var(--font-poppins)] text-xs font-semibold text-[#4a171b]">
                   {dInfo.tithi}
                 </p>
-                <p className="text-[11px] text-[#515969]">{dInfo.nakshatra}</p>
+                <p className="text-[11px] text-[#795b54]">{dInfo.nakshatra}</p>
               </div>
             ))}
           </div>
@@ -213,30 +213,30 @@ export default function PanchangPage() {
         {tab === "festivals" && (
           <div className="space-y-8">
             <div>
-              <h2 className="font-[var(--font-poppins)] text-xl font-semibold text-[#1a2b3c]">
+              <h2 className="font-[var(--font-poppins)] text-xl font-semibold text-[#4a171b]">
                 Sacred Festivals
               </h2>
               {loading ? (
-                <div className="mt-4 h-40 rounded-2xl bg-[#f2eee8] animate-pulse" />
+                <div className="mt-4 h-40 rounded-2xl bg-[#e7c7a1] animate-pulse" />
               ) : festivals.length === 0 ? (
-                <p className="mt-3 text-sm text-[#515969]">No festivals published yet.</p>
+                <p className="mt-3 text-sm text-[#795b54]">No festivals published yet.</p>
               ) : (
                 <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {festivals.map((f) => (
                     <div
                       key={f.id}
-                      className="rounded-2xl border border-[#f2eee8] bg-white p-5 shadow-card-raised"
+                      className="rounded-2xl border border-[#e7c7a1] bg-white p-5 shadow-card-raised"
                     >
                       {f.monthHint && (
-                        <span className="rounded-full bg-[#fdf4e7] px-2.5 py-0.5 font-[var(--font-poppins)] text-[11px] font-semibold text-[#c2410c]">
+                        <span className="rounded-full bg-[#fff4df] px-2.5 py-0.5 font-[var(--font-poppins)] text-[11px] font-semibold text-[#641923]">
                           {f.monthHint}
                         </span>
                       )}
-                      <h3 className="mt-3 font-[var(--font-poppins)] text-base font-semibold text-[#1a2b3c]">
+                      <h3 className="mt-3 font-[var(--font-poppins)] text-base font-semibold text-[#4a171b]">
                         {f.name}
                       </h3>
                       {f.summary && (
-                        <p className="mt-1.5 font-[var(--font-quicksand)] text-xs leading-relaxed text-[#515969]">
+                        <p className="mt-1.5 font-[var(--font-quicksand)] text-xs leading-relaxed text-[#795b54]">
                           {f.summary}
                         </p>
                       )}
@@ -248,32 +248,32 @@ export default function PanchangPage() {
 
             {events.length > 0 && (
               <div>
-                <h2 className="font-[var(--font-poppins)] text-xl font-semibold text-[#1a2b3c]">
+                <h2 className="font-[var(--font-poppins)] text-xl font-semibold text-[#4a171b]">
                   Upcoming Temple Events
                 </h2>
                 <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {events.map((ev) => (
                     <div
                       key={ev.id}
-                      className="rounded-2xl border border-[#f2eee8] bg-white p-5 shadow-card-raised"
+                      className="rounded-2xl border border-[#e7c7a1] bg-white p-5 shadow-card-raised"
                     >
-                      <h3 className="font-[var(--font-poppins)] text-base font-semibold text-[#1a2b3c]">
+                      <h3 className="font-[var(--font-poppins)] text-base font-semibold text-[#4a171b]">
                         {ev.title}
                       </h3>
                       {ev.templeName && (
-                        <p className="mt-1 text-xs font-semibold text-[#c2410c]">
+                        <p className="mt-1 text-xs font-semibold text-[#641923]">
                           {ev.templeName}
                         </p>
                       )}
                       {ev.startsAt && (
-                        <p className="mt-1 text-xs text-[#515969]">
+                        <p className="mt-1 text-xs text-[#795b54]">
                           {new Date(ev.startsAt).toLocaleDateString("en-IN", {
                             dateStyle: "medium",
                           })}
                         </p>
                       )}
                       {ev.description && (
-                        <p className="mt-2 line-clamp-3 font-[var(--font-quicksand)] text-xs text-[#515969]">
+                        <p className="mt-2 line-clamp-3 font-[var(--font-quicksand)] text-xs text-[#795b54]">
                           {ev.description}
                         </p>
                       )}

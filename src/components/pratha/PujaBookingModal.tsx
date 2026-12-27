@@ -70,16 +70,16 @@ export function PujaBookingModal({ puja, onClose }: Props) {
 
   return (
     <div className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center bg-black/55 backdrop-blur-xs p-0 sm:p-4">
-      <div className="relative w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-[#e2e2e2] bg-white shadow-2xl">
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#e2e2e2] bg-white px-5 py-4">
-          <h2 className="font-[var(--font-poppins)] text-lg font-semibold text-[#1a2b3c]">
+      <div className="relative w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-[#e7c7a1] bg-white shadow-2xl">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#e7c7a1] bg-white px-5 py-4">
+          <h2 className="font-[var(--font-poppins)] text-lg font-semibold text-[#4a171b]">
             {result ? "Booking Confirmed" : "Book Puja"}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="rounded-lg p-1.5 text-[#515969] hover:bg-[#f2f2f2]"
+            className="rounded-lg p-1.5 text-[#795b54] hover:bg-[#f5e7d2]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -311,7 +311,7 @@ export function PujaBookingModal({ puja, onClose }: Props) {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full rounded-full bg-gradient-to-r from-[#ff9800] to-[#ff5757] py-3 font-[var(--font-poppins)] text-sm font-semibold text-white shadow-md hover:brightness-105 disabled:opacity-60 transition-all"
+                    className="w-full rounded-full bg-gradient-to-r from-[#b77a28] to-[#4a1017] py-3 font-[var(--font-poppins)] text-sm font-semibold text-white shadow-md hover:brightness-105 disabled:opacity-60 transition-all"
                   >
                     {submitting
                       ? "Booking in progress..."

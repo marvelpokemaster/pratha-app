@@ -8,16 +8,16 @@ export default function RashifalPage() {
   const [active, setActive] = useState<RashiItem>(RASHIFAL_LIST[0]);
 
   return (
-    <div className="min-h-screen bg-[#fffaf2] pb-12">
-      <div className="bg-gradient-to-b from-[#fce4ec] via-[#fdf4e7] to-[#fffaf2] pt-6 pb-5">
+    <div className="min-h-screen bg-[#fff8ed] pb-12">
+      <div className="bg-gradient-to-b from-[#f8e8cf] via-[#fff4df] to-[#fff8ed] pt-6 pb-5">
         <div className="page-x">
-          <span className="inline-flex items-center gap-1.5 font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#c2410c]">
+          <span className="inline-flex items-center gap-1.5 font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#641923]">
             <Sparkles className="h-3.5 w-3.5" /> Daily Vedic Astrology
           </span>
-          <h1 className="mt-1 font-[var(--font-poppins)] text-[22px] sm:text-[28px] font-semibold text-[#1a2b3c]">
-            Daily <span className="text-[#c2410c]">Rashifal</span>
+          <h1 className="mt-1 font-[var(--font-poppins)] text-[22px] sm:text-[28px] font-semibold text-[#4a171b]">
+            Daily <span className="text-[#641923]">Rashifal</span>
           </h1>
-          <p className="mt-1 font-[var(--font-quicksand)] text-[14px] sm:text-[15px] font-medium text-[#515969]">
+          <p className="mt-1 font-[var(--font-quicksand)] text-[14px] sm:text-[15px] font-medium text-[#795b54]">
             Select your Rashi to view today&apos;s guidance, lucky color, number, and Vedic remedy.
           </p>
         </div>
@@ -32,8 +32,8 @@ export default function RashifalPage() {
               onClick={() => setActive(r)}
               className={`rounded-2xl border p-3 text-center transition-all ${
                 active.id === r.id
-                  ? "border-transparent bg-gradient-to-r from-[#ff9800] to-[#ea5c26] text-white shadow-sm"
-                  : "border-[#f2eee8] bg-white text-[#1a2b3c] shadow-2xs hover:border-[#ff9800]"
+                  ? "border-transparent bg-gradient-to-r from-[#b77a28] to-[#641923] text-white shadow-sm"
+                  : "border-[#e7c7a1] bg-white text-[#4a171b] shadow-2xs hover:border-[#b77a28]"
               }`}
             >
               <div className="text-2xl">{r.symbol}</div>
@@ -47,30 +47,30 @@ export default function RashifalPage() {
           ))}
         </div>
 
-        <div className="mt-6 rounded-2xl border border-[#f2eee8] bg-white p-5 sm:p-7 shadow-card-raised">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#f2eee8] pb-5">
+        <div className="mt-6 rounded-2xl border border-[#e7c7a1] bg-white p-5 sm:p-7 shadow-card-raised">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e7c7a1] pb-5">
             <div>
-              <p className="font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#c2410c]">
+              <p className="font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#641923]">
                 {active.dates}
               </p>
-              <h2 className="font-[var(--font-poppins)] text-2xl sm:text-3xl font-semibold text-[#1a2b3c]">
+              <h2 className="font-[var(--font-poppins)] text-2xl sm:text-3xl font-semibold text-[#4a171b]">
                 {active.symbol} {active.english} — {active.sanskrit}
               </h2>
             </div>
             <div className="flex gap-3">
-              <div className="rounded-2xl border border-[#f2eee8] bg-[#fffaf2] px-4 py-2 text-center">
-                <p className="font-[var(--font-poppins)] text-[10px] uppercase tracking-wider text-[#515969]">
+              <div className="rounded-2xl border border-[#e7c7a1] bg-[#fff8ed] px-4 py-2 text-center">
+                <p className="font-[var(--font-poppins)] text-[10px] uppercase tracking-wider text-[#795b54]">
                   Lucky Color
                 </p>
-                <p className="font-[var(--font-poppins)] text-sm font-semibold text-[#c2410c]">
+                <p className="font-[var(--font-poppins)] text-sm font-semibold text-[#641923]">
                   {active.luckyColor}
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#f2eee8] bg-[#fffaf2] px-4 py-2 text-center">
-                <p className="font-[var(--font-poppins)] text-[10px] uppercase tracking-wider text-[#515969]">
+              <div className="rounded-2xl border border-[#e7c7a1] bg-[#fff8ed] px-4 py-2 text-center">
+                <p className="font-[var(--font-poppins)] text-[10px] uppercase tracking-wider text-[#795b54]">
                   Lucky Number
                 </p>
-                <p className="font-[var(--font-poppins)] text-sm font-semibold text-[#c2410c]">
+                <p className="font-[var(--font-poppins)] text-sm font-semibold text-[#641923]">
                   {active.luckyNumber}
                 </p>
               </div>
@@ -78,19 +78,19 @@ export default function RashifalPage() {
           </div>
 
           <div className="mt-6 grid gap-4 md:grid-cols-2">
-            <div className="rounded-2xl border border-[#f2eee8] bg-[#fffaf2] p-5">
-              <h3 className="font-[var(--font-poppins)] text-xs font-semibold uppercase tracking-wider text-[#c2410c]">
+            <div className="rounded-2xl border border-[#e7c7a1] bg-[#fff8ed] p-5">
+              <h3 className="font-[var(--font-poppins)] text-xs font-semibold uppercase tracking-wider text-[#641923]">
                 Today&apos;s Guidance
               </h3>
-              <p className="mt-2 font-[var(--font-quicksand)] text-sm leading-relaxed text-[#1a2b3c]">
+              <p className="mt-2 font-[var(--font-quicksand)] text-sm leading-relaxed text-[#4a171b]">
                 {active.prediction}
               </p>
             </div>
-            <div className="rounded-2xl border border-orange-200 bg-[#fdf4e7] p-5">
-              <h3 className="font-[var(--font-poppins)] text-xs font-semibold uppercase tracking-wider text-[#c2410c]">
+            <div className="rounded-2xl border border-[#e7c7a1] bg-[#fff4df] p-5">
+              <h3 className="font-[var(--font-poppins)] text-xs font-semibold uppercase tracking-wider text-[#641923]">
                 Recommended Vedic Remedy
               </h3>
-              <p className="mt-2 font-[var(--font-quicksand)] text-sm leading-relaxed text-[#1a2b3c]">
+              <p className="mt-2 font-[var(--font-quicksand)] text-sm leading-relaxed text-[#4a171b]">
                 {active.remedy}
               </p>
             </div>

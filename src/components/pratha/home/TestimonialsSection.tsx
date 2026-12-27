@@ -45,10 +45,10 @@ export function TestimonialsSection() {
     <section className="py-12 page-x flex flex-col gap-6 lg:gap-10">
       {/* Header — on mobile subtitle sits above H2 matching Utsav */}
       <div className="flex flex-col-reverse sm:flex-col gap-1.5 md:items-center md:text-center">
-        <h2 className="font-[var(--font-poppins)] text-[18px] leading-[26px] md:text-[26px] md:leading-[34px] font-semibold text-[#1a2b3c]">
-          What <span className="text-[#c2410c]">Devotees</span> say about Pratha?
+        <h2 className="font-[var(--font-poppins)] text-[18px] leading-[26px] md:text-[26px] md:leading-[34px] font-semibold text-[#4a171b]">
+          What <span className="text-[#641923]">Devotees</span> say about Pratha?
         </h2>
-        <p className="font-[var(--font-quicksand)] text-[14px] md:text-[16px] font-medium text-[#515969]">
+        <p className="font-[var(--font-quicksand)] text-[14px] md:text-[16px] font-medium text-[#795b54]">
           Reflections shared by families using Pratha
         </p>
       </div>
@@ -61,24 +61,24 @@ export function TestimonialsSection() {
         {EXISTING_TESTIMONIALS.map((t) => (
           <figure
             key={t.name}
-            className="flex w-[85%] max-w-80 md:max-w-none md:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)] shrink-0 snap-start flex-col justify-between gap-4 rounded-2xl border border-[#f2eee8] bg-white p-5 md:p-7 shadow-card-raised"
+            className="flex w-[85%] max-w-80 md:max-w-none md:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)] shrink-0 snap-start flex-col justify-between gap-4 rounded-2xl border border-[#e7c7a1] bg-white p-5 md:p-7 shadow-card-raised"
           >
             <div>
-              <Quote className="h-5 w-5 text-[#ff9800]" />
-              <blockquote className="mt-3 line-clamp-6 font-[var(--font-quicksand)] text-[14px] md:text-[15px] leading-[22px] md:leading-[24px] font-medium text-[#1a2b3c]">
+              <Quote className="h-5 w-5 text-[#b77a28]" />
+              <blockquote className="mt-3 line-clamp-6 font-[var(--font-quicksand)] text-[14px] md:text-[15px] leading-[22px] md:leading-[24px] font-medium text-[#4a171b]">
                 &ldquo;{t.quote}&rdquo;
               </blockquote>
             </div>
 
-            <figcaption className="flex items-center gap-3 border-t border-[#f2eee8] pt-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#ff9800] to-[#ea5c26] font-[var(--font-poppins)] text-[13px] font-semibold text-white">
+            <figcaption className="flex items-center gap-3 border-t border-[#e7c7a1] pt-4">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#b77a28] to-[#641923] font-[var(--font-poppins)] text-[13px] font-semibold text-white">
                 {t.initials}
               </div>
               <div className="min-w-0">
-                <p className="truncate font-[var(--font-poppins)] text-[14px] font-semibold text-[#1a2b3c]">
+                <p className="truncate font-[var(--font-poppins)] text-[14px] font-semibold text-[#4a171b]">
                   {t.name}
                 </p>
-                <p className="truncate font-[var(--font-quicksand)] text-[12px] font-medium text-[#515969]">
+                <p className="truncate font-[var(--font-quicksand)] text-[12px] font-medium text-[#795b54]">
                   {t.location}
                 </p>
               </div>
@@ -96,7 +96,7 @@ export function TestimonialsSection() {
             aria-label={`View testimonial ${idx + 1}`}
             onClick={() => scrollToIndex(idx)}
             className={`h-2 rounded-full transition-all ${
-              activeDot === idx ? "w-6 bg-[#ff9800]" : "w-2 bg-[#d1d5db]"
+              activeDot === idx ? "w-6 bg-[#b77a28]" : "w-2 bg-[#d9c5b2]"
             }`}
           />
         ))}

@@ -30,10 +30,10 @@ export function BottomNav() {
               key={item.href}
               href={item.href}
               className={`flex flex-col items-center justify-center gap-1 font-[var(--font-poppins)] text-[11px] font-medium transition-colors ${
-                active ? "text-[#ea5c26]" : "text-[#515969] hover:text-[#1a2b3c]"
+                active ? "text-[#641923]" : "text-[#795b54] hover:text-[#4a171b]"
               }`}
             >
-              <Icon className={`h-5 w-5 ${active ? "text-[#ea5c26]" : ""}`} />
+              <Icon className={`h-5 w-5 ${active ? "text-[#641923]" : ""}`} />
               <span>{item.label}</span>
             </Link>
           );

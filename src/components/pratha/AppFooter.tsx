@@ -24,11 +24,11 @@ export function AppFooter() {
   const [pujaOpen, setPujaOpen] = useState(false);
 
   return (
-    <footer className="relative isolate overflow-hidden bg-[#5a0c20] text-white mt-auto">
-      {/* Top 1px orange-to-red gradient rule */}
+    <footer className="relative isolate overflow-hidden bg-[#26070d] text-white mt-auto">
+      {/* Top 1px gold-to-maroon gradient rule */}
       <div
         aria-hidden="true"
-        className="h-[2px] w-full bg-gradient-to-r from-[#ff9800] to-[#ff5757]"
+        className="h-[2px] w-full bg-gradient-to-r from-[#b77a28] to-[#4a1017]"
       />
 
       {/* Ambient decorative layers */}
@@ -42,7 +42,7 @@ export function AppFooter() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[#ff9800]/15 blur-3xl"
+        className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[#b77a28]/15 blur-3xl"
       />
 
       <div className="relative page-x pt-12 pb-6">

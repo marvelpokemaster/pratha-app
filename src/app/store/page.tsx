@@ -110,7 +110,7 @@ export default function StorePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fffaf2] pb-12">
+    <div className="min-h-screen bg-[#fff8ed] pb-12">
       {/* Top Search Bar + Category Chips (Exact Utsav Siddha Store Layout) */}
       <div className="page-x pt-4 pb-2 space-y-3">
         <div className="flex items-center gap-2.5">
@@ -120,9 +120,9 @@ export default function StorePage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search for Rudraksha, Yantra, Prasad"
-              className="w-full h-11 rounded-full border border-[#e2e2e2] bg-white pl-4 pr-11 font-[var(--font-quicksand)] text-[14px] font-medium text-[#1a2b3c] placeholder:text-[#515969]/75 shadow-[0_1px_4px_rgba(26,43,60,0.04)] focus:border-[#ff9800] focus:outline-none"
+              className="w-full h-11 rounded-full border border-[#e7c7a1] bg-white pl-4 pr-11 font-[var(--font-quicksand)] text-[14px] font-medium text-[#4a171b] placeholder:text-[#795b54]/75 shadow-[0_1px_4px_rgba(26,43,60,0.04)] focus:border-[#b77a28] focus:outline-none"
             />
-            <Search className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#515969]" />
+            <Search className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#795b54]" />
           </div>
 
           <button
@@ -132,11 +132,11 @@ export default function StorePage() {
               setDrawerOpen(true);
             }}
             aria-label="Open cart"
-            className="relative flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#e2e2e2] bg-white px-4 font-[var(--font-poppins)] text-[13px] font-semibold text-[#1a2b3c] shadow-[0_1px_4px_rgba(26,43,60,0.04)] hover:border-[#ff9800] transition-colors"
+            className="relative flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#e7c7a1] bg-white px-4 font-[var(--font-poppins)] text-[13px] font-semibold text-[#4a171b] shadow-[0_1px_4px_rgba(26,43,60,0.04)] hover:border-[#b77a28] transition-colors"
           >
-            <ShoppingBag className="h-4 w-4 text-[#ea5c26]" />
+            <ShoppingBag className="h-4 w-4 text-[#641923]" />
             <span className="hidden sm:inline">Cart</span>
-            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-gradient-to-r from-[#ff9800] to-[#ff5757] px-1 text-[10px] font-bold text-white">
+            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-gradient-to-r from-[#b77a28] to-[#4a1017] px-1 text-[10px] font-bold text-white">
               {cartCount}
             </span>
           </button>
@@ -151,8 +151,8 @@ export default function StorePage() {
               onClick={() => setCategory(c)}
               className={`shrink-0 rounded-full px-4 py-1.5 font-[var(--font-poppins)] text-[12px] font-semibold transition-all ${
                 category === c
-                  ? "bg-gradient-to-r from-[#ff9800] to-[#ea5c26] text-white shadow-xs"
-                  : "border border-[#e2e2e2] bg-white text-[#1a2b3c] hover:border-[#ff9800]"
+                  ? "bg-gradient-to-r from-[#b77a28] to-[#641923] text-white shadow-xs"
+                  : "border border-[#e7c7a1] bg-white text-[#4a171b] hover:border-[#b77a28]"
               }`}
             >
               {c}
@@ -164,7 +164,7 @@ export default function StorePage() {
       {/* Product Grid: 2 Columns on Mobile, 3 on Tablet, 4 on Desktop (Exact Utsav Store) */}
       <div className="page-x pt-2">
         {filtered.length === 0 ? (
-          <div className="rounded-2xl border border-[#f2eee8] bg-white p-10 text-center font-[var(--font-quicksand)] text-[14px] text-[#515969]">
+          <div className="rounded-2xl border border-[#e7c7a1] bg-white p-10 text-center font-[var(--font-quicksand)] text-[14px] text-[#795b54]">
             No products match your search.
           </div>
         ) : (
@@ -177,7 +177,7 @@ export default function StorePage() {
                   className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-card-raised hover:shadow-card-raised-hover transition-shadow"
                 >
                   {/* Square Product Image */}
-                  <div className="relative aspect-square w-full overflow-hidden bg-[#f2eee8]">
+                  <div className="relative aspect-square w-full overflow-hidden bg-[#e7c7a1]">
                     <SafeImage
                       fallbackSrc={pickFallbackImage(`${p.name} ${p.category}`, idx, "store")}
                       alt={p.name}
@@ -200,15 +200,15 @@ export default function StorePage() {
 
                   {/* Card Body */}
                   <div className="flex flex-1 flex-col p-2.5 sm:p-3.5">
-                    <h2 className="line-clamp-2 font-[var(--font-poppins)] text-[13px] sm:text-[15px] leading-[18px] sm:leading-[21px] font-semibold text-[#1a2b3c]">
+                    <h2 className="line-clamp-2 font-[var(--font-poppins)] text-[13px] sm:text-[15px] leading-[18px] sm:leading-[21px] font-semibold text-[#4a171b]">
                       {p.name}
                     </h2>
-                    <p className="mt-1 line-clamp-2 font-[var(--font-quicksand)] text-[11px] sm:text-[12px] leading-[15px] sm:leading-[17px] font-medium text-[#515969]">
+                    <p className="mt-1 line-clamp-2 font-[var(--font-quicksand)] text-[11px] sm:text-[12px] leading-[15px] sm:leading-[17px] font-medium text-[#795b54]">
                       {p.description}
                     </p>
 
                     <div className="mt-auto pt-2.5">
-                      <p className="mb-2.5 font-[var(--font-poppins)] text-[15px] sm:text-[16px] font-bold text-[#1a2b3c]">
+                      <p className="mb-2.5 font-[var(--font-poppins)] text-[15px] sm:text-[16px] font-bold text-[#4a171b]">
                         ₹{p.priceRupees.toLocaleString("en-IN")}
                       </p>
 
@@ -216,13 +216,13 @@ export default function StorePage() {
                         <button
                           type="button"
                           onClick={() => add(p)}
-                          className="flex w-full items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#ff9800] to-[#ff5757] py-2 font-[var(--font-poppins)] text-[12px] sm:text-[13px] font-semibold text-white hover:brightness-105 transition-all"
+                          className="flex w-full items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#b77a28] to-[#4a1017] py-2 font-[var(--font-poppins)] text-[12px] sm:text-[13px] font-semibold text-white hover:brightness-105 transition-all"
                         >
                           <ShoppingBag className="h-3.5 w-3.5" />
                           <span>Buy Now</span>
                         </button>
                       ) : (
-                        <div className="flex w-full items-center justify-between rounded-full bg-gradient-to-r from-[#ff9800] to-[#ff5757] px-2.5 py-1.5 text-white">
+                        <div className="flex w-full items-center justify-between rounded-full bg-gradient-to-r from-[#b77a28] to-[#4a1017] px-2.5 py-1.5 text-white">
                           <button
                             type="button"
                             aria-label="Decrease quantity"
@@ -257,15 +257,15 @@ export default function StorePage() {
       {drawerOpen && (
         <div className="fixed inset-0 z-[120] flex justify-end bg-black/50 backdrop-blur-[2px]">
           <div className="flex h-full w-full max-w-md flex-col bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[#e2e2e2] p-4">
+            <div className="flex items-center justify-between border-b border-[#e7c7a1] p-4">
               <div className="flex gap-2">
                 <button
                   type="button"
                   onClick={() => setDrawerTab("cart")}
                   className={`rounded-full px-4 py-1.5 font-[var(--font-poppins)] text-[12px] font-semibold ${
                     drawerTab === "cart"
-                      ? "bg-gradient-to-r from-[#ff9800] to-[#ea5c26] text-white"
-                      : "bg-[#f2f2f2] text-[#1a2b3c]"
+                      ? "bg-gradient-to-r from-[#b77a28] to-[#641923] text-white"
+                      : "bg-[#f5e7d2] text-[#4a171b]"
                   }`}
                 >
                   Cart ({cartCount})
@@ -275,8 +275,8 @@ export default function StorePage() {
                   onClick={() => setDrawerTab("orders")}
                   className={`rounded-full px-4 py-1.5 font-[var(--font-poppins)] text-[12px] font-semibold ${
                     drawerTab === "orders"
-                      ? "bg-gradient-to-r from-[#ff9800] to-[#ea5c26] text-white"
-                      : "bg-[#f2f2f2] text-[#1a2b3c]"
+                      ? "bg-gradient-to-r from-[#b77a28] to-[#641923] text-white"
+                      : "bg-[#f5e7d2] text-[#4a171b]"
                   }`}
                 >
                   Orders ({orders.length})
@@ -285,48 +285,48 @@ export default function StorePage() {
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}
-                className="rounded-lg p-1.5 text-[#515969] hover:bg-[#f2f2f2]"
+                className="rounded-lg p-1.5 text-[#795b54] hover:bg-[#f5e7d2]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-[#fffaf2]">
+            <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-[#fff8ed]">
               {drawerTab === "orders" ? (
                 !user ? (
                   <div className="py-12 text-center space-y-3">
-                    <p className="text-sm text-[#1a2b3c]">
+                    <p className="text-sm text-[#4a171b]">
                       Sign in to view your Siddha Store orders saved in Supabase.
                     </p>
                     <Link
                       href="/profile"
                       onClick={() => setDrawerOpen(false)}
-                      className="inline-block rounded-full bg-gradient-to-r from-[#ff9800] to-[#ff5757] px-6 py-2.5 font-[var(--font-poppins)] text-xs font-semibold text-white"
+                      className="inline-block rounded-full bg-gradient-to-r from-[#b77a28] to-[#4a1017] px-6 py-2.5 font-[var(--font-poppins)] text-xs font-semibold text-white"
                     >
                       Sign In
                     </Link>
                   </div>
                 ) : orders.length === 0 ? (
-                  <p className="py-12 text-center text-sm text-[#515969]">
+                  <p className="py-12 text-center text-sm text-[#795b54]">
                     No orders placed yet.
                   </p>
                 ) : (
                   orders.map((o) => (
                     <div
                       key={o.id}
-                      className="rounded-2xl border border-[#e2e2e2] bg-white p-4 space-y-1.5 shadow-2xs"
+                      className="rounded-2xl border border-[#e7c7a1] bg-white p-4 space-y-1.5 shadow-2xs"
                     >
-                      <div className="flex justify-between font-[var(--font-poppins)] text-xs font-bold text-[#c2410c]">
+                      <div className="flex justify-between font-[var(--font-poppins)] text-xs font-bold text-[#641923]">
                         <span>{o.orderRef}</span>
-                        <span className="rounded-full bg-[#fdf4e7] px-2.5 py-0.5 text-[10px]">
+                        <span className="rounded-full bg-[#fff4df] px-2.5 py-0.5 text-[10px]">
                           {o.status}
                         </span>
                       </div>
-                      <p className="text-xs font-medium text-[#1a2b3c]">
+                      <p className="text-xs font-medium text-[#4a171b]">
                         {o.customerName} · {o.phone}
                       </p>
-                      <p className="text-[11px] text-[#515969]">{o.address}</p>
-                      <div className="pt-2 border-t border-[#f2eee8] text-xs text-[#1a2b3c] space-y-0.5">
+                      <p className="text-[11px] text-[#795b54]">{o.address}</p>
+                      <div className="pt-2 border-t border-[#e7c7a1] text-xs text-[#4a171b] space-y-0.5">
                         {o.items.map((it) => (
                           <div key={it.name} className="flex justify-between">
                             <span>
@@ -338,7 +338,7 @@ export default function StorePage() {
                           </div>
                         ))}
                       </div>
-                      <p className="pt-1 text-right font-[var(--font-poppins)] text-sm font-bold text-[#1a2b3c]">
+                      <p className="pt-1 text-right font-[var(--font-poppins)] text-sm font-bold text-[#4a171b]">
                         Total: ₹{o.totalRupees.toLocaleString("en-IN")}
                       </p>
                     </div>
@@ -347,18 +347,18 @@ export default function StorePage() {
               ) : lastOrderRef ? (
                 <div className="py-10 text-center space-y-3">
                   <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
-                  <h4 className="font-[var(--font-poppins)] text-xl font-bold text-[#1a2b3c]">
+                  <h4 className="font-[var(--font-poppins)] text-xl font-bold text-[#4a171b]">
                     Order Saved
                   </h4>
-                  <p className="text-sm font-semibold text-[#c2410c]">
+                  <p className="text-sm font-semibold text-[#641923]">
                     Ref: {lastOrderRef}
                   </p>
-                  <p className="text-xs text-[#515969]">
+                  <p className="text-xs text-[#795b54]">
                     Your order is stored securely under your account.
                   </p>
                 </div>
               ) : cartItems.length === 0 ? (
-                <p className="py-12 text-center text-sm text-[#515969]">
+                <p className="py-12 text-center text-sm text-[#795b54]">
                   Your cart is empty.
                 </p>
               ) : (
@@ -366,38 +366,38 @@ export default function StorePage() {
                   {cartItems.map(({ product, qty }) => (
                     <div
                       key={product.id}
-                      className="flex items-center justify-between gap-3 rounded-2xl border border-[#f2eee8] bg-white p-3 shadow-2xs"
+                      className="flex items-center justify-between gap-3 rounded-2xl border border-[#e7c7a1] bg-white p-3 shadow-2xs"
                     >
                       <div>
-                        <p className="font-[var(--font-poppins)] text-[13px] font-semibold text-[#1a2b3c]">
+                        <p className="font-[var(--font-poppins)] text-[13px] font-semibold text-[#4a171b]">
                           {product.name}
                         </p>
-                        <p className="text-xs text-[#515969]">
+                        <p className="text-xs text-[#795b54]">
                           ₹{product.priceRupees} × {qty}
                         </p>
                       </div>
-                      <div className="flex items-center gap-2 rounded-full bg-[#fdf4e7] px-2 py-1">
+                      <div className="flex items-center gap-2 rounded-full bg-[#fff4df] px-2 py-1">
                         <button type="button" onClick={() => dec(product.id)}>
-                          <Minus className="h-3.5 w-3.5 text-[#c2410c]" />
+                          <Minus className="h-3.5 w-3.5 text-[#641923]" />
                         </button>
-                        <span className="font-[var(--font-poppins)] text-xs font-bold text-[#1a2b3c]">
+                        <span className="font-[var(--font-poppins)] text-xs font-bold text-[#4a171b]">
                           {qty}
                         </span>
                         <button type="button" onClick={() => add(product)}>
-                          <Plus className="h-3.5 w-3.5 text-[#c2410c]" />
+                          <Plus className="h-3.5 w-3.5 text-[#641923]" />
                         </button>
                       </div>
                     </div>
                   ))}
                   {!user ? (
-                    <div className="rounded-2xl border border-[#e2e2e2] bg-white p-4 text-center space-y-2.5">
-                      <p className="text-xs text-[#515969]">
+                    <div className="rounded-2xl border border-[#e7c7a1] bg-white p-4 text-center space-y-2.5">
+                      <p className="text-xs text-[#795b54]">
                         Sign in to save your order in Supabase.
                       </p>
                       <Link
                         href="/profile"
                         onClick={() => setDrawerOpen(false)}
-                        className="inline-block rounded-full bg-gradient-to-r from-[#ff9800] to-[#ff5757] px-6 py-2 font-[var(--font-poppins)] text-xs font-semibold text-white"
+                        className="inline-block rounded-full bg-gradient-to-r from-[#b77a28] to-[#4a1017] px-6 py-2 font-[var(--font-poppins)] text-xs font-semibold text-white"
                       >
                         Sign In / Register
                       </Link>
@@ -406,9 +406,9 @@ export default function StorePage() {
                     <form
                       id="store-order-form"
                       onSubmit={placeOrder}
-                      className="pt-3 space-y-3 border-t border-[#e2e2e2]"
+                      className="pt-3 space-y-3 border-t border-[#e7c7a1]"
                     >
-                      <p className="font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#515969]">
+                      <p className="font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#795b54]">
                         Delivery Details
                       </p>
                       <input
@@ -417,7 +417,7 @@ export default function StorePage() {
                         value={customerName}
                         onChange={(e) => setCustomerName(e.target.value)}
                         placeholder="Full Name"
-                        className="w-full rounded-xl border border-[#e2e2e2] bg-white px-3.5 py-2.5 text-sm text-[#1a2b3c] focus:border-[#ff9800] focus:outline-none"
+                        className="w-full rounded-xl border border-[#e7c7a1] bg-white px-3.5 py-2.5 text-sm text-[#4a171b] focus:border-[#b77a28] focus:outline-none"
                       />
                       <input
                         type="tel"
@@ -425,7 +425,7 @@ export default function StorePage() {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="Phone Number"
-                        className="w-full rounded-xl border border-[#e2e2e2] bg-white px-3.5 py-2.5 text-sm text-[#1a2b3c] focus:border-[#ff9800] focus:outline-none"
+                        className="w-full rounded-xl border border-[#e7c7a1] bg-white px-3.5 py-2.5 text-sm text-[#4a171b] focus:border-[#b77a28] focus:outline-none"
                       />
                       <textarea
                         rows={2}
@@ -433,7 +433,7 @@ export default function StorePage() {
                         value={address}
                         onChange={(e) => setAddress(e.target.value)}
                         placeholder="Full Delivery Address & PIN code"
-                        className="w-full rounded-xl border border-[#e2e2e2] bg-white px-3.5 py-2.5 text-sm text-[#1a2b3c] focus:border-[#ff9800] focus:outline-none"
+                        className="w-full rounded-xl border border-[#e7c7a1] bg-white px-3.5 py-2.5 text-sm text-[#4a171b] focus:border-[#b77a28] focus:outline-none"
                       />
                       {error && (
                         <p className="rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-700">
@@ -446,8 +446,8 @@ export default function StorePage() {
               )}
             </div>
             {drawerTab === "cart" && cartItems.length > 0 && !lastOrderRef && user && (
-              <div className="border-t border-[#e2e2e2] bg-white p-4 space-y-3">
-                <div className="flex justify-between font-[var(--font-poppins)] text-base font-bold text-[#1a2b3c]">
+              <div className="border-t border-[#e7c7a1] bg-white p-4 space-y-3">
+                <div className="flex justify-between font-[var(--font-poppins)] text-base font-bold text-[#4a171b]">
                   <span>Total</span>
                   <span>₹{cartTotal.toLocaleString("en-IN")}</span>
                 </div>
@@ -455,7 +455,7 @@ export default function StorePage() {
                   type="submit"
                   form="store-order-form"
                   disabled={submitting}
-                  className="w-full rounded-full bg-gradient-to-r from-[#ff9800] to-[#ff5757] py-3 font-[var(--font-poppins)] text-sm font-semibold text-white disabled:opacity-60"
+                  className="w-full rounded-full bg-gradient-to-r from-[#b77a28] to-[#4a1017] py-3 font-[var(--font-poppins)] text-sm font-semibold text-white disabled:opacity-60"
                 >
                   {submitting ? "Saving Order..." : "Confirm Order"}
                 </button>

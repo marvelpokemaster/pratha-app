@@ -41,11 +41,11 @@ export function DiscoverySections({
       cta: "Get Panchang",
       href: "/panchang?tab=daily",
       imageUrl: undefined,
-      accent: "from-[#fce4ec] via-[#fdf4e7] to-[#ffc46b]/35",
+      accent: "from-[#f8e8cf] via-[#fff4df] to-[#e8b84f]/35",
       customVisual: (
-        <div className="flex h-full w-full flex-col justify-between bg-gradient-to-br from-[#5a0c20] via-[#7c112f] to-[#c2410c] p-6 text-white">
+        <div className="flex h-full w-full flex-col justify-between bg-gradient-to-br from-[#26070d] via-[#4a1017] to-[#641923] p-6 text-white">
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 font-[var(--font-poppins)] text-[11px] font-semibold text-[#ffd27a]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 font-[var(--font-poppins)] text-[11px] font-semibold text-[#e8b84f]">
               <Calendar className="h-3.5 w-3.5" /> Today · {todayPanchang.city}
             </span>
             <span className="text-[11px] text-white/80">{todayPanchang.paksha}</span>
@@ -57,19 +57,19 @@ export function DiscoverySections({
             <p className="mt-1 text-xs text-white/80">{todayPanchang.vaar}</p>
             <div className="mt-4 grid grid-cols-2 gap-2.5 text-xs">
               <div className="rounded-xl bg-white/10 p-2.5">
-                <p className="text-[10px] uppercase text-[#ffd27a]">Tithi</p>
+                <p className="text-[10px] uppercase text-[#e8b84f]">Tithi</p>
                 <p className="font-semibold">{todayPanchang.tithi}</p>
               </div>
               <div className="rounded-xl bg-white/10 p-2.5">
-                <p className="text-[10px] uppercase text-[#ffd27a]">Nakshatra</p>
+                <p className="text-[10px] uppercase text-[#e8b84f]">Nakshatra</p>
                 <p className="font-semibold">{todayPanchang.nakshatra}</p>
               </div>
               <div className="flex items-center gap-1.5 rounded-xl bg-white/10 p-2.5">
-                <Sun className="h-3.5 w-3.5 text-[#ffd27a]" />
+                <Sun className="h-3.5 w-3.5 text-[#e8b84f]" />
                 <span>{todayPanchang.sunrise}</span>
               </div>
               <div className="flex items-center gap-1.5 rounded-xl bg-white/10 p-2.5">
-                <Sunset className="h-3.5 w-3.5 text-[#ffd27a]" />
+                <Sunset className="h-3.5 w-3.5 text-[#e8b84f]" />
                 <span>{todayPanchang.sunset}</span>
               </div>
             </div>
@@ -86,7 +86,7 @@ export function DiscoverySections({
       href: "/bhet",
       imageUrl: sevaCampaigns.find((s) => s.imageUrl)?.imageUrl,
       fallbackUrl: pickFallbackImage("seva prasad", 0, "seva"),
-      accent: "from-[#fff3e0] via-[#fdf4e7] to-[#fce4ec]",
+      accent: "from-[#fff4df] via-[#fff4df] to-[#f8e8cf]",
       icon: Gift,
     },
     {
@@ -97,22 +97,22 @@ export function DiscoverySections({
       cta: "Read Mantra, Stotra & Articles",
       href: "/gyan?tab=mantras",
       imageUrl: undefined,
-      accent: "from-[#fce4ec] to-[#fdf4e7]",
+      accent: "from-[#f8e8cf] to-[#fff4df]",
       customVisual: (
-        <div className="flex h-full w-full flex-col justify-between bg-gradient-to-br from-[#fdf4e7] via-[#fffaf2] to-[#fce4ec] p-6 border border-[#f2eee8]">
-          <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#ea5c26]/10 px-3 py-1 font-[var(--font-poppins)] text-[11px] font-semibold text-[#c2410c]">
+        <div className="flex h-full w-full flex-col justify-between bg-gradient-to-br from-[#fff4df] via-[#fff8ed] to-[#f8e8cf] p-6 border border-[#e7c7a1]">
+          <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#641923]/10 px-3 py-1 font-[var(--font-poppins)] text-[11px] font-semibold text-[#641923]">
             <BookOpen className="h-3.5 w-3.5" /> Sacred Library
           </span>
           <div>
-            <p className="font-[var(--font-poppins)] text-lg md:text-xl font-semibold text-[#1a2b3c]">
+            <p className="font-[var(--font-poppins)] text-lg md:text-xl font-semibold text-[#4a171b]">
               {mantras[0]?.name || "Daily Vedic Mantras"}
             </p>
             {mantras[0]?.devanagari ? (
-              <p className="mt-2 rounded-xl bg-white border border-[#f2eee8] p-3 text-sm font-medium text-[#5a0c20]">
+              <p className="mt-2 rounded-xl bg-white border border-[#e7c7a1] p-3 text-sm font-medium text-[#26070d]">
                 {mantras[0].devanagari}
               </p>
             ) : (
-              <p className="mt-2 text-xs leading-relaxed text-[#515969]">
+              <p className="mt-2 text-xs leading-relaxed text-[#795b54]">
                 Explore authentic mantras, deity chants, and Dharmik articles curated on Pratha.
               </p>
             )}
@@ -129,7 +129,7 @@ export function DiscoverySections({
       href: "/panchang?tab=festivals",
       imageUrl: festivals.find((f) => f.imageUrl)?.imageUrl,
       fallbackUrl: pickFallbackImage("festival diya", 0, "festival"),
-      accent: "from-[#ffc46b]/35 via-[#fdf4e7] to-[#fce4ec]",
+      accent: "from-[#e8b84f]/35 via-[#fff4df] to-[#f8e8cf]",
       icon: Flame,
     },
     {
@@ -141,7 +141,7 @@ export function DiscoverySections({
       href: "/gyan?tab=temples",
       imageUrl: temples.find((t) => t.imageUrl)?.imageUrl,
       fallbackUrl: pickFallbackImage("temple gopuram", 0, "temple"),
-      accent: "from-[#fdf4e7] via-[#f6f1e4] to-[#ffc46b]/25",
+      accent: "from-[#fff4df] via-[#f5e7d2] to-[#e8b84f]/25",
       icon: Landmark,
     },
   ];
@@ -149,11 +149,11 @@ export function DiscoverySections({
   return (
     <section className="py-12 md:py-16 page-x">
       <div className="mb-10 md:mb-12 flex flex-col gap-2 md:items-center md:text-center">
-        <h2 className="font-[var(--font-poppins)] text-[18px] leading-[26px] md:text-[26px] md:leading-[34px] font-semibold text-[#1a2b3c]">
+        <h2 className="font-[var(--font-poppins)] text-[18px] leading-[26px] md:text-[26px] md:leading-[34px] font-semibold text-[#4a171b]">
           A guide through your{" "}
-          <span className="text-[#c2410c]">Dharmik Yatra</span>
+          <span className="text-[#641923]">Dharmik Yatra</span>
         </h2>
-        <p className="hidden sm:block font-[var(--font-quicksand)] text-[16px] leading-[24px] font-medium text-[#515969]">
+        <p className="hidden sm:block font-[var(--font-quicksand)] text-[16px] leading-[24px] font-medium text-[#795b54]">
           Everything for daily devotion, temple rituals, and spiritual wisdom in one place.
         </p>
       </div>
@@ -187,16 +187,16 @@ export function DiscoverySections({
 
               {/* Text Block */}
               <div className="max-w-2xl flex-1">
-                <h3 className="inline-block font-[var(--font-poppins)] text-[18px] md:text-[22px] font-semibold bg-gradient-to-r from-[#c20863] to-[#e56700] bg-clip-text text-transparent">
+                <h3 className="inline-block font-[var(--font-poppins)] text-[18px] md:text-[22px] font-semibold bg-gradient-to-r from-[#641923] to-[#96611c] bg-clip-text text-transparent">
                   {row.title}
                 </h3>
-                <p className="mt-2.5 font-[var(--font-quicksand)] text-[15px] md:text-[16px] leading-[24px] md:leading-[26px] font-medium text-[#515969]">
+                <p className="mt-2.5 font-[var(--font-quicksand)] text-[15px] md:text-[16px] leading-[24px] md:leading-[26px] font-medium text-[#795b54]">
                   {row.description}
                 </p>
                 <div className="mt-5">
                   <Link
                     href={row.href}
-                    className="inline-flex items-center gap-1.5 rounded-3xl border border-[#1a2b3c] bg-white pr-2.5 pl-4 py-2 md:px-5 font-[var(--font-poppins)] text-[13px] md:text-[14px] font-semibold text-[#1a2b3c] hover:bg-[#1a2b3c] hover:text-white transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-3xl border border-[#4a171b] bg-white pr-2.5 pl-4 py-2 md:px-5 font-[var(--font-poppins)] text-[13px] md:text-[14px] font-semibold text-[#4a171b] hover:bg-[#4a171b] hover:text-white transition-colors"
                   >
                     <span>{row.cta}</span>
                     <ChevronRight className="h-4 w-4" />
