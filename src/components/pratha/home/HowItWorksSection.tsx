@@ -40,7 +40,7 @@ export function HowItWorksSection() {
   const ActiveIcon = current.icon;
 
   return (
-    <section className="bg-gradient-to-r from-[#641923] to-[#96611c] py-14 md:py-20 text-white">
+    <section className="bg-gradient-to-r from-[#4a1017] to-[#26070d] py-14 md:py-20 text-white">
       <div className="page-x">
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-16 items-center">
           {/* Left Column: Heading + Interactive Vertical Steps */}
@@ -98,7 +98,7 @@ export function HowItWorksSection() {
                 className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#26070d] via-[#4a171b] to-[#26070d]"
               />
               <div className="relative z-10 flex flex-col items-center">
-                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-r from-[#b77a28] to-[#4a1017] text-white shadow-lg">
+                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] text-[#26070d] shadow-lg">
                   <ActiveIcon className="h-8 w-8" />
                 </div>
                 <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 font-[var(--font-poppins)] text-[11px] font-semibold text-[#e8b84f]">

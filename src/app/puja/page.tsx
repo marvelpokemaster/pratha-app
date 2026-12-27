@@ -48,11 +48,11 @@ export default function PujaPage() {
   }, [pujas, category, search]);
 
   return (
-    <div className="min-h-screen bg-[#fff8ed] pb-12">
+    <div className="min-h-screen bg-transparent pb-12">
       {/* Utsav Soft Pink-to-Cream Header */}
-      <div className="bg-gradient-to-b from-[#f8e8cf] via-[#fff4df] to-[#fff8ed] pt-6 pb-4">
+      <div className="bg-gradient-to-br from-[#4f0d18]/90 via-[#380912]/80 to-transparent border-b border-[#e8b84f]/15 pt-6 pb-4">
         <div className="page-x">
-          <h1 className="font-[var(--font-poppins)] text-[22px] sm:text-[28px] font-semibold text-[#4a171b]">
+          <h1 className="font-[var(--font-poppins)] text-[22px] sm:text-[28px] font-bold text-[#fff8ed]">
             Upcoming <span className="text-[#641923]">Special Pujas</span>
           </h1>
           <p className="mt-1 font-[var(--font-quicksand)] text-[14px] sm:text-[15px] font-medium text-[#795b54]">
@@ -66,7 +66,7 @@ export default function PujaPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search puja or temple..."
-              className="w-full h-11 rounded-full border border-[#e7c7a1] bg-white pl-4 pr-11 font-[var(--font-quicksand)] text-[14px] font-medium text-[#4a171b] placeholder:text-[#795b54]/75 shadow-[0_1px_4px_rgba(26,43,60,0.04)] focus:border-[#b77a28] focus:outline-none"
+              className="w-full h-11 rounded-full border border-[#e7c7a1] bg-white pl-4 pr-11 font-[var(--font-quicksand)] text-[14px] font-medium text-[#4a171b] placeholder:text-[#795b54]/75 shadow-[0_1px_4px_rgba(15,2,6,0.04)] focus:border-[#b77a28] focus:outline-none"
             />
             <Search className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#795b54]" />
           </div>
@@ -80,7 +80,7 @@ export default function PujaPage() {
                 onClick={() => setCategory(c.key)}
                 className={`shrink-0 rounded-full px-4 py-1.5 font-[var(--font-poppins)] text-[12px] font-semibold transition-all ${
                   category === c.key
-                    ? "bg-gradient-to-r from-[#b77a28] to-[#641923] text-white shadow-xs"
+                    ? "bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] text-[#26070d] shadow-xs"
                     : "border border-[#e7c7a1] bg-white text-[#4a171b] hover:border-[#b77a28]"
                 }`}
               >
@@ -133,7 +133,7 @@ export default function PujaPage() {
                 <div className="flex flex-1 flex-col p-1" style={{ backgroundColor: "#070904" }}>
                   <div className="flex flex-1 flex-col justify-between gap-2 rounded-2xl bg-white px-3.5 pt-3.5 pb-1">
                     <div>
-                      <h4 className="line-clamp-1 font-[var(--font-quicksand)] text-[13px] font-semibold bg-gradient-to-r from-[#641923] to-[#96611c] bg-clip-text text-transparent">
+                      <h4 className="line-clamp-1 font-[var(--font-quicksand)] text-[13px] font-semibold bg-gradient-to-r from-[#4a1017] to-[#26070d] bg-clip-text text-transparent">
                         ● {puja.offeringKind ? puja.offeringKind.replaceAll("_", " ") : "Sacred Puja Offering"}
                       </h4>
                       <h2 className="mt-1 line-clamp-2 font-[var(--font-poppins)] text-[16px] leading-[22px] font-semibold text-[#4a171b]">
@@ -162,7 +162,7 @@ export default function PujaPage() {
                       <button
                         type="button"
                         onClick={() => setSelected(puja)}
-                        className="rounded-2xl bg-gradient-to-r from-[#b77a28] to-[#4a1017] px-6 py-2 font-[var(--font-poppins)] text-[13px] font-semibold text-white hover:brightness-105 transition-all"
+                        className="rounded-2xl bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] px-6 py-2 font-[var(--font-poppins)] text-[13px] font-semibold text-white hover:brightness-105 transition-all"
                       >
                         Book Puja
                       </button>

@@ -113,14 +113,14 @@ export default function GyanPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fff8ed] pb-12">
-      <div className="bg-gradient-to-b from-[#f8e8cf] via-[#fff4df] to-[#fff8ed] pt-6 pb-4">
+    <div className="min-h-screen bg-transparent pb-12">
+      <div className="bg-gradient-to-br from-[#4f0d18]/90 via-[#380912]/80 to-transparent border-b border-[#e8b84f]/15 pt-6 pb-4">
         <div className="page-x">
-          <span className="inline-flex items-center gap-1.5 font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#641923]">
+          <span className="inline-flex items-center gap-1.5 font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#f4c85b]">
             <BookOpen className="h-3.5 w-3.5" /> Sacred Library
           </span>
-          <h1 className="mt-1 font-[var(--font-poppins)] text-[22px] sm:text-[28px] font-semibold text-[#4a171b]">
-            Dharmik <span className="text-[#641923]">Gyan, Mantras &amp; Darshan</span>
+          <h1 className="mt-1 font-[var(--font-poppins)] text-[22px] sm:text-[28px] font-bold text-[#fff8ed]">
+            Dharmik <span className="text-[#f4c85b]">Gyan, Mantras &amp; Darshan</span>
           </h1>
 
           {(tab === "articles" || tab === "temples") && (
@@ -132,7 +132,7 @@ export default function GyanPage() {
                 placeholder={
                   tab === "articles" ? "Search articles..." : "Search temples or deity..."
                 }
-                className="w-full h-11 rounded-full border border-[#e7c7a1] bg-white pl-4 pr-11 font-[var(--font-quicksand)] text-[14px] font-medium text-[#4a171b] placeholder:text-[#795b54]/75 shadow-[0_1px_4px_rgba(26,43,60,0.04)] focus:border-[#b77a28] focus:outline-none"
+                className="w-full h-11 rounded-full border border-[#e7c7a1] bg-white pl-4 pr-11 font-[var(--font-quicksand)] text-[14px] font-medium text-[#4a171b] placeholder:text-[#795b54]/75 shadow-[0_1px_4px_rgba(15,2,6,0.04)] focus:border-[#b77a28] focus:outline-none"
               />
               <Search className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#795b54]" />
             </div>
@@ -153,7 +153,7 @@ export default function GyanPage() {
                 onClick={() => setTab(k)}
                 className={`shrink-0 rounded-full px-4 py-1.5 font-[var(--font-poppins)] text-[12px] font-semibold transition-all ${
                   tab === k
-                    ? "bg-gradient-to-r from-[#b77a28] to-[#641923] text-white shadow-xs"
+                    ? "bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] text-[#26070d] shadow-xs"
                     : "border border-[#e7c7a1] bg-white text-[#4a171b] hover:border-[#b77a28]"
                 }`}
               >
@@ -331,7 +331,7 @@ export default function GyanPage() {
                         />
                       </div>
                     ) : (
-                      <div className="aspect-video w-full bg-gradient-to-br from-[#641923] to-[#96611c] flex flex-col items-center justify-center text-white p-6 text-center">
+                      <div className="aspect-video w-full bg-gradient-to-br from-[#4a1017] to-[#26070d] flex flex-col items-center justify-center text-white p-6 text-center">
                         <Radio className="h-10 w-10 mb-2" />
                         <p className="text-xs opacity-90">Official Temple Broadcast Portal</p>
                       </div>
@@ -358,7 +358,7 @@ export default function GyanPage() {
                         href={s.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-4 self-start inline-block rounded-full bg-gradient-to-r from-[#b77a28] to-[#4a1017] px-5 py-2 font-[var(--font-poppins)] text-xs font-semibold text-white"
+                        className="mt-4 self-start inline-block rounded-full bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] px-5 py-2 font-[var(--font-poppins)] text-xs font-semibold text-white"
                       >
                         {embedUrl ? "Watch on YouTube" : "Open Official Portal"}
                       </a>
@@ -376,7 +376,7 @@ export default function GyanPage() {
           <div className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white p-6 shadow-2xl">
             <div className="flex items-start justify-between gap-4 border-b border-[#e7c7a1] pb-4">
               <div>
-                <span className="font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#641923]">
+                <span className="font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#f4c85b]">
                   {openArticle.category}
                 </span>
                 <h3 className="mt-1 font-[var(--font-poppins)] text-xl font-semibold text-[#4a171b]">

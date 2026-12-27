@@ -74,70 +74,66 @@ export function HeroSection({
   ];
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#f8e8cf] via-[#fff4df] to-[#fff8ed] pt-16">
-      {/* Decorative top-right blurred orange orb */}
+    <section className="relative overflow-hidden bg-gradient-to-br from-[#520d1a] via-[#3a0a13] to-[#26070d] text-[#fff8ed] border-b border-[#e8b84f]/15">
+      {/* Decorative top-right warm gold glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none hidden md:block absolute -top-20 right-[-6rem] h-[28rem] w-[28rem] rounded-full bg-[#e8b84f]/25 blur-3xl"
+        className="pointer-events-none hidden md:block absolute -top-24 right-[-6rem] h-[28rem] w-[28rem] rounded-full bg-[#e8b84f]/15 blur-3xl"
       />
 
-      <div className="relative page-x py-8 md:py-12 lg:py-0 lg:min-h-[664px] flex items-center">
+      <div className="relative page-x py-10 md:py-14 lg:py-0 lg:min-h-[640px] flex items-center">
         <div className="grid w-full items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:gap-16">
           {/* Left Column */}
           <div className="py-2 lg:py-12">
             {/* Trust Pill Badge */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#b77a28]/20 bg-white/70 px-3 py-1.5 backdrop-blur-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#b77a28]" />
-              <span className="font-[var(--font-poppins)] text-[11px] md:text-[12px] font-medium text-[#4a171b]">
-                Authentic Vedic Pujas &amp; Temple Offerings on Pratha
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#e8b84f]/35 bg-[#3d0b14]/80 px-3.5 py-1.5 backdrop-blur-sm">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#f4c85b]" />
+              <span className="font-[var(--font-poppins)] text-[11px] md:text-[12px] font-medium text-[#f4c85b] tracking-wide">
+                AUTHENTIC VEDIC PUJAS &amp; TEMPLE OFFERINGS
               </span>
             </div>
 
-            {/* H1 Headline — Poppins 600 */}
-            <h1 className="mt-5 font-[var(--font-poppins)] text-[28px] leading-[36px] md:text-[40px] md:leading-[48px] lg:text-[52px] lg:leading-[62px] font-semibold tracking-[-0.025em] text-[#4a171b]">
+            {/* H1 Headline — Inria Serif / Poppins */}
+            <h1 className="mt-5 font-[var(--font-inria)] text-[32px] leading-[40px] md:text-[44px] md:leading-[52px] lg:text-[54px] lg:leading-[62px] font-bold tracking-[-0.02em] text-[#fff8ed]">
               Experience Hindu Pujas &amp; Rituals with{" "}
-              <span className="text-[#641923]">Pratha</span>
+              <span className="text-[#f4c85b]">Pratha</span>
             </h1>
 
-            {/* Lead — Quicksand 500 */}
-            <p className="mt-4 max-w-xl font-[var(--font-quicksand)] text-[15px] leading-[22px] md:text-[17px] md:leading-[26px] lg:text-[18px] lg:leading-[28px] font-medium text-[#795b54]">
+            {/* Lead — Quicksand */}
+            <p className="mt-4 max-w-xl font-[var(--font-quicksand)] text-[15px] leading-[22px] md:text-[17px] md:leading-[26px] lg:text-[18px] lg:leading-[28px] font-medium text-[#e5cbba]">
               Offer Pujas, Watch Live Darshan &amp; receive Holy Prasad at your
               home from revered temples across India.
             </p>
 
-            {/* CTA Row */}
+            {/* CTA Row — Luminous Gold Pill */}
             <div className="mt-7 flex flex-row flex-wrap items-center gap-3">
               <Link
                 href="/puja"
-                className="flex-1 sm:flex-none inline-flex min-h-11 md:min-w-54 items-center justify-center rounded-2xl bg-gradient-to-r from-[#b77a28] to-[#641923] px-6 py-3.5 font-[var(--font-poppins)] text-[14px] md:text-[15px] font-semibold text-white shadow-sm hover:brightness-105 transition-all whitespace-nowrap"
+                className="flex-1 sm:flex-none inline-flex min-h-11 md:min-w-52 items-center justify-center rounded-full bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] px-7 py-3 font-[var(--font-poppins)] text-[14px] md:text-[15px] font-semibold text-[#26070d] shadow-md hover:brightness-105 transition-all whitespace-nowrap"
               >
                 <span className="sm:hidden">Book Puja</span>
                 <span className="hidden sm:inline">Participate in Puja</span>
               </Link>
               <Link
                 href="/bhet"
-                className="flex-1 sm:flex-none inline-flex min-h-11 md:min-w-54 items-center justify-center gap-2 rounded-2xl border border-[#4a171b] bg-white px-6 py-3.5 font-[var(--font-poppins)] text-[14px] md:text-[15px] font-semibold text-[#4a171b] hover:bg-[#4a171b] hover:text-white transition-colors whitespace-nowrap"
+                className="flex-1 sm:flex-none inline-flex min-h-11 md:min-w-48 items-center justify-center gap-2 rounded-full border border-[#e8b84f]/40 bg-[#3a0a12]/80 px-6 py-3 font-[var(--font-poppins)] text-[14px] md:text-[15px] font-semibold text-[#fff4df] hover:bg-[#4f0e19] hover:border-[#f4c85b] transition-colors whitespace-nowrap"
               >
-                <Smartphone className="h-4 w-4 hidden sm:inline" />
-                <span>Offer Bhet &amp; Seva</span>
+                <Smartphone className="h-4 w-4 text-[#f4c85b]" />
+                <span>Offer Bhet</span>
               </Link>
             </div>
 
-            {/* 4-Column Stat Grid */}
-            <div className="mt-8 grid grid-cols-3 md:grid-cols-4 gap-3">
-              {stats.map((stat, idx) => (
+            {/* Stats Row */}
+            <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 max-w-2xl">
+              {stats.map((s) => (
                 <div
-                  key={stat.label}
-                  className={`rounded-[16px] border border-[#b77a28]/15 bg-white/70 p-3 md:p-3.5 backdrop-blur-sm ${
-                    idx === 3 ? "hidden md:block" : ""
-                  }`}
+                  key={s.label}
+                  className="rounded-2xl border border-[#e8b84f]/20 bg-[#26070d]/60 px-4 py-3 backdrop-blur-xs"
                 >
-                  <p className="font-[var(--font-poppins)] text-[18px] md:text-[22px] font-semibold leading-tight text-[#4a171b]">
-                    {stat.value}
+                  <p className="font-[var(--font-poppins)] text-[20px] md:text-[24px] font-bold text-[#f4c85b]">
+                    {s.value}
                   </p>
-                  <p className="mt-0.5 font-[var(--font-quicksand)] text-[11px] md:text-[12px] font-medium leading-tight text-[#795b54]">
-                    {stat.label}
-                  </p>
+                  <p className="text-[11px] text-[#e5cbba]">{s.label}</p>
                 </div>
               ))}
             </div>

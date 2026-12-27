@@ -56,14 +56,14 @@ export default function BhetPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fff8ed] pb-12">
-      <div className="bg-gradient-to-b from-[#f8e8cf] via-[#fff4df] to-[#fff8ed] pt-6 pb-5">
+    <div className="min-h-screen bg-transparent pb-12">
+      <div className="bg-gradient-to-br from-[#4f0d18]/90 via-[#380912]/80 to-transparent border-b border-[#e8b84f]/15 pt-6 pb-5">
         <div className="page-x">
-          <span className="inline-flex items-center gap-1.5 font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#641923]">
+          <span className="inline-flex items-center gap-1.5 font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#f4c85b]">
             <Gift className="h-3.5 w-3.5" /> Sacred Chadhawa &amp; Bhet
           </span>
-          <h1 className="mt-1 font-[var(--font-poppins)] text-[22px] sm:text-[28px] font-semibold text-[#4a171b]">
-            Offer <span className="text-[#641923]">Bhet &amp; Temple Seva</span>
+          <h1 className="mt-1 font-[var(--font-poppins)] text-[22px] sm:text-[28px] font-bold text-[#fff8ed]">
+            Offer <span className="text-[#f4c85b]">Bhet &amp; Temple Seva</span>
           </h1>
           <p className="mt-1 font-[var(--font-quicksand)] text-[14px] sm:text-[15px] font-medium text-[#795b54]">
             Participate in Gau Seva, Annadanam, and sacred temple offerings directly on Pratha.
@@ -127,7 +127,7 @@ export default function BhetPage() {
                         </div>
                         <div className="h-2 w-full overflow-hidden rounded-full bg-[#e7c7a1]">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-[#b77a28] to-[#4a1017]"
+                            className="h-full rounded-full bg-gradient-to-r from-[#f6cf6b] to-[#e0a838]"
                             style={{ width: `${pct}%` }}
                           />
                         </div>
@@ -140,7 +140,7 @@ export default function BhetPage() {
                         setSuccessId("");
                         setSubmitError("");
                       }}
-                      className="mt-5 w-full rounded-full bg-gradient-to-r from-[#b77a28] to-[#4a1017] py-2.5 font-[var(--font-poppins)] text-[13px] font-semibold text-white hover:brightness-105 transition-all"
+                      className="mt-5 w-full rounded-full bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] py-2.5 font-[var(--font-poppins)] text-[13px] font-semibold text-[#26070d] hover:brightness-105 transition-all"
                     >
                       Offer Bhet Now
                     </button>
@@ -184,7 +184,7 @@ export default function BhetPage() {
                 <button
                   type="button"
                   onClick={() => setSelected(null)}
-                  className="mt-2 rounded-full bg-gradient-to-r from-[#b77a28] to-[#4a1017] px-7 py-2.5 font-[var(--font-poppins)] text-sm font-semibold text-white"
+                  className="mt-2 rounded-full bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] px-7 py-2.5 font-[var(--font-poppins)] text-sm font-semibold text-[#26070d]"
                 >
                   Done
                 </button>
@@ -196,7 +196,7 @@ export default function BhetPage() {
                 </p>
                 <Link
                   href="/profile"
-                  className="inline-block rounded-full bg-gradient-to-r from-[#b77a28] to-[#4a1017] px-7 py-2.5 font-[var(--font-poppins)] text-sm font-semibold text-white"
+                  className="inline-block rounded-full bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] px-7 py-2.5 font-[var(--font-poppins)] text-sm font-semibold text-[#26070d]"
                 >
                   Sign In
                 </Link>
@@ -214,7 +214,7 @@ export default function BhetPage() {
                       onClick={() => setAmount(val)}
                       className={`rounded-xl border py-2 font-[var(--font-poppins)] text-sm font-semibold ${
                         amount === val
-                          ? "border-transparent bg-gradient-to-r from-[#b77a28] to-[#641923] text-white"
+                          ? "border-transparent bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] text-[#26070d]"
                           : "border-[#e7c7a1] bg-white text-[#4a171b]"
                       }`}
                     >
@@ -245,7 +245,7 @@ export default function BhetPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full rounded-full bg-gradient-to-r from-[#b77a28] to-[#4a1017] py-3 font-[var(--font-poppins)] text-sm font-semibold text-white"
+                  className="w-full rounded-full bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] py-3 font-[var(--font-poppins)] text-sm font-semibold text-[#26070d]"
                 >
                   {submitting ? "Recording..." : `Offer ₹${amount}`}
                 </button>

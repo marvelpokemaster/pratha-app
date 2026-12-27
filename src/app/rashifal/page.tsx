@@ -8,14 +8,14 @@ export default function RashifalPage() {
   const [active, setActive] = useState<RashiItem>(RASHIFAL_LIST[0]);
 
   return (
-    <div className="min-h-screen bg-[#fff8ed] pb-12">
-      <div className="bg-gradient-to-b from-[#f8e8cf] via-[#fff4df] to-[#fff8ed] pt-6 pb-5">
+    <div className="min-h-screen bg-transparent pb-12">
+      <div className="bg-gradient-to-br from-[#4f0d18]/90 via-[#380912]/80 to-transparent border-b border-[#e8b84f]/15 pt-6 pb-5">
         <div className="page-x">
-          <span className="inline-flex items-center gap-1.5 font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#641923]">
+          <span className="inline-flex items-center gap-1.5 font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#f4c85b]">
             <Sparkles className="h-3.5 w-3.5" /> Daily Vedic Astrology
           </span>
-          <h1 className="mt-1 font-[var(--font-poppins)] text-[22px] sm:text-[28px] font-semibold text-[#4a171b]">
-            Daily <span className="text-[#641923]">Rashifal</span>
+          <h1 className="mt-1 font-[var(--font-poppins)] text-[22px] sm:text-[28px] font-bold text-[#fff8ed]">
+            Daily <span className="text-[#f4c85b]">Rashifal</span>
           </h1>
           <p className="mt-1 font-[var(--font-quicksand)] text-[14px] sm:text-[15px] font-medium text-[#795b54]">
             Select your Rashi to view today&apos;s guidance, lucky color, number, and Vedic remedy.
@@ -32,7 +32,7 @@ export default function RashifalPage() {
               onClick={() => setActive(r)}
               className={`rounded-2xl border p-3 text-center transition-all ${
                 active.id === r.id
-                  ? "border-transparent bg-gradient-to-r from-[#b77a28] to-[#641923] text-white shadow-sm"
+                  ? "border-transparent bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] text-[#26070d] shadow-sm"
                   : "border-[#e7c7a1] bg-white text-[#4a171b] shadow-2xs hover:border-[#b77a28]"
               }`}
             >
@@ -50,7 +50,7 @@ export default function RashifalPage() {
         <div className="mt-6 rounded-2xl border border-[#e7c7a1] bg-white p-5 sm:p-7 shadow-card-raised">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e7c7a1] pb-5">
             <div>
-              <p className="font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#641923]">
+              <p className="font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#f4c85b]">
                 {active.dates}
               </p>
               <h2 className="font-[var(--font-poppins)] text-2xl sm:text-3xl font-semibold text-[#4a171b]">

@@ -48,14 +48,14 @@ export default function PanchangPage() {
   }, [selectedDate, city]);
 
   return (
-    <div className="min-h-screen bg-[#fff8ed] pb-12">
-      <div className="bg-gradient-to-b from-[#f8e8cf] via-[#fff4df] to-[#fff8ed] pt-6 pb-4">
+    <div className="min-h-screen bg-transparent pb-12">
+      <div className="bg-gradient-to-br from-[#4f0d18]/90 via-[#380912]/80 to-transparent border-b border-[#e8b84f]/15 pt-6 pb-4">
         <div className="page-x">
-          <span className="inline-flex items-center gap-1.5 font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#641923]">
+          <span className="inline-flex items-center gap-1.5 font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#f4c85b]">
             <Calendar className="h-3.5 w-3.5" /> Vedic Almanac
           </span>
-          <h1 className="mt-1 font-[var(--font-poppins)] text-[22px] sm:text-[28px] font-semibold text-[#4a171b]">
-            Panchang &amp; <span className="text-[#641923]">Festivals</span>
+          <h1 className="mt-1 font-[var(--font-poppins)] text-[22px] sm:text-[28px] font-bold text-[#fff8ed]">
+            Panchang &amp; <span className="text-[#f4c85b]">Festivals</span>
           </h1>
 
           <div className="mt-4 flex flex-wrap gap-2.5">
@@ -92,7 +92,7 @@ export default function PanchangPage() {
                 onClick={() => setTab(k)}
                 className={`shrink-0 rounded-full px-4 py-1.5 font-[var(--font-poppins)] text-[12px] font-semibold transition-all ${
                   tab === k
-                    ? "bg-gradient-to-r from-[#b77a28] to-[#641923] text-white shadow-xs"
+                    ? "bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] text-[#26070d] shadow-xs"
                     : "border border-[#e7c7a1] bg-white text-[#4a171b] hover:border-[#b77a28]"
                 }`}
               >
@@ -109,7 +109,7 @@ export default function PanchangPage() {
             <div className="lg:col-span-2 rounded-2xl border border-[#e7c7a1] bg-white p-5 sm:p-6 shadow-card-raised">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e7c7a1] pb-4">
                 <div>
-                  <p className="font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#641923]">
+                  <p className="font-[var(--font-poppins)] text-[11px] font-semibold uppercase tracking-wider text-[#f4c85b]">
                     {info.city} · {info.paksha}
                   </p>
                   <h2 className="font-[var(--font-poppins)] text-xl sm:text-2xl font-semibold text-[#4a171b]">
@@ -213,7 +213,7 @@ export default function PanchangPage() {
         {tab === "festivals" && (
           <div className="space-y-8">
             <div>
-              <h2 className="font-[var(--font-poppins)] text-xl font-semibold text-[#4a171b]">
+              <h2 className="font-[var(--font-poppins)] text-xl font-bold text-[#fff8ed]">
                 Sacred Festivals
               </h2>
               {loading ? (
@@ -248,7 +248,7 @@ export default function PanchangPage() {
 
             {events.length > 0 && (
               <div>
-                <h2 className="font-[var(--font-poppins)] text-xl font-semibold text-[#4a171b]">
+                <h2 className="font-[var(--font-poppins)] text-xl font-bold text-[#fff8ed]">
                   Upcoming Temple Events
                 </h2>
                 <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

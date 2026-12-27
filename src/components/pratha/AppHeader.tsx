@@ -84,7 +84,7 @@ export function AppHeader() {
     <>
       <header
         ref={headerRef}
-        className="sticky top-0 z-50 h-16 w-full bg-white/40 backdrop-blur-xl shadow-top-bar text-[#4a171b]"
+        className="sticky top-0 z-50 h-16 w-full bg-[#26070d]/95 border-b border-[#e8b84f]/20 backdrop-blur-xl shadow-top-bar text-[#fff8ed]"
       >
         <div className="page-x flex h-full items-center justify-between gap-4">
           {/* Mobile left menu button */}
@@ -92,19 +92,19 @@ export function AppHeader() {
             type="button"
             onClick={() => setDrawerOpen(true)}
             aria-label="Open menu"
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-[#4a171b] hover:bg-black/5 md:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-[#fff4df] hover:bg-white/10 md:hidden"
           >
             <Menu className="h-6 w-6" />
           </button>
 
           {/* Logo (centered on mobile, left on desktop) */}
-          <Link href="/" className="flex items-center gap-2 shrink-0">
+          <Link href="/" className="flex items-center gap-2.5 shrink-0">
             <img
               src="/logo.png"
               alt="Pratha"
-              className="h-8 w-8 rounded-lg object-contain bg-[#26070d] p-0.5 shadow-xs"
+              className="h-8 w-8 rounded-lg object-contain bg-[#3d0b14] p-0.5 border border-[#e8b84f]/30"
             />
-            <span className="font-[var(--font-poppins)] text-[22px] font-semibold tracking-tight text-[#4a171b]">
+            <span className="font-[var(--font-inria)] text-[22px] font-bold tracking-tight text-[#fff8ed]">
               Pratha
             </span>
           </Link>
@@ -118,11 +118,15 @@ export function AppHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="group relative py-1 text-[#4a171b] hover:text-[#641923] transition-colors whitespace-nowrap"
+                className={`group relative py-1 transition-colors whitespace-nowrap ${
+                  isActive(item.href)
+                    ? "text-[#f4c85b]"
+                    : "text-[#f2dfd0] hover:text-[#f4c85b]"
+                }`}
               >
                 {item.label}
                 <span
-                  className={`mx-auto mt-0.5 block h-0.5 rounded-full bg-[#b77a28] transition-all duration-200 ${
+                  className={`mx-auto mt-0.5 block h-0.5 rounded-full bg-[#f4c85b] transition-all duration-200 ${
                     isActive(item.href) ? "w-full" : "w-0 group-hover:w-full"
                   }`}
                 />
@@ -139,7 +143,11 @@ export function AppHeader() {
                 type="button"
                 aria-expanded={panchangOpen}
                 onClick={() => setPanchangOpen((v) => !v)}
-                className="group relative flex items-center gap-1 py-1 text-[#4a171b] hover:text-[#641923] transition-colors whitespace-nowrap"
+                className={`group relative flex items-center gap-1 py-1 transition-colors whitespace-nowrap ${
+                  isActive("/panchang")
+                    ? "text-[#f4c85b]"
+                    : "text-[#f2dfd0] hover:text-[#f4c85b]"
+                }`}
               >
                 <span>Panchang</span>
                 <ChevronDown
@@ -149,13 +157,13 @@ export function AppHeader() {
                 />
               </button>
               <span
-                className={`mx-auto -mt-0.5 block h-0.5 rounded-full bg-[#b77a28] transition-all duration-200 ${
+                className={`mx-auto -mt-0.5 block h-0.5 rounded-full bg-[#f4c85b] transition-all duration-200 ${
                   isActive("/panchang") ? "w-full" : "w-0"
                 }`}
               />
               {panchangOpen && (
                 <div className="absolute left-0 top-full w-56 pt-2">
-                  <div className="overflow-hidden rounded-xl border border-[#e7c7a1] bg-white p-1.5 drop-shadow-lg">
+                  <div className="overflow-hidden rounded-xl border border-[#e7c7a1] bg-[#fff8ed] p-1.5 drop-shadow-lg">
                     {PANCHANG_DROPDOWN.map((sub) => {
                       const Icon = sub.icon;
                       return (
@@ -163,7 +171,7 @@ export function AppHeader() {
                           key={sub.href}
                           href={sub.href}
                           onClick={() => setPanchangOpen(false)}
-                          className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-[14px] font-medium text-[#4a171b] hover:bg-[#4a171b] hover:text-white transition-colors"
+                          className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-[14px] font-medium text-[#4a171b] hover:bg-[#4a1017] hover:text-[#fff4df] transition-colors"
                         >
                           <Icon className="h-4 w-4 shrink-0" />
                           <span>{sub.label}</span>
@@ -177,11 +185,15 @@ export function AppHeader() {
 
             <Link
               href="/rashifal"
-              className="group relative py-1 text-[#4a171b] hover:text-[#641923] transition-colors whitespace-nowrap"
+              className={`group relative py-1 transition-colors whitespace-nowrap ${
+                isActive("/rashifal")
+                  ? "text-[#f4c85b]"
+                  : "text-[#f2dfd0] hover:text-[#f4c85b]"
+              }`}
             >
               Rashifal
               <span
-                className={`mx-auto mt-0.5 block h-0.5 rounded-full bg-[#b77a28] transition-all duration-200 ${
+                className={`mx-auto mt-0.5 block h-0.5 rounded-full bg-[#f4c85b] transition-all duration-200 ${
                   isActive("/rashifal") ? "w-full" : "w-0 group-hover:w-full"
                 }`}
               />
@@ -189,11 +201,15 @@ export function AppHeader() {
 
             <Link
               href="/gyan"
-              className="group relative py-1 text-[#4a171b] hover:text-[#641923] transition-colors whitespace-nowrap"
+              className={`group relative py-1 transition-colors whitespace-nowrap ${
+                isActive("/gyan")
+                  ? "text-[#f4c85b]"
+                  : "text-[#f2dfd0] hover:text-[#f4c85b]"
+              }`}
             >
               Gyan
               <span
-                className={`mx-auto mt-0.5 block h-0.5 rounded-full bg-[#b77a28] transition-all duration-200 ${
+                className={`mx-auto mt-0.5 block h-0.5 rounded-full bg-[#f4c85b] transition-all duration-200 ${
                   isActive("/gyan") ? "w-full" : "w-0 group-hover:w-full"
                 }`}
               />
@@ -204,9 +220,9 @@ export function AppHeader() {
           <div className="flex items-center gap-3">
             <Link
               href="/profile"
-              className="hidden md:inline-flex items-center justify-center rounded-3xl border-2 border-[#b77a28] bg-white/70 px-7 py-1 font-[var(--font-poppins)] text-[14px] font-semibold text-[#641923] hover:opacity-75 transition-opacity whitespace-nowrap"
+              className="hidden md:inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] px-6 py-1.5 font-[var(--font-poppins)] text-[14px] font-semibold text-[#26070d] shadow-sm hover:brightness-105 transition-all whitespace-nowrap"
             >
-              {user ? "Account" : "Login"}
+              {user ? "Account" : "Sign In"}
             </Link>
 
             {/* Language Selector Pill */}
@@ -216,14 +232,14 @@ export function AppHeader() {
                 aria-label="Select language"
                 aria-expanded={langOpen}
                 onClick={() => setLangOpen((v) => !v)}
-                className="flex h-8 min-w-14 items-center justify-center gap-1 rounded-2xl border border-[#e7c7a1] bg-white/80 px-2.5 font-[var(--font-poppins)] text-[12px] font-semibold text-[#4a171b] hover:border-[#4a171b]/40 transition-colors"
+                className="flex h-8 min-w-14 items-center justify-center gap-1 rounded-2xl border border-[#e8b84f]/30 bg-[#3d0b14] px-2.5 font-[var(--font-poppins)] text-[12px] font-semibold text-[#fff4df] hover:border-[#f4c85b] transition-colors"
               >
                 <span>{currentLang.short}</span>
-                <ChevronDown className="h-3.5 w-3.5 text-[#795b54]" />
+                <ChevronDown className="h-3.5 w-3.5 text-[#f4c85b]" />
               </button>
               {langOpen && (
                 <div className="absolute right-0 top-full w-40 pt-2">
-                  <div className="overflow-hidden rounded-xl border border-[#e7c7a1] bg-white p-1.5 drop-shadow-lg">
+                  <div className="overflow-hidden rounded-xl border border-[#e7c7a1] bg-[#fff8ed] p-1.5 drop-shadow-lg">
                     {LANGUAGE_OPTIONS.map((opt) => (
                       <button
                         key={opt.code}
@@ -234,8 +250,8 @@ export function AppHeader() {
                         }}
                         className={`flex w-full items-center justify-between rounded-lg px-3 py-2 font-[var(--font-poppins)] text-[13px] font-medium transition-colors ${
                           language === opt.code
-                            ? "bg-[#4a171b] text-white"
-                            : "text-[#4a171b] hover:bg-[#fff4df]"
+                            ? "bg-[#4a1017] text-[#f4c85b]"
+                            : "text-[#4a171b] hover:bg-[#f8e8cf]"
                         }`}
                       >
                         <span>{opt.label}</span>

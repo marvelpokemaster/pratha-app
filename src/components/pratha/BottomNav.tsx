@@ -18,7 +18,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Explore"
-      className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white shadow-bottom-bar pb-[env(safe-area-inset-bottom)]"
+      className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-[#26070d]/95 backdrop-blur-xl border-t border-[#e8b84f]/25 shadow-bottom-bar pb-[env(safe-area-inset-bottom)]"
     >
       <div className="grid grid-cols-5 h-16">
         {ITEMS.map((item) => {
@@ -30,10 +30,16 @@ export function BottomNav() {
               key={item.href}
               href={item.href}
               className={`flex flex-col items-center justify-center gap-1 font-[var(--font-poppins)] text-[11px] font-medium transition-colors ${
-                active ? "text-[#641923]" : "text-[#795b54] hover:text-[#4a171b]"
+                active ? "text-[#f4c85b]" : "text-[#d9bfa9] hover:text-[#fff4df]"
               }`}
             >
-              <Icon className={`h-5 w-5 ${active ? "text-[#641923]" : ""}`} />
+              <span
+                className={`flex items-center justify-center rounded-full px-3 py-0.5 transition-colors ${
+                  active ? "bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] text-[#26070d]" : ""
+                }`}
+              >
+                <Icon className="h-4 w-4" />
+              </span>
               <span>{item.label}</span>
             </Link>
           );

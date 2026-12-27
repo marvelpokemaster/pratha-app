@@ -41,7 +41,7 @@ export default function RootLayout({
       lang="en"
       className={`${poppins.variable} ${inriaSerif.variable} ${quicksand.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-[var(--font-quicksand)] bg-[#fff8ed] text-[#4a171b] selection:bg-[#f8e8cf] selection:text-[#641923]">
+      <body className="min-h-full flex flex-col font-[var(--font-quicksand)] bg-[#2c070e] text-[#fff8ed] selection:bg-[#f4c85b] selection:text-[#26070d]">
         <LanguageProvider>
           <AuthProvider>
             <AppHeader />

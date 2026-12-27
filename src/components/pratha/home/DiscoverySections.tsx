@@ -149,7 +149,7 @@ export function DiscoverySections({
   return (
     <section className="py-12 md:py-16 page-x">
       <div className="mb-10 md:mb-12 flex flex-col gap-2 md:items-center md:text-center">
-        <h2 className="font-[var(--font-poppins)] text-[18px] leading-[26px] md:text-[26px] md:leading-[34px] font-semibold text-[#4a171b]">
+        <h2 className="font-[var(--font-poppins)] text-[18px] leading-[26px] md:text-[26px] md:leading-[34px] font-semibold text-[#fff8ed]">
           A guide through your{" "}
           <span className="text-[#641923]">Dharmik Yatra</span>
         </h2>
@@ -187,7 +187,7 @@ export function DiscoverySections({
 
               {/* Text Block */}
               <div className="max-w-2xl flex-1">
-                <h3 className="inline-block font-[var(--font-poppins)] text-[18px] md:text-[22px] font-semibold bg-gradient-to-r from-[#641923] to-[#96611c] bg-clip-text text-transparent">
+                <h3 className="inline-block font-[var(--font-poppins)] text-[18px] md:text-[22px] font-semibold bg-gradient-to-r from-[#4a1017] to-[#26070d] bg-clip-text text-transparent">
                   {row.title}
                 </h3>
                 <p className="mt-2.5 font-[var(--font-quicksand)] text-[15px] md:text-[16px] leading-[24px] md:leading-[26px] font-medium text-[#795b54]">

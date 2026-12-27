@@ -24,7 +24,7 @@ export function TrendingArticlesSection({ articles }: TrendingArticlesSectionPro
     <section className="py-12 page-x flex flex-col gap-6">
       {/* Header matching Utsav */}
       <div className="flex flex-col gap-2 md:items-center md:text-center">
-        <h2 className="font-[var(--font-poppins)] text-[18px] leading-[26px] md:text-[26px] md:leading-[34px] font-semibold text-[#4a171b]">
+        <h2 className="font-[var(--font-poppins)] text-[18px] leading-[26px] md:text-[26px] md:leading-[34px] font-semibold text-[#fff8ed]">
           <span className="text-[#641923]">Trending topics</span> on Pratha
         </h2>
         <div className="hidden sm:flex flex-wrap items-center justify-center gap-4">
@@ -53,7 +53,7 @@ export function TrendingArticlesSection({ articles }: TrendingArticlesSectionPro
               href="/gyan?tab=articles"
               className="group w-full md:w-sm md:min-w-[340px] shrink-0 overflow-hidden rounded-[16px] bg-white shadow-card-raised hover:shadow-card-raised-hover hover:scale-[1.02] transition-all duration-200 flex flex-col"
             >
-              <div className="aspect-[48/25] w-full overflow-hidden bg-[#f5e7d2]">
+              <div className="aspect-[48/25] w-full overflow-hidden bg-[#26070d]/60 border-y border-[#e8b84f]/15">
                 <SafeImage
                   src={art.coverImageUrl}
                   fallbackSrc={pickFallbackImage(`${art.title} ${art.category || ""}`, idx, "article")}
@@ -69,7 +69,7 @@ export function TrendingArticlesSection({ articles }: TrendingArticlesSectionPro
                 <div className="flex flex-wrap items-center gap-2 text-[12px] text-[#795b54]">
                   <span className="capitalize">{art.level || "Guide"}</span>
                   <span>•</span>
-                  <span className="rounded-full border border-[#e7c7a1] bg-[#fff4df] px-2.5 py-0.5 font-[var(--font-poppins)] text-[11px] font-medium text-[#795b54]">
+                  <span className="rounded-full border border-[#e7c7a1] bg-[#26070d]/50 border-y border-[#e8b84f]/15 px-2.5 py-0.5 font-[var(--font-poppins)] text-[11px] font-medium text-[#795b54]">
                     {art.category || "Dharmik Gyan"}
                   </span>
                 </div>

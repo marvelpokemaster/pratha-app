@@ -21,7 +21,7 @@ export function UpcomingPujasSection({
     <section className="py-12 page-x flex flex-col gap-6">
       {/* Header matching Utsav */}
       <div className="flex flex-col gap-2 md:items-center md:text-center">
-        <h2 className="font-[var(--font-poppins)] text-[18px] leading-[26px] md:text-[26px] md:leading-[34px] font-semibold text-[#4a171b]">
+        <h2 className="font-[var(--font-poppins)] text-[18px] leading-[26px] md:text-[26px] md:leading-[34px] font-semibold text-[#fff8ed]">
           Upcoming <span className="text-[#641923]">Special</span> Pujas on Pratha
         </h2>
         <div className="hidden sm:flex flex-wrap items-center justify-center gap-4">
@@ -49,7 +49,7 @@ export function UpcomingPujasSection({
           ))}
         </div>
       ) : pujas.length === 0 ? (
-        <div className="rounded-[16px] border border-[#e7c7a1] bg-white p-10 text-center text-sm text-[#795b54]">
+        <div className="rounded-[16px] border border-[#e7c7a1] bg-[#fff8ed] p-10 text-center text-sm text-[#795b54]">
           No published pujas found yet. Visit the Puja page to refresh.
         </div>
       ) : (
@@ -79,7 +79,7 @@ export function UpcomingPujasSection({
               <div className="flex flex-1 flex-col p-1" style={{ backgroundColor: "#070904" }}>
                 <div className="flex flex-1 flex-col justify-between gap-2 rounded-2xl bg-white px-3.5 pt-3.5 pb-1">
                   <div>
-                    <h4 className="line-clamp-2 md:line-clamp-1 font-[var(--font-quicksand)] text-[13px] md:text-[14px] font-semibold bg-gradient-to-r from-[#641923] to-[#96611c] bg-clip-text text-transparent">
+                    <h4 className="line-clamp-2 md:line-clamp-1 font-[var(--font-quicksand)] text-[13px] md:text-[14px] font-semibold bg-gradient-to-r from-[#4a1017] to-[#26070d] bg-clip-text text-transparent">
                       ● {puja.offeringKind ? puja.offeringKind.replaceAll("_", " ") : "Sacred Puja Offering"}
                     </h4>
 
@@ -113,7 +113,7 @@ export function UpcomingPujasSection({
                     <button
                       type="button"
                       onClick={() => onSelectPuja(puja)}
-                      className="rounded-2xl bg-gradient-to-r from-[#b77a28] to-[#4a1017] px-6 py-2 font-[var(--font-poppins)] text-[13px] font-semibold text-white hover:brightness-105 transition-all"
+                      className="rounded-2xl bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] px-6 py-2 font-[var(--font-poppins)] text-[13px] font-semibold text-white hover:brightness-105 transition-all"
                     >
                       Book Puja
                     </button>

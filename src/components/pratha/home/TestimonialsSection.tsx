@@ -45,7 +45,7 @@ export function TestimonialsSection() {
     <section className="py-12 page-x flex flex-col gap-6 lg:gap-10">
       {/* Header — on mobile subtitle sits above H2 matching Utsav */}
       <div className="flex flex-col-reverse sm:flex-col gap-1.5 md:items-center md:text-center">
-        <h2 className="font-[var(--font-poppins)] text-[18px] leading-[26px] md:text-[26px] md:leading-[34px] font-semibold text-[#4a171b]">
+        <h2 className="font-[var(--font-poppins)] text-[18px] leading-[26px] md:text-[26px] md:leading-[34px] font-semibold text-[#fff8ed]">
           What <span className="text-[#641923]">Devotees</span> say about Pratha?
         </h2>
         <p className="font-[var(--font-quicksand)] text-[14px] md:text-[16px] font-medium text-[#795b54]">
@@ -61,7 +61,7 @@ export function TestimonialsSection() {
         {EXISTING_TESTIMONIALS.map((t) => (
           <figure
             key={t.name}
-            className="flex w-[85%] max-w-80 md:max-w-none md:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)] shrink-0 snap-start flex-col justify-between gap-4 rounded-2xl border border-[#e7c7a1] bg-white p-5 md:p-7 shadow-card-raised"
+            className="flex w-[85%] max-w-80 md:max-w-none md:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)] shrink-0 snap-start flex-col justify-between gap-4 rounded-2xl border border-[#e7c7a1] bg-[#fff8ed] p-5 md:p-7 shadow-card-raised"
           >
             <div>
               <Quote className="h-5 w-5 text-[#b77a28]" />
@@ -71,7 +71,7 @@ export function TestimonialsSection() {
             </div>
 
             <figcaption className="flex items-center gap-3 border-t border-[#e7c7a1] pt-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#b77a28] to-[#641923] font-[var(--font-poppins)] text-[13px] font-semibold text-white">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#f6cf6b] to-[#e0a838] font-[var(--font-poppins)] text-[13px] font-semibold text-white">
                 {t.initials}
               </div>
               <div className="min-w-0">

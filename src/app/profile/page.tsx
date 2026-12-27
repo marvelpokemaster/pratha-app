@@ -107,7 +107,7 @@ export default function ProfilePage() {
 
   if (!user) {
     return (
-      <div className="min-h-[75vh] bg-gradient-to-b from-[#f8e8cf] via-[#fff4df] to-[#fff8ed] px-4 py-12 flex items-start justify-center">
+      <div className="min-h-[75vh] bg-gradient-to-br from-[#4f0d18]/90 via-[#380912]/80 to-transparent border-b border-[#e8b84f]/15 px-4 py-12 flex items-start justify-center">
         <div className="w-full max-w-md rounded-3xl border border-[#e7c7a1] bg-white p-7 shadow-card-raised">
           <div className="text-center">
             <img
@@ -115,7 +115,7 @@ export default function ProfilePage() {
               alt="Pratha"
               className="mx-auto h-14 w-14 rounded-2xl bg-[#26070d] p-2 object-contain"
             />
-            <h1 className="mt-4 font-[var(--font-poppins)] text-2xl font-semibold text-[#4a171b]">
+            <h1 className="mt-4 font-[var(--font-poppins)] text-2xl font-bold text-[#4a171b]">
               {mode === "signin"
                 ? "Welcome to Pratha"
                 : mode === "signup"
@@ -169,7 +169,7 @@ export default function ProfilePage() {
             <button
               type="submit"
               disabled={busy}
-              className="w-full rounded-full bg-gradient-to-r from-[#b77a28] to-[#4a1017] py-3 font-[var(--font-poppins)] text-sm font-semibold text-white"
+              className="w-full rounded-full bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] py-3 font-[var(--font-poppins)] text-sm font-semibold text-[#26070d]"
             >
               {busy
                 ? "Please wait..."
@@ -204,9 +204,9 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fff8ed] pb-12">
+    <div className="min-h-screen bg-transparent pb-12">
       <div className="page-x pt-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-[#641923] to-[#96611c] p-6 text-white shadow-md">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-[#4a1017] to-[#26070d] p-6 text-white shadow-md">
           <div className="flex items-center gap-4">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#641923]">
               <User className="h-6 w-6" />
@@ -241,7 +241,7 @@ export default function ProfilePage() {
               onClick={() => setTab(k)}
               className={`shrink-0 rounded-full px-4 py-1.5 font-[var(--font-poppins)] text-[12px] font-semibold transition-all ${
                 tab === k
-                  ? "bg-gradient-to-r from-[#b77a28] to-[#641923] text-white"
+                  ? "bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] text-[#26070d]"
                   : "border border-[#e7c7a1] bg-white text-[#4a171b]"
               }`}
             >
@@ -327,7 +327,7 @@ export default function ProfilePage() {
             <div className="sm:col-span-2 flex items-center gap-4 pt-2">
               <button
                 type="submit"
-                className="rounded-full bg-gradient-to-r from-[#b77a28] to-[#4a1017] px-7 py-2.5 font-[var(--font-poppins)] text-sm font-semibold text-white"
+                className="rounded-full bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] px-7 py-2.5 font-[var(--font-poppins)] text-sm font-semibold text-[#26070d]"
               >
                 Save Profile
               </button>
@@ -366,7 +366,7 @@ export default function ProfilePage() {
               />
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-1 rounded-full bg-gradient-to-r from-[#b77a28] to-[#4a1017] px-4 py-2 font-[var(--font-poppins)] text-xs font-semibold text-white"
+                className="inline-flex items-center justify-center gap-1 rounded-full bg-gradient-to-r from-[#f6cf6b] to-[#e0a838] px-4 py-2 font-[var(--font-poppins)] text-xs font-semibold text-[#26070d]"
               >
                 <Plus className="h-4 w-4" /> Add Member
               </button>

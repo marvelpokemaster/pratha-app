@@ -73,33 +73,33 @@
   --page-max: 1280px;
   --page-gutter: 16px;
   --radius-card: 16px;
-  --background: #fff8ed;
-  --foreground: #4a171b;
-  --card: #fffaf1;
+  --background: #360811;
+  --foreground: #fff8ed;
+  --card: #fff8ed;
   --card-foreground: #4a171b;
   --popover: #fffaf1;
   --popover-foreground: #4a171b;
-  --primary: #641923;
-  --primary-foreground: #ffffff;
-  --secondary: #fff4df;
-  --secondary-foreground: #4a171b;
-  --muted: #f5e7d2;
-  --muted-foreground: #795b54;
-  --accent: #f8e8cf;
-  --accent-foreground: #641923;
-  --destructive: #4a1017;
-  --border: #e7c7a1;
-  --input: #e7c7a1;
-  --ring: #b77a28;
+  --primary: #f4c85b;
+  --primary-foreground: #26070d;
+  --secondary: #4a1017;
+  --secondary-foreground: #fff8ed;
+  --muted: #3d0b14;
+  --muted-foreground: #e5cbba;
+  --accent: #f4c85b;
+  --accent-foreground: #26070d;
+  --destructive: #ff5757;
+  --border: rgba(232, 184, 79, 0.22);
+  --input: rgba(232, 184, 79, 0.28);
+  --ring: #f4c85b;
   --radius: 1rem;
-  --sidebar: #fffaf1;
-  --sidebar-foreground: #4a171b;
-  --sidebar-primary: #641923;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #fff4df;
-  --sidebar-accent-foreground: #4a171b;
-  --sidebar-border: #e7c7a1;
-  --sidebar-ring: #b77a28;
+  --sidebar: #26070d;
+  --sidebar-foreground: #fff8ed;
+  --sidebar-primary: #f4c85b;
+  --sidebar-primary-foreground: #26070d;
+  --sidebar-accent: #4a1017;
+  --sidebar-accent-foreground: #fff8ed;
+  --sidebar-border: rgba(232, 184, 79, 0.2);
+  --sidebar-ring: #f4c85b;
 }
 
 @media (min-width: 768px) {
@@ -127,8 +127,9 @@
     font-family: var(--font-quicksand), "Quicksand", system-ui, sans-serif;
   }
   body {
-    background-color: #fff8ed;
-    color: #4a171b;
+    background: radial-gradient(circle at 18% 0%, #5c101d 0%, #3d0b14 38%, #26070d 100%);
+    background-attachment: fixed;
+    color: #fff8ed;
     line-height: 1.5;
   }
 }
@@ -139,19 +140,19 @@
 }
 
 .shadow-top-bar {
-  box-shadow: 0 2px 12px rgba(74, 23, 27, 0.06);
+  box-shadow: 0 2px 16px rgba(15, 2, 6, 0.45);
 }
 
 .shadow-bottom-bar {
-  box-shadow: 0 -2px 14px rgba(74, 23, 27, 0.08);
+  box-shadow: 0 -4px 20px rgba(15, 2, 6, 0.5);
 }
 
 .shadow-card-raised {
-  box-shadow: 1px 2px 6px #e7c7a1;
+  box-shadow: 0 6px 20px -6px rgba(15, 2, 6, 0.45);
 }
 
 .shadow-card-raised-hover {
-  box-shadow: 0 6px 16px -4px rgba(74, 23, 27, 0.18);
+  box-shadow: 0 12px 28px -8px rgba(15, 2, 6, 0.65);
 }
 
 .no-scrollbar::-webkit-scrollbar {
