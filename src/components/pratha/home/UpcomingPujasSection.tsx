@@ -1,7 +1,8 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
-import { ArrowRight, Calendar, MapPin } from "lucide-react";
+import { ArrowRight, Calendar, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import type { Puja } from "@/lib/api";
 import { pickFallbackImage } from "@/lib/images";
 import { SafeImage } from "@/components/pratha/SafeImage";
@@ -17,6 +18,15 @@ export function UpcomingPujasSection({
   loading,
   onSelectPuja,
 }: UpcomingPujasSectionProps) {
+  const scrollerRef = useRef<HTMLDivElement | null>(null);
+
+  const scrollBy = (dir: "prev" | "next") => {
+    scrollerRef.current?.scrollBy({
+      left: dir === "next" ? 360 : -360,
+      behavior: "smooth",
+    });
+  };
+
   return (
     <section className="py-12 page-x flex flex-col gap-6">
       {/* Header matching Utsav */}
@@ -53,8 +63,12 @@ export function UpcomingPujasSection({
           No published pujas found yet. Visit the Puja page to refresh.
         </div>
       ) : (
-        <div className="flex flex-col gap-6 md:flex-row md:overflow-x-auto no-scrollbar pb-2">
-          {pujas.map((puja, idx) => (
+        <div className="relative">
+          <div
+            ref={scrollerRef}
+            className="flex flex-col gap-6 md:flex-row md:overflow-x-auto no-scrollbar pb-2"
+          >
+            {pujas.map((puja, idx) => (
             <article
               key={puja.id}
               className="group w-full md:min-w-[332px] md:max-w-[360px] shrink-0 overflow-clip rounded-[16px] drop-shadow-md hover:drop-shadow-xl transition-all duration-200 flex flex-col"
@@ -122,6 +136,28 @@ export function UpcomingPujasSection({
               </div>
             </article>
           ))}
+          </div>
+
+          {pujas.length > 3 && (
+            <>
+              <button
+                type="button"
+                aria-label="Scroll pujas left"
+                onClick={() => scrollBy("prev")}
+                className="hidden lg:flex absolute -left-4 top-1/2 -translate-y-1/2 h-10 w-10 items-center justify-center rounded-full border border-[#e2e2e2] bg-white text-[#1a2b3c] shadow-md hover:bg-[#1a2b3c] hover:text-white transition-colors"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                aria-label="Scroll pujas right"
+                onClick={() => scrollBy("next")}
+                className="hidden lg:flex absolute -right-4 top-1/2 -translate-y-1/2 h-10 w-10 items-center justify-center rounded-full border border-[#e2e2e2] bg-white text-[#1a2b3c] shadow-md hover:bg-[#1a2b3c] hover:text-white transition-colors"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </>
+          )}
         </div>
       )}
 

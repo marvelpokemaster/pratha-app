@@ -44,6 +44,27 @@ export function AppFooter() {
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[#ff9800]/15 blur-3xl"
       />
+      {/* Subtle Top-Right Lotus/Mandala Outline Accent */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 240 240"
+        fill="none"
+        className="pointer-events-none absolute -top-10 -right-10 h-64 w-64 text-[#ffd27a]/10"
+      >
+        <circle cx="120" cy="120" r="105" stroke="currentColor" strokeWidth="1" />
+        <circle cx="120" cy="120" r="78" stroke="currentColor" strokeWidth="1" strokeDasharray="4 6" />
+        <circle cx="120" cy="120" r="46" stroke="currentColor" strokeWidth="1" />
+        <path
+          d="M120 15C135 55 155 85 225 120C155 155 135 185 120 225C105 185 85 155 15 120C85 85 105 55 120 15Z"
+          stroke="currentColor"
+          strokeWidth="1"
+        />
+        <path
+          d="M120 42C142 82 158 98 198 120C158 142 142 158 120 198C98 158 82 142 42 120C82 98 98 82 120 42Z"
+          stroke="currentColor"
+          strokeWidth="1"
+        />
+      </svg>
 
       <div className="relative page-x pt-12 pb-6">
         {/* Top Pipe-Separated SEO Link Lists (Accordions on Mobile) */}

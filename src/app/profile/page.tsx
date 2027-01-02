@@ -7,10 +7,14 @@ import {
   addFamilyMember,
   getFamilyMembers,
   getMyBookings,
+  getMyChadhavaOrders,
   getMyProfile,
+  getMyStoreOrders,
   updateMyProfile,
+  type ChadhavaOrderRecord,
   type FamilyMember,
   type PujaBooking,
+  type StoreOrderRecord,
   type UserProfile,
 } from "@/lib/api";
 
@@ -24,8 +28,10 @@ export default function ProfilePage() {
   const [authErr, setAuthErr] = useState("");
   const [busy, setBusy] = useState(false);
 
-  const [tab, setTab] = useState<"bookings" | "profile" | "family">("bookings");
+  const [tab, setTab] = useState<"bookings" | "orders" | "profile" | "family">("bookings");
   const [bookings, setBookings] = useState<PujaBooking[]>([]);
+  const [chadhavaOrders, setChadhavaOrders] = useState<ChadhavaOrderRecord[]>([]);
+  const [storeOrders, setStoreOrders] = useState<StoreOrderRecord[]>([]);
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [family, setFamily] = useState<FamilyMember[]>([]);
   const [saveMsg, setSaveMsg] = useState("");
@@ -37,10 +43,14 @@ export default function ProfilePage() {
     if (!user) return;
     Promise.allSettled([
       getMyBookings(),
+      getMyChadhavaOrders(),
+      getMyStoreOrders(),
       getMyProfile(),
       getFamilyMembers(),
-    ]).then(([b, p, f]) => {
+    ]).then(([b, ch, st, p, f]) => {
       if (b.status === "fulfilled") setBookings(b.value);
+      if (ch.status === "fulfilled") setChadhavaOrders(ch.value);
+      if (st.status === "fulfilled") setStoreOrders(st.value);
       if (p.status === "fulfilled" && p.value) setProfile(p.value);
       if (f.status === "fulfilled") setFamily(f.value);
     });
@@ -231,6 +241,7 @@ export default function ProfilePage() {
           {(
             [
               ["bookings", `My Bookings (${bookings.length})`],
+              ["orders", `Orders (${chadhavaOrders.length + storeOrders.length})`],
               ["profile", "Profile & Janma"],
               ["family", `Family (${family.length})`],
             ] as const
@@ -288,6 +299,91 @@ export default function ProfilePage() {
                 </div>
               ))
             )}
+          </div>
+        )}
+
+        {tab === "orders" && (
+          <div className="mt-5 space-y-6">
+            <div>
+              <h2 className="font-[var(--font-poppins)] text-sm font-semibold uppercase tracking-wider text-[#c2410c]">
+                Chadhava Offerings ({chadhavaOrders.length})
+              </h2>
+              {chadhavaOrders.length === 0 ? (
+                <div className="mt-2 rounded-2xl border border-[#f2eee8] bg-white p-6 text-sm text-[#515969] shadow-card-raised">
+                  No Chadhava offerings placed yet.
+                </div>
+              ) : (
+                <div className="mt-2 space-y-3">
+                  {chadhavaOrders.map((c) => (
+                    <div
+                      key={c.id}
+                      className="rounded-2xl border border-[#f2eee8] bg-white p-4 shadow-card-raised flex flex-wrap items-center justify-between gap-3"
+                    >
+                      <div>
+                        <p className="font-[var(--font-poppins)] text-sm font-semibold text-[#1a2b3c]">
+                          {c.itemTitle}
+                        </p>
+                        <p className="text-xs text-[#515969]">
+                          {c.offeringDate} · {c.devoteeName}
+                          {c.gotra ? ` · ${c.gotra}` : ""}
+                        </p>
+                        <p className="text-[11px] font-semibold text-[#c2410c] mt-0.5">
+                          Ref: {c.orderRef}
+                        </p>
+                      </div>
+                      <div className="text-right">
+                        <span className="rounded-full bg-[#fdf4e7] px-2.5 py-0.5 font-[var(--font-poppins)] text-[10px] font-semibold text-[#c2410c]">
+                          {c.status}
+                        </span>
+                        <p className="mt-1 font-[var(--font-poppins)] text-sm font-bold text-[#1a2b3c]">
+                          ₹{c.amountRupees.toLocaleString("en-IN")}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div>
+              <h2 className="font-[var(--font-poppins)] text-sm font-semibold uppercase tracking-wider text-[#c2410c]">
+                Siddha Store Orders ({storeOrders.length})
+              </h2>
+              {storeOrders.length === 0 ? (
+                <div className="mt-2 rounded-2xl border border-[#f2eee8] bg-white p-6 text-sm text-[#515969] shadow-card-raised">
+                  No Siddha Store orders placed yet.
+                </div>
+              ) : (
+                <div className="mt-2 space-y-3">
+                  {storeOrders.map((o) => (
+                    <div
+                      key={o.id}
+                      className="rounded-2xl border border-[#f2eee8] bg-white p-4 shadow-card-raised flex flex-wrap items-center justify-between gap-3"
+                    >
+                      <div>
+                        <p className="font-[var(--font-poppins)] text-sm font-semibold text-[#1a2b3c]">
+                          {o.orderRef}
+                        </p>
+                        <p className="text-xs text-[#515969]">
+                          {o.customerName} · {o.items.length} item(s)
+                        </p>
+                        <p className="text-[11px] text-[#515969] mt-0.5">
+                          {o.address}
+                        </p>
+                      </div>
+                      <div className="text-right">
+                        <span className="rounded-full bg-[#fdf4e7] px-2.5 py-0.5 font-[var(--font-poppins)] text-[10px] font-semibold text-[#c2410c]">
+                          {o.status}
+                        </span>
+                        <p className="mt-1 font-[var(--font-poppins)] text-sm font-bold text-[#1a2b3c]">
+                          ₹{o.totalRupees.toLocaleString("en-IN")}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         )}
 

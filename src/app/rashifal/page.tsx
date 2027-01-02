@@ -30,14 +30,22 @@ export default function RashifalPage() {
               key={r.id}
               type="button"
               onClick={() => setActive(r)}
-              className={`rounded-2xl border p-3 text-center transition-all ${
+              className={`flex flex-col items-center rounded-2xl border p-3 text-center transition-all ${
                 active.id === r.id
-                  ? "border-transparent bg-gradient-to-r from-[#ff9800] to-[#ea5c26] text-white shadow-sm"
+                  ? "border-transparent bg-gradient-to-br from-[#ff9800] to-[#ea5c26] text-white shadow-sm"
                   : "border-[#f2eee8] bg-white text-[#1a2b3c] shadow-2xs hover:border-[#ff9800]"
               }`}
             >
-              <div className="text-2xl">{r.symbol}</div>
-              <div className="mt-1 font-[var(--font-poppins)] text-xs font-semibold">
+              <div
+                className={`flex h-10 w-10 items-center justify-center rounded-full font-[var(--font-poppins)] text-base font-bold ${
+                  active.id === r.id
+                    ? "bg-white/20 text-white"
+                    : "bg-[#fdf4e7] text-[#c2410c]"
+                }`}
+              >
+                {r.english.slice(0, 2).toUpperCase()}
+              </div>
+              <div className="mt-2 font-[var(--font-poppins)] text-xs font-semibold">
                 {r.sanskrit}
               </div>
               <div className="text-[10px] opacity-80 truncate">
@@ -54,7 +62,7 @@ export default function RashifalPage() {
                 {active.dates}
               </p>
               <h2 className="font-[var(--font-poppins)] text-2xl sm:text-3xl font-semibold text-[#1a2b3c]">
-                {active.symbol} {active.english} — {active.sanskrit}
+                {active.english} — {active.sanskrit}
               </h2>
             </div>
             <div className="flex gap-3">

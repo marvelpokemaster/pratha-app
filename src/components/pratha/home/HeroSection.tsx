@@ -81,10 +81,10 @@ export function HeroSection({
         className="pointer-events-none hidden md:block absolute -top-20 right-[-6rem] h-[28rem] w-[28rem] rounded-full bg-[#ffc46b]/25 blur-3xl"
       />
 
-      <div className="relative page-x py-8 md:py-12 lg:py-0 lg:min-h-[664px] flex items-center">
-        <div className="grid w-full items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:gap-16">
+      <div className="relative page-x py-6 md:py-10 lg:py-0 lg:min-h-[590px] flex items-center">
+        <div className="grid w-full items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:gap-14">
           {/* Left Column */}
-          <div className="py-2 lg:py-12">
+          <div className="py-2 lg:py-8">
             {/* Trust Pill Badge */}
             <div className="inline-flex items-center gap-2 rounded-full border border-[#ff9800]/20 bg-white/70 px-3 py-1.5 backdrop-blur-sm">
               <span className="h-1.5 w-1.5 rounded-full bg-[#ff9800]" />

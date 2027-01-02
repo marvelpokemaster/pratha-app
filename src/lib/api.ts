@@ -775,3 +775,217 @@ export async function createStoreOrder(input: {
     createdAt: row.created_at,
   };
 }
+
+export interface LiveStoreProduct {
+  id: string;
+  slug: string;
+  name: string;
+  category: string;
+  description: string;
+  priceRupees: number;
+  badge?: string;
+  imageUrl?: string;
+  stockCount: number;
+  featured: boolean;
+}
+
+export async function getStoreProducts(): Promise<LiveStoreProduct[]> {
+  const { data, error } = await supabase
+    .from("pratha_store_products")
+    .select(
+      "id,slug,name,category,description,price_paise,badge,image_url,stock_count,featured"
+    )
+    .eq("status", "published")
+    .order("featured", { ascending: false })
+    .order("created_at", { ascending: true });
+  if (error) throw error;
+  return (data ?? []).map((r) => {
+    const row = r as {
+      id: string;
+      slug: string;
+      name: string;
+      category: string;
+      description: string;
+      price_paise: number;
+      badge?: string | null;
+      image_url?: string | null;
+      stock_count: number;
+      featured: boolean;
+    };
+    return {
+      id: row.id,
+      slug: row.slug,
+      name: row.name,
+      category: row.category,
+      description: row.description,
+      priceRupees: Number(row.price_paise || 0) / 100,
+      badge: row.badge || undefined,
+      imageUrl: row.image_url || undefined,
+      stockCount: row.stock_count ?? 0,
+      featured: Boolean(row.featured),
+    };
+  });
+}
+
+export interface ChadhavaItem {
+  id: string;
+  slug: string;
+  title: string;
+  templeId?: string;
+  templeLabel: string;
+  description: string;
+  benefitTag?: string;
+  priceRupees: number;
+  imageUrl?: string;
+  featured: boolean;
+}
+
+export interface ChadhavaOrderRecord {
+  id: string;
+  orderRef: string;
+  itemId: string;
+  itemTitle?: string;
+  devoteeName: string;
+  gotra?: string;
+  prayerNote?: string;
+  offeringDate: string;
+  amountRupees: number;
+  status: string;
+  createdAt: string;
+}
+
+export async function getChadhavaItems(): Promise<ChadhavaItem[]> {
+  const { data, error } = await supabase
+    .from("pratha_chadhava_items")
+    .select(
+      "id,slug,title,temple_id,temple_label,description,benefit_tag,price_paise,image_url,featured"
+    )
+    .eq("status", "published")
+    .order("featured", { ascending: false })
+    .order("created_at", { ascending: true });
+  if (error) throw error;
+  return (data ?? []).map((r) => {
+    const row = r as {
+      id: string;
+      slug: string;
+      title: string;
+      temple_id?: string | null;
+      temple_label: string;
+      description: string;
+      benefit_tag?: string | null;
+      price_paise: number;
+      image_url?: string | null;
+      featured: boolean;
+    };
+    return {
+      id: row.id,
+      slug: row.slug,
+      title: row.title,
+      templeId: row.temple_id || undefined,
+      templeLabel: row.temple_label,
+      description: row.description,
+      benefitTag: row.benefit_tag || undefined,
+      priceRupees: Number(row.price_paise || 0) / 100,
+      imageUrl: row.image_url || undefined,
+      featured: Boolean(row.featured),
+    };
+  });
+}
+
+export async function getMyChadhavaOrders(): Promise<ChadhavaOrderRecord[]> {
+  const { data, error } = await supabase
+    .from("pratha_chadhava_orders")
+    .select(
+      "id,order_ref,item_id,devotee_name,gotra,prayer_note,offering_date,amount_paise,status,created_at,pratha_chadhava_items(title)"
+    )
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  return (data ?? []).map((r) => {
+    const row = r as {
+      id: string;
+      order_ref: string;
+      item_id: string;
+      devotee_name: string;
+      gotra?: string | null;
+      prayer_note?: string | null;
+      offering_date: string;
+      amount_paise: number;
+      status: string;
+      created_at: string;
+      pratha_chadhava_items?: { title?: string } | null;
+    };
+    return {
+      id: row.id,
+      orderRef: row.order_ref,
+      itemId: row.item_id,
+      itemTitle: row.pratha_chadhava_items?.title || "Chadhava Offering",
+      devoteeName: row.devotee_name,
+      gotra: row.gotra || undefined,
+      prayerNote: row.prayer_note || undefined,
+      offeringDate: row.offering_date,
+      amountRupees: Number(row.amount_paise || 0) / 100,
+      status: row.status,
+      createdAt: row.created_at,
+    };
+  });
+}
+
+export async function createChadhavaOrder(input: {
+  orderRef: string;
+  itemId: string;
+  devoteeName: string;
+  gotra?: string;
+  prayerNote?: string;
+  offeringDate: string;
+  amountRupees: number;
+}): Promise<ChadhavaOrderRecord> {
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) throw new Error("Please sign in to place a Chadhava offering.");
+
+  const { data, error } = await supabase
+    .from("pratha_chadhava_orders")
+    .insert({
+      order_ref: input.orderRef,
+      user_id: user.id,
+      item_id: input.itemId,
+      devotee_name: input.devoteeName,
+      gotra: input.gotra || null,
+      prayer_note: input.prayerNote || null,
+      offering_date: input.offeringDate,
+      amount_paise: Math.max(100, Math.round(input.amountRupees * 100)),
+      status: "pending_payment",
+    })
+    .select(
+      "id,order_ref,item_id,devotee_name,gotra,prayer_note,offering_date,amount_paise,status,created_at,pratha_chadhava_items(title)"
+    )
+    .single();
+  if (error) throw error;
+  const row = data as {
+    id: string;
+    order_ref: string;
+    item_id: string;
+    devotee_name: string;
+    gotra?: string | null;
+    prayer_note?: string | null;
+    offering_date: string;
+    amount_paise: number;
+    status: string;
+    created_at: string;
+    pratha_chadhava_items?: { title?: string } | null;
+  };
+  return {
+    id: row.id,
+    orderRef: row.order_ref,
+    itemId: row.item_id,
+    itemTitle: row.pratha_chadhava_items?.title || "Chadhava Offering",
+    devoteeName: row.devotee_name,
+    gotra: row.gotra || undefined,
+    prayerNote: row.prayer_note || undefined,
+    offeringDate: row.offering_date,
+    amountRupees: Number(row.amount_paise || 0) / 100,
+    status: row.status,
+    createdAt: row.created_at,
+  };
+}

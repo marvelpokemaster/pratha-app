@@ -3,10 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, Minus, Plus, Search, ShoppingBag, X } from "lucide-react";
-import { STORE_PRODUCTS, type StoreProduct } from "@/lib/panchang";
 import {
   createStoreOrder,
   getMyStoreOrders,
+  getStoreProducts,
+  type LiveStoreProduct,
   type StoreOrderRecord,
 } from "@/lib/api";
 import { useAuth } from "@/components/pratha/AuthContext";
@@ -19,6 +20,8 @@ function makeOrderRef(): string {
 
 export default function StorePage() {
   const { user } = useAuth();
+  const [products, setProducts] = useState<LiveStoreProduct[]>([]);
+  const [loadingProducts, setLoadingProducts] = useState(true);
   const [category, setCategory] = useState("All");
   const [query, setQuery] = useState("");
   const [cart, setCart] = useState<Record<string, number>>({});
@@ -33,6 +36,15 @@ export default function StorePage() {
   const [lastOrderRef, setLastOrderRef] = useState("");
 
   useEffect(() => {
+    getStoreProducts()
+      .then((rows) => setProducts(rows))
+      .catch((err) =>
+        setError(err instanceof Error ? err.message : "Failed to load store products.")
+      )
+      .finally(() => setLoadingProducts(false));
+  }, []);
+
+  useEffect(() => {
     if (!user) return;
     getMyStoreOrders()
       .then((rows) => setOrders(rows))
@@ -41,9 +53,12 @@ export default function StorePage() {
       });
   }, [user]);
 
-  const cats = ["All", "Rudraksha", "Yantra", "Prasad", "Samagri"];
+  const cats = [
+    "All",
+    ...Array.from(new Set(products.map((p) => p.category))).sort(),
+  ];
   const q = query.trim().toLowerCase();
-  const filtered = STORE_PRODUCTS.filter((p) => {
+  const filtered = products.filter((p) => {
     const catOk = category === "All" || p.category === category;
     const qOk =
       !q ||
@@ -53,16 +68,16 @@ export default function StorePage() {
     return catOk && qOk;
   });
 
-  const cartItems = STORE_PRODUCTS.filter((p) => (cart[p.id] || 0) > 0).map(
-    (p) => ({ product: p, qty: cart[p.id] })
-  );
+  const cartItems = products
+    .filter((p) => (cart[p.id] || 0) > 0)
+    .map((p) => ({ product: p, qty: cart[p.id] }));
   const cartCount = cartItems.reduce((sum, i) => sum + i.qty, 0);
   const cartTotal = cartItems.reduce(
     (sum, i) => sum + i.product.priceRupees * i.qty,
     0
   );
 
-  function add(p: StoreProduct) {
+  function add(p: LiveStoreProduct) {
     setCart((c) => ({ ...c, [p.id]: (c[p.id] || 0) + 1 }));
     setLastOrderRef("");
     setError("");
@@ -163,7 +178,13 @@ export default function StorePage() {
 
       {/* Product Grid: 2 Columns on Mobile, 3 on Tablet, 4 on Desktop (Exact Utsav Store) */}
       <div className="page-x pt-2">
-        {filtered.length === 0 ? (
+        {loadingProducts ? (
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} className="aspect-[3/4] rounded-2xl bg-[#f2eee8] animate-pulse" />
+            ))}
+          </div>
+        ) : filtered.length === 0 ? (
           <div className="rounded-2xl border border-[#f2eee8] bg-white p-10 text-center font-[var(--font-quicksand)] text-[14px] text-[#515969]">
             No products match your search.
           </div>
@@ -179,6 +200,7 @@ export default function StorePage() {
                   {/* Square Product Image */}
                   <div className="relative aspect-square w-full overflow-hidden bg-[#f2eee8]">
                     <SafeImage
+                      src={p.imageUrl}
                       fallbackSrc={pickFallbackImage(`${p.name} ${p.category}`, idx, "store")}
                       alt={p.name}
                       className="h-full w-full object-cover"

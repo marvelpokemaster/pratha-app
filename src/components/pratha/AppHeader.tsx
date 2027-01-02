@@ -84,7 +84,9 @@ export function AppHeader() {
     <>
       <header
         ref={headerRef}
-        className="sticky top-0 z-50 h-16 w-full bg-white/40 backdrop-blur-xl shadow-top-bar text-[#1a2b3c]"
+        className={`sticky top-0 z-50 h-16 w-full backdrop-blur-xl shadow-top-bar text-[#1a2b3c] transition-colors ${
+          pathname === "/" ? "bg-white/55" : "bg-white/88"
+        }`}
       >
         <div className="page-x flex h-full items-center justify-between gap-4">
           {/* Mobile left menu button */}
@@ -122,7 +124,7 @@ export function AppHeader() {
               >
                 {item.label}
                 <span
-                  className={`mx-auto mt-0.5 block h-0.5 rounded-full bg-[#ff9800] transition-all duration-200 ${
+                  className={`absolute left-0 right-0 -bottom-0.5 mx-auto h-0.5 rounded-full bg-[#ff9800] transition-all duration-200 ${
                     isActive(item.href) ? "w-full" : "w-0 group-hover:w-full"
                   }`}
                 />
@@ -147,12 +149,12 @@ export function AppHeader() {
                     panchangOpen ? "rotate-180" : ""
                   }`}
                 />
+                <span
+                  className={`absolute left-0 right-0 -bottom-0.5 mx-auto h-0.5 rounded-full bg-[#ff9800] transition-all duration-200 ${
+                    isActive("/panchang") ? "w-full" : "w-0 group-hover:w-full"
+                  }`}
+                />
               </button>
-              <span
-                className={`mx-auto -mt-0.5 block h-0.5 rounded-full bg-[#ff9800] transition-all duration-200 ${
-                  isActive("/panchang") ? "w-full" : "w-0"
-                }`}
-              />
               {panchangOpen && (
                 <div className="absolute left-0 top-full w-56 pt-2">
                   <div className="overflow-hidden rounded-xl border border-[#e2e2e2] bg-white p-1.5 drop-shadow-lg">
@@ -181,7 +183,7 @@ export function AppHeader() {
             >
               Rashifal
               <span
-                className={`mx-auto mt-0.5 block h-0.5 rounded-full bg-[#ff9800] transition-all duration-200 ${
+                className={`absolute left-0 right-0 -bottom-0.5 mx-auto h-0.5 rounded-full bg-[#ff9800] transition-all duration-200 ${
                   isActive("/rashifal") ? "w-full" : "w-0 group-hover:w-full"
                 }`}
               />
@@ -193,7 +195,7 @@ export function AppHeader() {
             >
               Gyan
               <span
-                className={`mx-auto mt-0.5 block h-0.5 rounded-full bg-[#ff9800] transition-all duration-200 ${
+                className={`absolute left-0 right-0 -bottom-0.5 mx-auto h-0.5 rounded-full bg-[#ff9800] transition-all duration-200 ${
                   isActive("/gyan") ? "w-full" : "w-0 group-hover:w-full"
                 }`}
               />

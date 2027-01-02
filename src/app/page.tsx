@@ -19,6 +19,7 @@ import {
 import { PANCHANG_CITIES } from "@/lib/panchang";
 import { PujaBookingModal } from "@/components/pratha/PujaBookingModal";
 import { HeroSection } from "@/components/pratha/home/HeroSection";
+import { MobileFeaturedCarousel } from "@/components/pratha/home/MobileFeaturedCarousel";
 import { TrustStatsSection } from "@/components/pratha/home/TrustStatsSection";
 import { UpcomingPujasSection } from "@/components/pratha/home/UpcomingPujasSection";
 import { HowItWorksSection } from "@/components/pratha/home/HowItWorksSection";
@@ -72,6 +73,12 @@ export default function HomePage() {
         mantraCount={mantras.length}
         cityCount={PANCHANG_CITIES.length}
         loading={loading}
+      />
+
+      {/* Section 1 — Mobile-only Featured Event Banner Carousel */}
+      <MobileFeaturedCarousel
+        pujas={pujas}
+        onSelectPuja={(puja) => setSelectedPuja(puja)}
       />
 
       {/* Section 2 — Purple-to-Blue Horizontal Marquee Banner */}
